@@ -21,7 +21,11 @@ def auth(credentials_path: Path, token_path: Path) -> Credentials:
             creds.refresh(Request())
         else:
             flow = InstalledAppFlow.from_client_secrets_file(str(credentials_path), SCOPES)
-            creds = flow.run_local_server(port=0)
+            creds = flow.run_local_server(
+                port=0,
+                open_browser=False,
+                authorization_prompt_message="Open this URL in your browser:\n{url}\n",
+            )
         token_path.parent.mkdir(parents=True, exist_ok=True)
         token_path.write_text(creds.to_json(), encoding="utf-8")
         os.chmod(token_path, 0o600)
