@@ -1,0 +1,8 @@
+{
+  "classification": "TIME_SENSITIVE",
+  "asOf": "2026-07-23T00:00:00+09:00",
+  "effectiveDateOrVersion": "patch-26.14",
+  "sources": [{"url":"https://example.com/official-patch-notes","claimIds":["claim-1"]}],
+  "claims": [{"id":"claim-1","text":"Example current claim","evidence":"Official patch note"}],
+  "uncertainties": []
+}

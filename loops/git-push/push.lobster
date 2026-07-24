@@ -1,0 +1,28 @@
+name: git-push-controlled
+steps:
+  - id: preflight
+    command: >-
+      bash /home/ssssjiu/.openclaw/workspace/loops/git-push/preflight.sh
+      /home/ssssjiu/.openclaw/workspace/sandbox-jobs/repository-file-change-test
+      origin master /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
+
+  - id: approval
+    approval:
+      prompt: >-
+        Approve pushing the exact commit, remote, and branch in the preflight
+        packet. Force push, PR, deployment, deletion, restart, and credential
+        changes are forbidden.
+      required_approver: "Chat approval (discord:334304017289314307)"
+    stdin: $preflight.stdout
+
+  - id: canary
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/canary.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
+    when: $approval.approved
+
+  - id: push
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/push.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
+    when: $approval.approved
+
+  - id: verify
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/verify.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
+    when: $approval.approved

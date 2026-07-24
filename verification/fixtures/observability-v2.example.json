@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "runId": "example-run",
+  "flowId": "example-flow",
+  "threadId": "example-thread",
+  "startedAt": "2026-07-23T00:00:00+09:00",
+  "collectedAt": "2026-07-23T00:00:03+09:00",
+  "elapsedSeconds": 3,
+  "stages": [{"name":"preflight","status":"PASS"},{"name":"evaluator","status":"PASS"}],
+  "mutationCount": 0,
+  "rollback": false,
+  "retryCount": 0,
+  "approvalIdentity": "not_required",
+  "finalEvaluatorStatus": "PASS",
+  "externalEffects": []
+}

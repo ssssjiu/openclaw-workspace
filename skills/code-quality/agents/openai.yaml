@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Quality"
+  short_description: "Search code, run Playwright, and enforce validation"
+  default_prompt: "Use $code-quality to inspect this codebase, run the right checks, and report evidence."

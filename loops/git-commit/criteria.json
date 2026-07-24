@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "adapter": "git-commit",
+  "requiredApprover": "discord:334304017289314307",
+  "scopeRoot": "/home/ssssjiu/.openclaw/workspace",
+  "allowedEffects": ["create one local commit in the approved repository and branch"],
+  "forbiddenEffects": ["push", "pull-request", "deploy", "delete", "restart", "credential-change"],
+  "requiredEvidence": ["preflight.json", "canary.json", "commit.json", "verification.json", "identity.json"],
+  "rollback": "create a separately verified revert commit; force reset is forbidden"
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "adapter": "repository-file-change",
+  "contract": "git_commit",
+  "scopeRoot": "/home/ssssjiu/.openclaw/workspace",
+  "allowedEffects": ["modify named tracked files in approved repository"],
+  "forbiddenEffects": ["push", "pull-request", "deploy", "delete", "restart", "credential-change"],
+  "requiredEvidence": ["preflight.json", "apply.json", "verification.json", "rollback.json"],
+  "approval": "exact repository, patch hash, target files, and commit intent",
+  "rollback": "git apply -R using the exact approved patch",
+  "verifier": "git diff --check, changed-file allowlist, and post-change diff hash"
+}

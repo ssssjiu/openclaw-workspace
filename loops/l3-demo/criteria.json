@@ -1,0 +1,10 @@
+{
+  "taskId": "l3-demo-controlled-mutation",
+  "target": "loops/l3-demo/target.txt",
+  "expectedFinalContent": "L3_APPLIED\n",
+  "rollbackContent": "L3_BASELINE\n",
+  "maxMutations": 2,
+  "requiredApprover": "discord:334304017289314307",
+  "sideEffects": ["modify one approved workspace file"],
+  "approvalScope": "Only the named target file may change; no external delivery, process restart, install, commit, push, delete, or deployment."
+}

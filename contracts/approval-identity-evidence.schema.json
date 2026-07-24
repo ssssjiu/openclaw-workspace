@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/contracts/approval-identity-evidence.schema.json",
+  "title": "Gateway-verified approval identity evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "source", "subject", "approvalId", "flowId", "assertionPayload", "assertionSha256"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "status": {"const": "IDENTITY_PASS"},
+    "source": {"const": "gateway_verified"},
+    "subject": {"type": "string", "minLength": 1},
+    "approvalId": {"type": "string", "minLength": 1},
+    "flowId": {"type": "string", "minLength": 1},
+    "assertionPayload": {"type": "string", "minLength": 1},
+    "assertionSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

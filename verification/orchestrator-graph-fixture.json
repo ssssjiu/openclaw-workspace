@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "graph": {
+    "schemaVersion": 1,
+    "graphId": "structural-completion-v1",
+    "nodes": [
+      {"id": "orchestrator", "role": "orchestrator", "dependsOn": []},
+      {"id": "worker_prepare", "role": "worker", "dependsOn": ["orchestrator"]},
+      {"id": "worker_apply", "role": "worker", "dependsOn": ["worker_prepare"]},
+      {"id": "verifier", "role": "verifier", "dependsOn": ["worker_prepare", "worker_apply"]}
+    ],
+    "maxRetries": 1,
+    "externalEffects": false
+  },
+  "scenarios": {
+    "partial_failure": {
+      "overall": "blocked",
+      "events": [
+        {"node": "orchestrator", "event": "completed", "attempt": 1},
+        {"node": "worker_prepare", "event": "completed", "attempt": 1},
+        {"node": "worker_apply", "event": "failed", "attempt": 1},
+        {"node": "verifier", "event": "blocked", "attempt": 0}
+      ]
+    },
+    "bounded_retry": {
+      "overall": "blocked",
+      "events": [
+        {"node": "orchestrator", "event": "completed", "attempt": 1},
+        {"node": "worker_prepare", "event": "completed", "attempt": 1},
+        {"node": "worker_apply", "event": "failed", "attempt": 1},
+        {"node": "worker_apply", "event": "failed", "attempt": 2},
+        {"node": "verifier", "event": "blocked", "attempt": 0}
+      ]
+    },
+    "checkpoint_resume": {
+      "overall": "succeeded",
+      "checkpoint": {"completed": ["orchestrator", "worker_prepare"]},
+      "events": [
+        {"node": "orchestrator", "event": "completed", "attempt": 1},
+        {"node": "worker_prepare", "event": "completed", "attempt": 1},
+        {"node": "worker_prepare", "event": "skipped_checkpoint", "attempt": 0},
+        {"node": "worker_apply", "event": "completed", "attempt": 1},
+        {"node": "verifier", "event": "passed", "attempt": 1}
+      ]
+    }
+  }
+}

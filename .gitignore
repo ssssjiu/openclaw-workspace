@@ -1,0 +1,38 @@
+# OpenClaw runtime state and local secrets
+MEMORY.md
+USER.md
+IDENTITY.md
+TOOLS.md
+openclaw-workspace-state.json
+inbox/
+loops/run-log.jsonl
+loops/STATE.json
+loops/graph-registry.json
+loops/.graph-registry.lock
+loops/*/runs/
+loops/*/rollback-drill-result.json
+verification/*/runs/
+verification/agent-graph-runs/
+verification/regression-runs/
+verification/taskflow-test-runs/
+verification/taskflow-request-registry/
+verification/fixtures/evaluator-run/
+sandbox-jobs/*/.git/
+sandbox-jobs/
+
+# Credentials, environment files, and generated output
+*.env
+*.env.*
+**/result.env
+**/credentials*
+**/*secret*
+**/*token*
+*.log
+*.tmp
+
+# Local editor and OS files
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+node_modules/

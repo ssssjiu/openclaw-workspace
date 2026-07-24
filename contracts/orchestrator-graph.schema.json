@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrchestratorWorkerVerifierGraph",
+  "type": "object",
+  "required": ["schemaVersion", "graphId", "nodes", "maxRetries", "externalEffects"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "graphId": {"type": "string", "minLength": 1},
+    "nodes": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "dependsOn"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "role": {"enum": ["orchestrator", "worker", "verifier"]},
+          "dependsOn": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "maxRetries": {"type": "integer", "minimum": 0, "maximum": 2},
+    "externalEffects": {"const": false}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "mode": "read-only",
+  "generatedAt": "2026-07-23T17:25:00+09:00",
+  "sources": {
+    "runLog": "/home/ssssjiu/.openclaw/workspace/loops/run-log.jsonl",
+    "taskflow": "/home/ssssjiu/.openclaw/workspace/verification/taskflow-test-runs/manual-20260723T052500Z/scenario-evidence-v2.json",
+    "adapterMatrix": "/home/ssssjiu/.openclaw/workspace/verification/adapter-promotion-matrix.md"
+  },
+  "runLog": {
+    "totalEvents": 76,
+    "passEvents": 39,
+    "blockedOrNeedsWork": 23,
+    "externalEffectClaims": 7
+  },
+  "taskflow": {
+    "scenarioCount": 6,
+    "pass": 6,
+    "blocked": 0,
+    "notRun": 0,
+    "mutations": 0
+  },
+  "orchestratorGraph": {
+    "graphEvents": 8,
+    "qualifiedGraphs": 1,
+    "coverageStatus": "PASS"
+  },
+  "adapterPolicy": {
+    "externalDeliveryAllowed": false,
+    "gitPushImplemented": false,
+    "pullRequestImplemented": false,
+    "deploymentImplemented": false,
+    "messageEmailImplemented": false
+  },
+  "interpretation": "Trend counts are evidence counts, not business success rates. Missing or NOT_RUN scenarios are never treated as PASS."
+}

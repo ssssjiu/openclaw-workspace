@@ -1,0 +1,25 @@
+{
+  "baselineId": "20260723T0908+09:00",
+  "purpose": "OpenClaw completion and security-hardening work baseline",
+  "scope": {
+    "config": "/home/ssssjiu/.openclaw/openclaw.json",
+    "workspace": "/home/ssssjiu/.openclaw/workspace",
+    "desktopPlan": "/mnt/c/Users/Mine/Desktop/OpenClaw_완성_및_보안강화_실행계획.md"
+  },
+  "keyFileSha256": {
+    "/home/ssssjiu/.openclaw/openclaw.json": "6c7b9ea46c3c4fc00ee1c33b876a25d5a30369fa8d4614463bae5d5b120ef26e",
+    "/home/ssssjiu/.openclaw/workspace/loops/STATE.json": "90ac70f5febcc523b02877c222eb7bece80017299ae20d5d65a59afd0bec78a0",
+    "/home/ssssjiu/.openclaw/workspace/verification/observability-schema.json": "352f7900a5de706e5e8218cf98502e884f09796cfa595e6031532af4e5c9f97b",
+    "/home/ssssjiu/.openclaw/workspace/loops/l3-demo/l3-demo.lobster": "8c5a7b05e4ef5638c1422c81198e04591473d48e6ce53a0f3b0170d768bbc818",
+    "/home/ssssjiu/.openclaw/workspace/loops/l3-demo/collect-observability.sh": "2654e0e9ba394aad216d662e3fea2116dc2a8f7cd07d4bc492579095f2596271",
+    "/home/ssssjiu/.openclaw/workspace/loops/repository-file-change/collect-observability.sh": "8d0bc6859d565cf69e6a0bfc5df070081a2b3568df354dd778d9c26c3a4dfe3f"
+  },
+  "currentFindings": [
+    "Gateway host health: OK",
+    "Security audit: 0 critical, 1 heuristic warning",
+    "L3 historical promotion evidence: PASS claim, current promotion recheck blocked by observability v1 artifact",
+    "repository-file-change historical promotion evidence: PASS claim, current promotion recheck blocked by observability v1 artifact",
+    "STATE.json remains BLOCKED_IDENTITY and requires synchronization after current evidence is revalidated"
+  ],
+  "safetyBoundary": "No Git push, PR, deployment, deletion, restart, credential change, or external message was performed while establishing this baseline."
+}

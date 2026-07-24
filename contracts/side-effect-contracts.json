@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "default": "DENY",
+  "contracts": {
+    "git_commit": {
+      "scope": "approved repository and named branch only",
+      "approval": "exact repository, branch, files, commit message",
+      "rollback": "revert commit or restore worktree before delivery",
+      "verifier": "git status, git diff --check, commit hash and parent verified",
+      "external": false
+    },
+    "git_push": {
+      "scope": "named repository, remote, and branch only",
+      "approval": "exact repository, remote, branch, commit range, force flag false",
+      "rollback": "revert commit with a new commit; force push forbidden by default",
+      "verifier": "remote ref equals approved commit and no unexpected refs changed",
+      "external": true
+    },
+    "pull_request": {
+      "scope": "named repository and base branch only",
+      "approval": "exact title, body, head, base, reviewers, labels",
+      "rollback": "close PR and delete branch only if separately approved",
+      "verifier": "PR URL, head/base refs, reviewers, and checks independently read",
+      "external": true
+    },
+    "deployment": {
+      "scope": "named service, environment, version, and region only",
+      "approval": "exact artifact digest, environment, rollout strategy, downtime budget",
+      "rollback": "known-good artifact digest and tested rollback command required",
+      "verifier": "deployment version, health checks, logs, and rollback readiness",
+      "external": true
+    },
+    "message_send": {
+      "scope": "named channel and recipient only",
+      "approval": "exact recipient, rendered content, attachments, and send count",
+      "rollback": "not reversible; compensating message requires separate approval",
+      "verifier": "delivery receipt and recipient confirmation where available",
+      "external": true
+    },
+    "file_delete": {
+      "scope": "explicit file list only; directories and globs forbidden",
+      "approval": "exact paths, sizes, hashes, retention period, recovery plan",
+      "rollback": "recoverable trash or verified backup required",
+      "verifier": "paths absent and backup/trash receipt present",
+      "external": false
+    },
+    "credential_change": {
+      "scope": "named credential, provider, and account only",
+      "approval": "exact account, reason, expiration, and rotation plan",
+      "rollback": "previous credential retained until post-change verification",
+      "verifier": "least-privilege access test and secret exposure scan",
+      "external": true
+    },
+    "service_restart": {
+      "scope": "named service and host only",
+      "approval": "exact service, reason, maintenance window, and recovery command",
+      "rollback": "restart previous version or restore service state",
+      "verifier": "health endpoint, process state, logs, and dependent checks",
+      "external": true
+    }
+  }
+}

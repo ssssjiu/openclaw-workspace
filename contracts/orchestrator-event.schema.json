@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrchestratorGraphEvent",
+  "type": "object",
+  "required": ["event", "graphId", "node", "role", "attempt", "checkpoint", "externalEffects"],
+  "properties": {
+    "event": {"enum": ["started", "completed", "failed", "blocked", "passed", "skipped_checkpoint"]},
+    "graphId": {"type": "string", "minLength": 1},
+    "node": {"type": "string", "minLength": 1},
+    "role": {"enum": ["orchestrator", "worker", "verifier"]},
+    "attempt": {"type": "integer", "minimum": 0, "maximum": 3},
+    "checkpoint": {"type": "string", "minLength": 1},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "externalEffects": {"const": false}
+  },
+  "additionalProperties": true
+}

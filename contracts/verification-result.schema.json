@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VerificationResult",
+  "type": "object",
+  "required": ["taskId", "status", "checks", "summary"],
+  "properties": {
+    "taskId": {"type": "string", "minLength": 1},
+    "status": {"enum": ["PASS", "NEEDS_WORK", "BLOCKED_EVALUATION"]},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["criterion", "result", "evidence"],
+        "properties": {
+          "criterion": {"type": "string"},
+          "result": {"enum": ["pass", "fail", "unknown"]},
+          "evidence": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "requiredFixes": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "string"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+{
+  "name": "code-lsp",
+  "version": "1.0.0",
+  "description": "Local TypeScript/JavaScript and Python language servers for OpenClaw",
+  "lspServers": [".lsp.json"]
+}

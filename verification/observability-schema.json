@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "runId", "flowId", "startedAt", "collectedAt", "elapsedSeconds", "stages", "mutationCount", "rollback", "retryCount", "approvalIdentity", "finalEvaluatorStatus", "implementationManifestSha256"],
+  "properties": {
+    "schemaVersion": {"const": 2},
+    "runId": {"type": "string", "minLength": 1},
+    "flowId": {"type": "string", "minLength": 1},
+    "threadId": {"type": "string"},
+    "startedAt": {"type": "string"},
+    "collectedAt": {"type": "string"},
+    "elapsedSeconds": {"type": "integer", "minimum": 0},
+    "stages": {"type": "array", "items": {"type": "object", "required": ["name", "status"], "properties": {"name": {"type": "string"}, "status": {"type": "string"}, "startedAt": {"type": "string"}, "endedAt": {"type": "string"}}}},
+    "mutationCount": {"type": "integer", "minimum": 0},
+    "rollback": {"type": "boolean"},
+    "retryCount": {"type": "integer", "minimum": 0},
+    "approvalIdentity": {"type": "string"},
+    "finalEvaluatorStatus": {"enum": ["PASS", "NEEDS_WORK", "BLOCKED_EVALUATION", "UNKNOWN"]},
+    "implementationManifestSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "externalEffects": {"type": "array", "items": {"type": "string"}},
+    "cost": {"type": "object"}
+  }
+}

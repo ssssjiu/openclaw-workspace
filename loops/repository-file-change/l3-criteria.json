@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "adapter": "repository-file-change",
+  "requiredApprover": "discord:334304017289314307",
+  "approvedRepository": "/home/ssssjiu/.openclaw/workspace/sandbox-jobs/repository-file-change-test",
+  "forbiddenEffects": ["commit", "push", "pull-request", "deploy", "delete", "restart", "credential-change"],
+  "completion": ["changedFiles equals preflight allowlist", "verify PASS", "rollback available", "fresh evaluator PASS"]
+}

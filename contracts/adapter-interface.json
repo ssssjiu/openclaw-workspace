@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "requiredRuntimeAdapters": {
+    "l3-demo": {"pipeline":"loops/l3-demo/l3-demo.lobster","requiredFiles":["preflight.sh","canary.sh","apply.sh","verify.sh","rollback.sh","fresh-verify.sh","collect-observability.sh","promotion-check.sh"],"requiredSteps":["preflight","approval","canary","apply","verify"]},
+    "repository-file-change": {"pipeline":"loops/repository-file-change/repository-file-change.lobster","requiredFiles":["preflight.sh","canary.sh","apply.sh","verify.sh","rollback.sh","fresh-verify.sh","collect-observability.sh","promotion-check.sh"],"requiredSteps":["preflight","approval","identity","canary","apply","verify"]},
+    "git-commit": {"pipeline":"loops/git-commit/git-commit.lobster","requiredFiles":["preflight.sh","canary.sh","apply.sh","verify.sh","rollback.sh","fresh-verify.sh"],"requiredSteps":["preflight","approval","identity","canary","commit","verify"]}
+  },
+  "blockedPolicyAdapters": {"git-push":"external delivery is intentionally disabled","pull-request":"not implemented","deployment":"not implemented","message-email":"not implemented"}
+}

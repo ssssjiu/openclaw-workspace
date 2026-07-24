@@ -1,0 +1,8 @@
+{
+  "classification": "TIME_SENSITIVE",
+  "asOf": "2026-07-23T00:00:00+09:00",
+  "effectiveDateOrVersion": "",
+  "sources": [],
+  "claims": [{"id":"claim-1","text":"Unsourced current claim","evidence":""}],
+  "uncertainties": []
+}

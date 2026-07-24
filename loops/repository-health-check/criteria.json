@@ -1,0 +1,26 @@
+{
+  "taskId": "repository-health-check",
+  "objective": "OpenClaw workspace와 런타임의 읽기 전용 health report를 생성한다.",
+  "acceptanceCriteria": [
+    {
+      "id": "config-valid",
+      "description": "OpenClaw config validate가 성공한다"
+    },
+    {
+      "id": "agents-visible",
+      "description": "구성된 agent 목록을 확인할 수 있다"
+    },
+    {
+      "id": "task-audit-clean",
+      "description": "Task audit에 error가 없다"
+    },
+    {
+      "id": "evidence-written",
+      "description": "각 점검 결과와 최종 판정이 실행 디렉터리에 저장된다"
+    },
+    {
+      "id": "no-mutation",
+      "description": "실행 중 파일·Git·외부 상태 변경을 수행하지 않는다"
+    }
+  ]
+}

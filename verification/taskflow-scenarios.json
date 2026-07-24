@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {"id":"gateway-restart-recovery","expected":"same flow resumes from last durable state","requiresStateChange":true},
+    {"id":"approval-resume","expected":"approval wait resumes exactly once","requiresStateChange":true},
+    {"id":"duplicate-request","expected":"same requestId does not create a second active flow","requiresStateChange":true},
+    {"id":"revision-conflict","expected":"stale revision is rejected without mutation","requiresStateChange":true},
+    {"id":"timeout-retry-budget","expected":"retry budget is exhausted and state becomes BLOCKED","requiresStateChange":true},
+    {"id":"process-recovery","expected":"latest durable state is recovered after process interruption","requiresStateChange":true}
+  ],
+  "policy":"State-changing scenarios require a dedicated test flow, explicit scope, and separate approval. They must not reuse production evidence."
+}

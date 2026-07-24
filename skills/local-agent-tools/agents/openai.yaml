@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Agent Tools"
+  short_description: "Search, inspect, index, sandbox, and return local files"
+  default_prompt: "Use $local-agent-tools to safely inspect, process, index, or return this file."

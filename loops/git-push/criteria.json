@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "adapter": "git-push",
+  "requiredApprover": "discord:334304017289314307",
+  "scopeRoot": "/home/ssssjiu/.openclaw/workspace",
+  "allowedEffects": ["update one named remote ref to one approved commit"],
+  "forbiddenEffects": ["force-push", "pull-request", "deploy", "delete", "restart", "credential-change"],
+  "requiredEvidence": ["preflight.json", "canary.json", "push.json", "verification.json", "identity.json"],
+  "rollback": "revert with a new approved commit and push; force push forbidden"
+}
