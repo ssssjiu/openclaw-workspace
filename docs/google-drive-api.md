@@ -28,3 +28,14 @@ python3 tools/google-drive-upload.py README.md
 도구는 root에 `OpenClaw Workspace` 폴더를 만들거나 기존 폴더를 재사용합니다.
 
 권한은 생성·업로드한 파일에 한정된 `drive.file` scope를 사용합니다.
+
+## 전체 작업공간 백업
+
+```bash
+bash tools/backup-workspace-to-drive.sh
+```
+
+추적 중인 Git 파일만 백업 허용 목록으로 사용합니다. 따라서 인증정보, 토큰,
+개인 메모리, 실행 상태 등 `.gitignore` 대상은 포함되지 않습니다. 임시 압축파일은
+업로드가 끝나면 컴퓨터에서 자동 삭제되고, Drive의 `OpenClaw Workspace Backups`
+폴더에만 남습니다.
