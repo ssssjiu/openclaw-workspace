@@ -39,3 +39,8 @@ bash tools/backup-workspace-to-drive.sh
 개인 메모리, 실행 상태 등 `.gitignore` 대상은 포함되지 않습니다. 임시 압축파일은
 업로드가 끝나면 컴퓨터에서 자동 삭제되고, Drive의 `OpenClaw Workspace Backups`
 폴더에만 남습니다.
+
+## 자동 백업
+
+사용자 크론에 매일 03:00(KST) 자동 백업이 등록되어 있습니다. 기존 시스템의
+다른 크론 작업은 변경하지 않습니다.
