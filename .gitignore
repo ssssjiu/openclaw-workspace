@@ -23,6 +23,9 @@ sandbox-jobs/
 # Credentials, environment files, and generated output
 *.env
 *.env.*
+client_secret*.json
+token*.json
+google-drive-credentials/
 **/result.env
 **/credentials*
 **/*secret*
