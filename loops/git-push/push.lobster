@@ -3,8 +3,8 @@ steps:
   - id: preflight
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-push/preflight.sh
-      /home/ssssjiu/.openclaw/workspace/sandbox-jobs/repository-file-change-test
-      origin master /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
+      /home/ssssjiu/.openclaw/workspace origin master
+      /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
 
   - id: approval
     approval:
@@ -24,7 +24,7 @@ steps:
     when: $approval.approved
 
   - id: push
-    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/push.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
+    command: env OPENCLAW_ENABLE_EXTERNAL_DELIVERY=1 bash /home/ssssjiu/.openclaw/workspace/loops/git-push/push.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
     when: $approval.approved
 
   - id: verify
