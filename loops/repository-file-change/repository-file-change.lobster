@@ -32,3 +32,18 @@ steps:
     command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/l3-verify.sh
     stdin: $apply.stdout
     when: $approval.approved
+
+  - id: rollback
+    command: bash -lc 'packet=$(cat); run_dir=$(printf "%s" "$packet" | jq -r .runDir); bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/rollback.sh "$run_dir"'
+    stdin: $verify.stdout
+    when: $approval.approved
+
+  - id: evaluator
+    command: bash -lc 'packet=$(cat); run_dir=$(printf "%s" "$packet" | jq -r .runDir); bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/fresh-verify.sh "$run_dir"'
+    stdin: $verify.stdout
+    when: $approval.approved
+
+  - id: observability
+    command: bash -lc 'packet=$(cat); run_dir=$(printf "%s" "$packet" | jq -r .runDir); bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/collect-observability.sh "$run_dir" "${LOBSTER_APPROVAL_FLOW_ID:-}"'
+    stdin: $verify.stdout
+    when: $approval.approved

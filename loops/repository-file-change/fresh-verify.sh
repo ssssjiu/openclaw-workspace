@@ -12,8 +12,19 @@ evidence="$(jq -cn --slurpfile preflight "$run_dir/preflight.json" --slurpfile a
 implementation_hash="$(bash "$(dirname "${BASH_SOURCE[0]}")/implementation-hash.sh" 2>/dev/null || true)"
 jq -e --arg implementationHash "$implementation_hash" '.implementationManifestSha256 == $implementationHash' "$run_dir/preflight.json" >/dev/null 2>&1 || { jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["implementation manifest drift"],summary:"Fresh evaluator refused a packet created by a different adapter implementation."}' > "$result"; exit 2; }
 message="You are a fresh-context read-only evaluator. Do not call tools. Return exactly one JSON object and no markdown. PASS only if preflight.status is PREFLIGHT_PASS, apply.status is APPLY_PASS, verification.status is VERIFY_PASS, rollback.status is ROLLBACK_PASS, identity.status is IDENTITY_PASS, identity.source is gateway_verified, preflight.implementationManifestSha256 equals $implementation_hash, and apply.changedFiles equals preflight.changedFiles. Evidence: $evidence"
-session_key="${OPENCLAW_EVALUATOR_SESSION_KEY:-agent:evaluator:repository-file-change-$(basename "$run_dir")-final}"
-bash "$workspace_root/verification/require-agent-graph.sh" "${OPENCLAW_GRAPH_ID:-}" "$session_key" || { jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["evaluator graph binding missing or invalid"],summary:"Fresh evaluator refused to run without a durable graph binding."}' > "$result"; exit 2; }
+run_name="$(basename "$run_dir")"
+session_key="agent:evaluator:repository-file-change-${run_name}-final"
+graph_id="repository-file-change-evaluator-${run_name}"
+graph_status=BLOCKED
+if ! bash "$workspace_root/loops/graph-registry.sh" acquire "$graph_id" "$run_name" "${session_key}" "$session_key" 600 >/dev/null 2>&1; then
+  jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["evaluator graph binding unavailable"],summary:"Fresh evaluator refused to run because its dedicated graph binding could not be acquired."}' > "$result"
+  exit 2
+fi
+cleanup_graph() {
+  bash "$workspace_root/loops/graph-registry.sh" close "$graph_id" "$graph_status" >/dev/null 2>&1 || true
+}
+trap cleanup_graph EXIT
+bash "$workspace_root/verification/require-agent-graph.sh" "$graph_id" "$session_key" || { jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["evaluator graph binding missing or invalid"],summary:"Fresh evaluator refused to run without a valid dedicated graph binding."}' > "$result"; exit 2; }
 openclaw agent --agent evaluator --session-key "$session_key" --thinking off --message "$message" --json --timeout 180 > "$raw" || { jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["evaluator process failed"],summary:"Fresh evaluator unavailable."}' > "$result"; exit 2; }
 jq -e '.result.payloads[0].text' "$raw" >/dev/null 2>&1 || { jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["evaluator response missing"],summary:"Fresh evaluator returned no payload."}' > "$result"; exit 2; }
 jq -r '.result.payloads[0].text' "$raw" > "$result"
@@ -53,6 +64,7 @@ else
   exit 2
 fi
 status="$(jq -r .status "$result")"
+graph_status=COMPLETED
 sha256sum "$result" > "$run_dir/evaluator-result.sha256"
 printf '%s\n' "taskId=repository-file-change" "status=$status" "evaluatorResult=$result"
 [[ "$status" == PASS ]]
