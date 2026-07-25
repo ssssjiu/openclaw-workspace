@@ -16,7 +16,7 @@ expect_blocked() {
   if env -i PATH="$PATH" "${base_env[@]}" \
     LOBSTER_APPROVAL_CREATED_AT_MS="$created" \
     LOBSTER_APPROVAL_EXPIRES_AT_MS="$expires" \
-    "$guard" "$fixture" >/dev/null 2>&1; then
+    bash "$guard" "$fixture" >/dev/null 2>&1; then
     echo "STALE_APPROVAL_TEST_FAIL: $name"
     return 1
   fi
@@ -27,4 +27,5 @@ expect_blocked() {
 expect_blocked stale 0 9999999999999 || exit 1
 expect_blocked future 9999999999999 99999999999999 || exit 1
 expect_blocked expired 1 2 || exit 1
+expect_blocked missing '' '' || exit 1
 echo 'STALE_APPROVAL_REGRESSION_PASS cases=3'
