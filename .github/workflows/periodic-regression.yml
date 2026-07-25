@@ -1,0 +1,41 @@
+name: periodic-regression
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: periodic-regression
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install verification dependencies
+        run: sudo apt-get update && sudo apt-get install --yes jq ripgrep
+
+      - name: Validate adapter contracts
+        run: bash verification/validate-adapter-interface.sh
+
+      - name: Run structural and hallucination regressions
+        run: |
+          bash verification/run-structural-regression.sh
+          bash verification/hallucination-negative-regression.sh
+
+      - name: Run security regression
+        run: bash verification/run-security-static-regression.sh
+
+      - name: Run continuous regression gate
+        run: bash verification/run-continuous-regression.sh
+
+      - name: Record host-only approval bridge status
+        run: bash verification/check-approval-bridge.sh
