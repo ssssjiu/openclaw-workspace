@@ -40,10 +40,10 @@ steps:
 
   - id: evaluator
     command: bash -lc 'packet=$(cat); run_dir=$(printf "%s" "$packet" | jq -r .runDir); bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/fresh-verify.sh "$run_dir"'
-    stdin: $rollback.stdout
+    stdin: $verify.stdout
     when: $approval.approved
 
   - id: observability
     command: bash -lc 'packet=$(cat); run_dir=$(printf "%s" "$packet" | jq -r .runDir); bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/collect-observability.sh "$run_dir" "${LOBSTER_APPROVAL_FLOW_ID:-}"'
-    stdin: $rollback.stdout
+    stdin: $verify.stdout
     when: $approval.approved
