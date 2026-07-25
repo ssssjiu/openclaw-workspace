@@ -7,13 +7,14 @@ steps:
       'chore: apply approved fixture change'
 
   - id: approval
+    command: printf '{"approvalReady":true}\n'
     approval:
       prompt: >-
         Approve exactly one local Git commit for the named repository, branch,
         staged files, diff hash, and commit message in the preflight packet.
         Push, PR, deployment, deletion, restart, and credential changes are
         forbidden.
-      required_approver: "Chat approval (discord:334304017289314307)"
+      required_approver: "discord:334304017289314307"
     stdin: $preflight.stdout
 
   - id: identity

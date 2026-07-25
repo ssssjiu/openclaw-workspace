@@ -4,6 +4,7 @@ steps:
     command: bash /home/ssssjiu/.openclaw/workspace/loops/l3-demo/preflight.sh
 
   - id: approval
+    command: printf '{"approvalReady":true}\n'
     approval:
       prompt: >-
         Approve L3 controlled mutation for the exact target and hashes in the
@@ -13,7 +14,7 @@ steps:
       # OpenClaw's Discord approval runtime supplies the authenticated principal
       # in this envelope. The identity script canonicalizes it back to the
       # contract value before any mutation step can run.
-      required_approver: "Chat approval (discord:334304017289314307)"
+      required_approver: "discord:334304017289314307"
     stdin: $preflight.stdout
 
   - id: identity
