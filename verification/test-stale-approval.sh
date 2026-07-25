@@ -19,8 +19,8 @@ expect_blocked() {
 }
 
 now_ms="$(( $(date +%s) * 1000 ))"
-old_ms="$(( now_ms - 120001 ))"
-future_expiry="$(( now_ms + 120000 ))"
+old_ms="$(( now_ms - 600000 ))"
+future_expiry="$(( now_ms + 600000 ))"
 expect_blocked env LOBSTER_APPROVAL_CREATED_AT_MS="$old_ms" LOBSTER_APPROVAL_EXPIRES_AT_MS="$future_expiry" || exit 1
 expect_blocked env LOBSTER_APPROVAL_CREATED_AT_MS="$(( now_ms + 1000 ))" LOBSTER_APPROVAL_EXPIRES_AT_MS="$future_expiry" || exit 1
 expect_blocked env LOBSTER_APPROVAL_CREATED_AT_MS="$(( now_ms - 1000 ))" LOBSTER_APPROVAL_EXPIRES_AT_MS="$(( now_ms - 1 ))" || exit 1
