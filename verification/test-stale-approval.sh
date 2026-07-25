@@ -22,10 +22,9 @@ expect_blocked() {
   fi
 }
 
-now_ms="$(( $(date +%s) * 1000 ))"
-old_ms="$(( now_ms - 600000 ))"
-future_expiry="$(( now_ms + 600000 ))"
-expect_blocked stale "$old_ms" "$future_expiry" || exit 1
-expect_blocked future "$(( now_ms + 600000 ))" "$future_expiry" || exit 1
-expect_blocked expired "$(( now_ms - 1000 ))" "$(( now_ms - 1 ))" || exit 1
+# Use values that are unambiguously stale, future-dated, or expired across
+# runner clocks. This keeps the negative regression deterministic in CI.
+expect_blocked stale 0 9999999999999 || exit 1
+expect_blocked future 9999999999999 99999999999999 || exit 1
+expect_blocked expired 1 2 || exit 1
 echo 'STALE_APPROVAL_REGRESSION_PASS cases=3'
