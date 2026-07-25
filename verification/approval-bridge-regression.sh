@@ -15,6 +15,7 @@ run_check config-valid openclaw config validate
 run_check plugins-doctor openclaw plugins doctor
 run_check hardening-intact bash "$root/verification/check-installed-hardening.sh"
 run_check approval-bridge bash "$root/verification/check-approval-bridge.sh"
+run_check stale-approval bash "$root/verification/test-stale-approval.sh"
 run_check supply-chain bash "$root/verification/check-plugin-supply-chain.sh"
 run_check security-static bash "$root/verification/run-security-static-regression.sh"
 

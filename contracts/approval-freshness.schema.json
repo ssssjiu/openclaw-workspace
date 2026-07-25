@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/contracts/approval-freshness.schema.json",
+  "title": "Approval freshness evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["createdAtMs", "expiresAtMs", "verifiedAtMs", "maxAgeMs"],
+  "properties": {
+    "createdAtMs": {"type": "integer", "minimum": 0},
+    "expiresAtMs": {"type": "integer", "minimum": 0},
+    "verifiedAtMs": {"type": "integer", "minimum": 0},
+    "maxAgeMs": {"type": "integer", "const": 120000}
+  }
+}
