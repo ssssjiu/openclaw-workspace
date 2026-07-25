@@ -36,3 +36,27 @@ steps:
     command: bash /home/ssssjiu/.openclaw/workspace/loops/l3-demo/verify.sh
     stdin: $preflight.stdout
     when: $approval.approved
+
+  - id: rollback
+    command: >-
+      bash -lc 'packet=$(cat); run_id=$(printf "%s" "$packet" | jq -r .runId);
+      bash /home/ssssjiu/.openclaw/workspace/loops/l3-demo/rollback.sh "$run_id"'
+    stdin: $verify.stdout
+    when: $approval.approved
+
+  - id: evaluator
+    command: >-
+      bash -lc 'packet=$(cat); run_id=$(printf "%s" "$packet" | jq -r .runId);
+      bash /home/ssssjiu/.openclaw/workspace/loops/l3-demo/fresh-verify.sh
+      /home/ssssjiu/.openclaw/workspace/loops/l3-demo/runs/$run_id'
+    stdin: $verify.stdout
+    when: $approval.approved
+
+  - id: observability
+    command: >-
+      bash -lc 'packet=$(cat); run_id=$(printf "%s" "$packet" | jq -r .runId);
+      bash /home/ssssjiu/.openclaw/workspace/loops/l3-demo/collect-observability.sh
+      /home/ssssjiu/.openclaw/workspace/loops/l3-demo/runs/$run_id
+      "${LOBSTER_APPROVAL_FLOW_ID:-}"'
+    stdin: $verify.stdout
+    when: $approval.approved

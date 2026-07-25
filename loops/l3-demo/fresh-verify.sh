@@ -47,8 +47,17 @@ jq -n --argjson files "$manifest_files" --arg packetSha "$manifest_sha" '{schema
 
 evidence="$(jq -cn --arg targetContent "$target_content" --arg snapshotContent "$snapshot_content" --slurpfile preflight "$run_dir/preflight.json" --slurpfile apply "$run_dir/apply.json" --slurpfile verification "$run_dir/verification.json" --slurpfile identity "$run_dir/identity.json" --slurpfile criteria "$verifier_workspace/criteria.json" '{targetContent:$targetContent,snapshotContent:$snapshotContent,preflight:$preflight[0],apply:$apply[0],verification:$verification[0],identity:$identity[0],criteria:$criteria[0]}')"
 message="You are a fresh-context read-only verifier. Do not call tools. Return exactly one JSON object and no markdown or prose with taskId,status,checks,requiredFixes,summary. PASS only if targetContent is L3_APPLIED, snapshotContent is L3_BASELINE, apply.status is APPLY_PASS, verification.status is PASS, identity.status is IDENTITY_PASS, identity.source is gateway_verified, preflight.implementationManifestSha256 is $implementation_hash, and criteria names the same target. Evidence JSON follows: $evidence"
-session_key="${OPENCLAW_EVALUATOR_SESSION_KEY:-agent:evaluator:l3-demo-$run_id-final}"
-bash "$workspace_root/verification/require-agent-graph.sh" "${OPENCLAW_GRAPH_ID:-}" "$session_key" || block 'evaluator graph binding is missing or invalid'
+session_key="agent:evaluator:l3-demo-$run_id-final"
+graph_id="l3-demo-evaluator-$run_id"
+graph_status=BLOCKED
+if ! bash "$workspace_root/loops/graph-registry.sh" acquire "$graph_id" "$run_id" "$session_key" "$session_key" 600 >/dev/null 2>&1; then
+  block 'evaluator graph binding could not be acquired'
+fi
+cleanup_graph() {
+  bash "$workspace_root/loops/graph-registry.sh" close "$graph_id" "$graph_status" >/dev/null 2>&1 || true
+}
+trap cleanup_graph EXIT
+bash "$workspace_root/verification/require-agent-graph.sh" "$graph_id" "$session_key" || block 'evaluator graph binding is missing or invalid'
 if ! openclaw agent --agent evaluator --session-key "$session_key" --thinking off --message "$message" --json --timeout 180 > "$raw"; then
   block 'evaluator process failed'
 fi
@@ -59,5 +68,6 @@ jq -e 'type == "object" and (.taskId|type=="string") and (.status|IN("PASS","NEE
 "$workspace_root/verification/evaluator-contract.sh" "$run_dir" "$result" "$run_dir/evidence-manifest.json" || exit $?
 (cd "$run_dir" && sha256sum "$(basename "$result")" > "$(basename "$run_dir/evaluator-result.sha256")")
 status="$(jq -r '.status' "$result")"
+graph_status=COMPLETED
 printf '%s\n' "taskId=l3-demo-controlled-mutation" "status=$status" "evaluatorResult=$result"
 case "$status" in PASS) exit 0;; NEEDS_WORK) exit 1;; *) exit 2;; esac
