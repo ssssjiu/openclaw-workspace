@@ -13,7 +13,7 @@ base_env=(
 )
 expect_blocked() {
   local name="$1" created="$2" expires="$3"
-  if env "${base_env[@]}" \
+  if env -i PATH="$PATH" "${base_env[@]}" \
     LOBSTER_APPROVAL_CREATED_AT_MS="$created" \
     LOBSTER_APPROVAL_EXPIRES_AT_MS="$expires" \
     "$guard" "$fixture" >/dev/null 2>&1; then
