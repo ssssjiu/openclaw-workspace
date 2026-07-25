@@ -24,10 +24,21 @@ approval. There must first be a delivery adapter that:
 4. resumes the managed flow with the trusted sender context; and
 5. records `identity.json` and the delivery event in the audit log.
 
-Until this adapter exists, v9 remains waiting and no mutation is permitted.
 No external Discord message was sent automatically during this investigation.
-The existing v9 wait is not retroactively converted into a plugin approval;
-the Lobster-to-plugin-approval adapter is still required for a new cycle.
+The existing v9 wait is not retroactively converted into a plugin approval.
+
+## Current installed bridge
+
+The current installed Lobster bundle now contains a native bridge that calls
+`plugin.approval.request`, waits with `plugin.approval.waitDecision`, binds the
+authenticated `decision.resolvedBy` to `approvalIdentity`, and preserves the
+Discord-origin target. `verification/check-approval-bridge.sh` and the
+installed-hardening regression confirm those markers without sending a message.
+
+This proves the static bridge contract only. A real Discord-origin positive
+cycle is still required to prove delivery, authenticated interaction, managed
+flow resume, and post-mutation evidence. Until that cycle is explicitly
+approved and passes, no mutation is permitted.
 
 ## v10 adapter test
 

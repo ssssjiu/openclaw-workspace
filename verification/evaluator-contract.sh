@@ -13,7 +13,7 @@ fail() { printf 'EVALUATOR_CONTRACT_BLOCKED: %s\n' "$1" >&2; exit 2; }
 [[ -f "$result" ]] || fail 'evaluator result missing'
 [[ -f "$manifest" ]] || fail 'evidence manifest missing'
 jq -e 'type == "object" and (.taskId|type=="string") and (.status|IN("PASS","NEEDS_WORK","BLOCKED_EVALUATION")) and (.checks|type=="array") and (.requiredFixes|type=="array") and (.summary|type=="string")' "$result" >/dev/null || fail 'result schema invalid'
-jq -e '(.checks | all(type == "object" and (.criterion|type=="string") and (.result|IN("pass","fail","unknown")) and (.evidence|type=="string")))' "$result" >/dev/null || fail 'check item schema invalid'
+jq -e '(.checks|length > 0) and (.checks | all(type == "object" and (.criterion|type=="string" and length > 0) and (.result|IN("pass","fail","unknown")) and (.evidence|type=="string" and length > 0)))' "$result" >/dev/null || fail 'check item schema invalid or evidence missing'
 jq -e 'type == "object" and (.schemaVersion == 1) and (.files|type=="array") and (.packetSha256|type=="string" and length == 64)' "$manifest" >/dev/null || fail 'manifest schema invalid'
 while IFS=$'\t' read -r path expected; do
   [[ -n "$path" ]] || continue
@@ -32,6 +32,6 @@ packet="$(jq -cS 'del(.packetSha256)' "$manifest")"
 packet_sha="$(printf '%s' "$packet" | sha256sum | awk '{print $1}')"
 [[ "$(jq -r .packetSha256 "$manifest")" == "$packet_sha" ]] || fail 'manifest packet hash mismatch'
 if [[ "$(jq -r .status "$result")" == "PASS" ]]; then
-  jq -e 'all(.checks[]; .result == "pass") and (.requiredFixes|length == 0)' "$result" >/dev/null || fail 'PASS contains failed/unknown checks or required fixes'
+  jq -e 'all(.checks[]; .result == "pass" and (.evidence|length > 0)) and (.requiredFixes|length == 0)' "$result" >/dev/null || fail 'PASS contains failed/unknown checks, missing evidence, or required fixes'
 fi
 printf '%s\n' 'EVALUATOR_CONTRACT_PASS'

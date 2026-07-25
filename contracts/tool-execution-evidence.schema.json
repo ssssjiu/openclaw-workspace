@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ToolExecutionEvidence",
+  "type": "object",
+  "required": ["runId", "tool", "command", "target", "startedAt", "finishedAt", "exitCode", "artifact"],
+  "properties": {
+    "runId": {"type": "string", "minLength": 1},
+    "tool": {"type": "string", "minLength": 1},
+    "command": {"type": "string", "minLength": 1},
+    "target": {"type": "string", "minLength": 1},
+    "startedAt": {"type": "string", "format": "date-time"},
+    "finishedAt": {"type": "string", "format": "date-time"},
+    "exitCode": {"type": "integer"},
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "externalEffects": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}

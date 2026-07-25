@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-07-25",
+  "scope": "OpenClaw harness, loop, approval, evidence, and verification baseline",
+  "gates": {
+    "configValidate": "PASS",
+    "gatewayHealth": "PASS",
+    "securityCritical": 0,
+    "securityWarnings": 1,
+    "structuralRegression": "PASS",
+    "liveOrchestratorConnection": "PASS",
+    "taskAuditErrors": 0,
+    "taskAuditWarnings": 5,
+    "externalEffects": [],
+    "mutations": []
+  },
+  "knownWarnings": [
+    {
+      "kind": "task_flow",
+      "count": 5,
+      "classification": "unclassified stale waiting/blocked operational-test flows",
+      "requiredAction": "classify before production readiness"
+    },
+    {
+      "kind": "security",
+      "count": 1,
+      "classification": "Discord allowlist multi-user heuristic",
+      "requiredAction": "retain separate trust boundary if access expands"
+    }
+  ],
+  "promotion": {
+    "status": "BLOCKED_PENDING_APPROVAL_AND_EVIDENCE_GATES",
+    "forbiddenUntilPass": [
+      "commit",
+      "push",
+      "deployment",
+      "external_message",
+      "deletion",
+      "unattended_mutation"
+    ]
+  },
+  "evidence": {
+    "structural": "verification/run-structural-regression.sh",
+    "liveOrchestrator": "verification/validate-live-orchestrator-connection.sh",
+    "security": "openclaw security audit --json",
+    "taskAudit": "openclaw tasks audit --json"
+  }
+}

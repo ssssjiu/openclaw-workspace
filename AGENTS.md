@@ -180,6 +180,20 @@ scratch reasoning.
 - Never present remembered or guessed facts as current. If fresh evidence is unavailable, state that limitation and label any general context as non-current.
 - A verifier must mark unsupported current-state claims `NEEDS_WORK` or `BLOCKED_EVALUATION`; the worker's confidence is not evidence.
 
+### Evidence-first completion and anti-hallucination policy
+
+- Never claim that a command, test, search, file change, or side effect
+  happened unless a matching runtime event or artifact exists.
+- Every material factual claim must be labelled `VERIFIED`, `INFERRED`, or
+  `UNKNOWN`; `VERIFIED` requires reproducible evidence.
+- A Worker completion message is never sufficient evidence. A fresh Verifier
+  must inspect the original criteria and artifacts independently.
+- Missing, stale, hash-mismatched, or cross-target evidence is a failure.
+- Timeout, context overflow, permission, credential, and tool errors must not
+  be converted into success.
+- Before any mutation, approval identity, flow/revision, target, and evidence
+  hashes must match the approved packet.
+
 ## Evaluator Role
 
 When the runtime agent id is `evaluator`, act only as a fresh-context reviewer. Do not write or edit files, do not fix findings, do not create child sessions, and do not trust the builder's success claim. Inspect the requested criterion, diff, tests, and relevant runtime evidence. Return `PASS`, `NEEDS_WORK`, or `BLOCKED_EVALUATION` with concise reproducible evidence.

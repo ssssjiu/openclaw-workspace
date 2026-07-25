@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "recordedAt": "2026-07-25T17:02:00+09:00",
+  "flowId": "2edd0ea0-c4c7-4a7c-acf5-b6d090ef58d4",
+  "flowRevision": 2,
+  "approvalIdentity": "discord:334304017289314307",
+  "approvalSource": "gateway_verified",
+  "target": "loops/l3-demo/target.txt",
+  "targetFinalState": "L3_BASELINE",
+  "baselineSha256": "e91e543f8aa4e4126d8db26499e5361922a02b289fb1957c3a369456fddb07d8",
+  "evaluator": "PASS",
+  "rollback": "PASS",
+  "l1Shadow": {
+    "status": "PASS",
+    "runId": "20260725T082346Z",
+    "mutationCount": 0,
+    "externalEffects": []
+  },
+  "l2Promotion": {
+    "status": "PASS",
+    "runId": "20260725T083845Z",
+    "flowId": "9b0fe7c4-14a4-444c-8d6b-b8c72de1e95c",
+    "flowRevision": 2,
+    "runtimeReadiness": "PASS",
+    "securityCritical": 0,
+    "productionWaitingOrBlocked": 0,
+    "evidenceCoverage": "100%",
+    "promotionChecks": "9/9",
+    "observabilityV2": "PASS",
+    "observabilitySha256": "8af9c9157be47457a779b2af3c1d10fa83f02cf0161844479a8340f16e90483f",
+    "promotionResultSha256": "29dca1135865116a5b860090144bcd7871dbf62a507427d14532d67feb640f29",
+    "evaluatorResultSha256": "28bbf02aefd4aff7bbbd42bf5cd3845b2453858711e967036e466119faa8d48a",
+    "rollbackResultSha256": "6af4a5b6a6077495d04d0f2bd3139b98aeb88b71b0a76d70b1eb13eb9c847ac1"
+  },
+  "l3RestrictedAutomationReview": {
+    "status": "PASS",
+    "scope": "l3-demo single approved workspace fixture",
+    "externalDelivery": "disabled",
+    "commitPushDeploy": "not-run",
+    "securityCritical": 0,
+    "staticAndHallucinationRegression": "PASS"
+  },
+  "taskflowStaleReview": {
+    "status": "PASS",
+    "inventoryCount": 120,
+    "productionWaitingOrBlocked": 0,
+    "verificationOwnerAction": 5,
+    "automaticCancelOrDelete": false,
+    "classification": "temporary-report-cleaned"
+  },
+  "negativeRegression": {
+    "fakeApproval": "PASS",
+    "wrongFlow": "PASS",
+    "hallucination": "PASS"
+  },
+  "detailedEvidence": "ephemeral-cleaned",
+  "retention": "minimal-receipt-only"
+}

@@ -16,3 +16,15 @@ Return only a JSON object conforming to
 `PASS`, `NEEDS_WORK`, or `BLOCKED_EVALUATION`. Include one check per criterion,
 the exact evidence location, required fixes, and a concise summary. Do not
 provide hidden chain-of-thought.
+
+## Anti-hallucination checks
+
+- Reconcile every claimed command with a runtime event and exit code.
+- Reconcile every claimed file or side effect with current state and target
+  identity.
+- Reject stale, missing, hash-mismatched, or cross-repository evidence.
+- Reject Worker-only completion claims and same-session self-verification.
+- Treat timeout, permission, credential, and context-overflow results as
+  failure or blocked evaluation, never as success.
+- PASS requires every criterion to be `pass`; any `unknown` requires
+  `NEEDS_WORK` or `BLOCKED_EVALUATION`.

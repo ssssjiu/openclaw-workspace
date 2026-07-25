@@ -18,6 +18,14 @@ description: Turn a substantial request into a bounded, evidence-producing task 
    `BLOCKED_EVALUATION` to the owner with the evidence and next decision.
 8. Persist the terminal state and report evidence, not confidence.
 
+## Evidence binding
+
+For every material acceptance criterion, create an evidence entry before
+delegating verification. A completion claim is not evidence. The evidence must
+identify the command or source, target, retrieval/execution time, and artifact
+hash where an artifact exists. If a criterion cannot be evidenced, route it as
+`UNKNOWN` or `BLOCKED_EVALUATION`; never upgrade it to PASS from confidence.
+
 Runtime requirement: an actual orchestrator runner must emit graph events with a
 shared `graphId` for the Orchestrator, each Worker, and the fresh Verifier. The
 report-only smoke runner is `verification/run-agent-orchestrator-smoke.sh`; it

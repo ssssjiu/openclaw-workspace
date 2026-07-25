@@ -23,6 +23,24 @@ require 'verification/validate-agent-orchestrator-runtime.sh' 'invalid, unsafe, 
 require 'verification/check-discord-isolation.sh' 'DISCORD_ISOLATION_INTACT'
 require 'verification/check-agent-graph-hook.sh' 'AGENT_GRAPH_HOOK_INTACT'
 
+for schema in \
+  contracts/claim-evidence.schema.json \
+  contracts/tool-execution-evidence.schema.json \
+  contracts/freshness-evidence.schema.json \
+  verification/BASELINE-20260725.json; do
+  jq empty "$root/$schema" >/dev/null 2>&1 || failures+=("$schema:invalid-json")
+done
+
+bash "$root/verification/hallucination-negative-regression.sh" >/dev/null 2>&1 \
+  || failures+=("hallucination-negative-regression")
+bash "$root/verification/test-fake-approval.sh" >/dev/null 2>&1 \
+  || failures+=("fake-approval-regression")
+bash "$root/verification/test-wrong-flow-resume.sh" >/dev/null 2>&1 \
+  || failures+=("wrong-flow-regression")
+bash "$root/verification/check-approval-bridge.sh" >/dev/null 2>&1 \
+  || failures+=("approval-bridge-static")
+require 'verification/validate-gateway-health-evidence.sh' 'GATEWAY_HEALTH_EVIDENCE_BLOCKED'
+
 if (( ${#failures[@]} )); then
   printf '%s\n' 'SECURITY_STATIC_REGRESSION_BLOCKED'
   printf ' - %s\n' "${failures[@]}"

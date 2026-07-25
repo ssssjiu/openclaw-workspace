@@ -355,3 +355,58 @@ side-effect contracts remain intentionally out of scope.
 - Promotion is adapter-specific. See
   `verification/adapter-promotion-matrix.md`; a PASS from one adapter cannot
   authorize another adapter's side effect.
+
+## 2026-07-24 runtime application and verification
+
+- The attached Agent/Harness/Loop design is applied using OpenClaw-native
+  workspace policy, Skills, bounded agent graphs, TaskFlow/Lobster, durable
+  evidence, and a fresh evaluator. No external agent framework was added.
+- The shared `social` agent is now `sandbox=all`, `workspaceAccess=none`,
+  `tools.profile=minimal`, and denies filesystem, runtime, and web groups.
+  This prevents the 9B public/shared agent from receiving uncontrolled web or
+  host-workspace access.
+- The native Lobster orchestrator is now sandboxed with no workspace access and
+  only the Lobster tool exposed.
+- After Gateway restart: `openclaw config validate`, Gateway health,
+  structural regression, security static regression, live orchestrator
+  connection, and TaskFlow operational checks all returned PASS.
+- Current security audit: `critical=0`; the remaining single warning is the
+  intentional multi-user heuristic for a Discord allowlist on a personal
+  Gateway. Task audit reports zero errors; stale waiting/blocked flows are
+  historical operational-test artifacts and are not silently cancelled.
+- Direct execution of the report-only health runner without its graph binding
+  is rejected as `BLOCKED_GRAPH_REQUIRED`, preserving the orchestrator boundary.
+
+## 2026-07-25 integrated evidence and readiness implementation
+
+- Added `contracts/operation-readiness.md` as the fail-closed gate for
+  mutation, approval, delivery, and external side effects.
+- Captured `verification/BASELINE-20260725.json` with config, Gateway,
+  security, TaskFlow, structural, and live-orchestrator evidence.
+- Added claim, tool-execution, and freshness evidence schemas, plus validators
+  for claim and tool evidence.
+- Strengthened `evaluator-contract.sh`: PASS now requires non-empty evidence
+  for every check; empty or unknown checks cannot be promoted.
+- Strengthened the task-orchestrator, result-verifier, and workspace policies
+  against unsupported completion, stale/hash-mismatched evidence, same-session
+  verification, and error-to-success conversion.
+- Added `verification/hallucination-negative-regression.sh`; current result is
+  `HALLUCINATION_NEGATIVE_REGRESSION_PASS` with five negative/positive cases.
+- Added the hallucination regression to security static regression.
+- Gateway probe instability was explained as an execution-context boundary:
+  five outside-sandbox health probes passed while five sandbox-local probes
+  failed. Readiness now accepts only a freshly validated trusted external
+  health artifact; it does not reinterpret a sandbox failure as PASS.
+- Added `verification/check-approval-bridge.sh` and expanded installed
+  hardening checks. The current Lobster bundle statically contains the native
+  `plugin.approval.request`/`waitDecision` bridge and binds
+  `decision.resolvedBy` to runtime-only `approvalIdentity`.
+- Added fake-approver and wrong-flow negative tests; both pass closed.
+- Executed the real Discord positive cycle on 2026-07-25:
+  flow `2edd0ea0-c4c7-4a7c-acf5-b6d090ef58d4` reached `succeeded`, the
+  Gateway-trusted identity matched `discord:334304017289314307`, the bounded
+  target mutation and independent evaluator both passed, and rollback restored
+  the baseline SHA. The complete summary is
+  the retained final receipt for the run. Detailed run artifacts are now
+  ephemeral under the evidence-retention policy and are removed after
+  verification.
