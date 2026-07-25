@@ -1,0 +1,23 @@
+name: production-deployment-gate
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Immutable image reference already validated in staging
+        required: true
+        type: string
+jobs:
+  guarded-deployment:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail closed until provider is configured
+        env:
+          IMAGE: ${{ inputs.image }}
+        run: |
+          test -n "$IMAGE"
+          echo "BLOCKED_TARGET: configure provider and rollback contract before production execution"
+          exit 2
