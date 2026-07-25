@@ -8,10 +8,13 @@ steps:
     stdin: $collect.stdout
 
   - id: approval
-    approval: >-
-      Approve the L2 Repository Health Check handoff? The next step only
-      verifies the generated report; no external message, restart, install,
-      commit, deployment, or destructive action will run.
+    command: printf '{"approvalReady":true}\n'
+    approval:
+      prompt: >-
+        Approve the L2 Repository Health Check handoff? The next step only
+        verifies the generated report; no external message, restart, install,
+        commit, deployment, or destructive action will run.
+      required_approver: "discord:334304017289314307"
     stdin: $manifest.stdout
 
   - id: post_approval_verify

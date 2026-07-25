@@ -8,12 +8,13 @@ steps:
       /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
 
   - id: approval
+    command: printf '{"approvalReady":true}\n'
     approval:
       prompt: >-
         Approve pushing the exact commit, remote, and branch in the preflight
         packet. Force push, PR, deployment, deletion, restart, and credential
         changes are forbidden.
-      required_approver: "Chat approval (discord:334304017289314307)"
+      required_approver: "discord:334304017289314307"
     stdin: $preflight.stdout
 
   - id: canary
