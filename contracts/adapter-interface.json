@@ -3,7 +3,8 @@
   "requiredRuntimeAdapters": {
     "l3-demo": {"pipeline":"loops/l3-demo/l3-demo.lobster","requiredFiles":["preflight.sh","canary.sh","apply.sh","verify.sh","rollback.sh","fresh-verify.sh","collect-observability.sh","promotion-check.sh"],"requiredSteps":["preflight","approval","canary","apply","verify"]},
     "repository-file-change": {"pipeline":"loops/repository-file-change/repository-file-change.lobster","requiredFiles":["preflight.sh","canary.sh","apply.sh","verify.sh","rollback.sh","fresh-verify.sh","collect-observability.sh","promotion-check.sh"],"requiredSteps":["preflight","approval","identity","canary","apply","verify"]},
-    "git-commit": {"pipeline":"loops/git-commit/git-commit.lobster","requiredFiles":["preflight.sh","canary.sh","apply.sh","verify.sh","rollback.sh","fresh-verify.sh"],"requiredSteps":["preflight","approval","identity","canary","commit","verify"]}
+    "git-commit": {"pipeline":"loops/git-commit/git-commit.lobster","requiredFiles":["preflight.sh","canary.sh","apply.sh","verify.sh","rollback.sh","fresh-verify.sh"],"requiredSteps":["preflight","approval","identity","canary","commit","verify"]},
+    "git-push": {"pipeline":"loops/git-push/push.lobster","requiredFiles":["preflight.sh","canary.sh","push.sh","verify.sh","assert-approval-identity.sh","fresh-verify.sh","collect-observability.sh","promotion-check.sh"],"requiredSteps":["preflight","approval","identity","canary","push","verify","evaluator","observability"]}
   },
-  "blockedPolicyAdapters": {"git-push":"external delivery is intentionally disabled","pull-request":"not implemented","deployment":"not implemented","message-email":"not implemented"}
+  "blockedPolicyAdapters": {"pull-request":"not implemented","deployment":"not implemented","message-email":"not implemented"}
 }

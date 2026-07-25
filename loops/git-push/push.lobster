@@ -32,3 +32,11 @@ steps:
   - id: verify
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/verify.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
     when: $approval.approved
+
+  - id: evaluator
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/fresh-verify.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
+    when: $approval.approved
+
+  - id: observability
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/collect-observability.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current "${LOBSTER_APPROVAL_FLOW_ID:-}"
+    when: $approval.approved
