@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "runId": "manual-20260723T052500Z",
+  "checkedAt": "2026-07-23T06:00:00+09:00",
+  "scenarios": [
+    {"id":"gateway-restart-recovery","status":"PASS","evidence":"gateway-restart-explicit-resume-evidence.json"},
+    {"id":"approval-resume","status":"PASS","evidence":"scenario-evidence.json#approval-resume"},
+    {"id":"duplicate-request","status":"PASS","evidence":"taskflow-operational-validation.md#중복-요청-방지-상태"},
+    {"id":"revision-conflict","status":"PASS","evidence":"revision-conflict-evidence.json"},
+    {"id":"timeout-retry-budget","status":"PASS","evidence":"timeout-retry-budget-evidence.json"},
+    {"id":"process-recovery","status":"PASS","evidence":"process-recovery-v2-evidence.json"}
+  ],
+  "mutations": [],
+  "externalEffects": [],
+  "summary": "All six TaskFlow scenarios are represented by dedicated evidence; the original baseline remains historical and explicitly NOT_RUN."
+}
