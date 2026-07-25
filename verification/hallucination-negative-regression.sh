@@ -36,7 +36,7 @@ expect_tool_blocked() {
   fi
 }
 
-if "$stale_approval_test" >/dev/null 2>&1; then pass=$((pass + 1)); else printf 'NEGATIVE_REGRESSION_FAIL\tstale approval accepted\n'; failures=$((failures + 1)); fi
+if "$stale_approval_test"; then pass=$((pass + 1)); else printf 'NEGATIVE_REGRESSION_FAIL\tstale approval accepted\n'; failures=$((failures + 1)); fi
 
 jq -n --arg now "$now" '{status:"VERIFIED",claim:"a test ran",evidence:[{type:"command",location:"verification/example.sh",retrievedAt:$now}]}' > "$tmp/valid.json"
 expect_pass "$tmp/valid.json" 'valid evidence accepted'
