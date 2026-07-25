@@ -1,11 +1,7 @@
 {
   "schemaVersion": 1,
-  "adapter": "pull-request",
   "requiredApprover": "discord:334304017289314307",
-  "destinationClass": "personal",
-  "repository": "ssssjiu/openclaw-workspace",
-  "allowedRemoteUrl": "https://github.com/ssssjiu/openclaw-workspace.git",
-  "baseBranch": "master",
-  "forbiddenEffects": ["merge", "deploy", "delete", "credential-change"],
-  "requiredEvidence": ["preflight.json", "identity.json", "create.json", "verification.json"]
+  "allowedHost": "github.com",
+  "allowedEffects": ["create one pull request for one approved commit"],
+  "forbiddenEffects": ["merge", "deploy", "delete", "restart", "credential-change"]
 }
