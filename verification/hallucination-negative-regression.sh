@@ -2,6 +2,7 @@
 set -u -o pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+stale_approval_test="$root/verification/test-stale-approval.sh"
 validator="$root/verification/validate-claim-evidence.sh"
 tool_validator="$root/verification/validate-tool-execution-evidence.sh"
 tmp="$(mktemp -d /tmp/openclaw-hallucination.XXXXXX)"
@@ -34,6 +35,8 @@ expect_tool_blocked() {
     pass=$((pass + 1))
   fi
 }
+
+if "$stale_approval_test" >/dev/null 2>&1; then pass=$((pass + 1)); else printf 'NEGATIVE_REGRESSION_FAIL\tstale approval accepted\n'; failures=$((failures + 1)); fi
 
 jq -n --arg now "$now" '{status:"VERIFIED",claim:"a test ran",evidence:[{type:"command",location:"verification/example.sh",retrievedAt:$now}]}' > "$tmp/valid.json"
 expect_pass "$tmp/valid.json" 'valid evidence accepted'

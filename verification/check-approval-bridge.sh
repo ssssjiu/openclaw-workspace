@@ -8,7 +8,10 @@ for marker in \
   'async function bridgeLobsterApproval' \
   'plugin.approval.request' \
   'plugin.approval.waitDecision' \
-  'approvalIdentity: decision.resolvedBy' \
+  'normalizeGatewayApprovalIdentity(decision.resolvedBy' \
+  'LOBSTER_APPROVAL_CREATED_AT_MS' \
+  'LOBSTER_APPROVAL_EXPIRES_AT_MS' \
+  'approvalCreatedAtMs: decision.createdAtMs' \
   'turnSourceTo:' \
   'BLOCKED_IDENTITY: resume requires Gateway-authenticated approval identity'; do
   [[ -z "$lobster" ]] || rg -q --fixed-strings "$marker" "$lobster" || failures+=("missing:$marker")

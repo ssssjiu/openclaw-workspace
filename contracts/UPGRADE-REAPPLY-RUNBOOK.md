@@ -52,6 +52,8 @@
    - `.openclaw/workspace/verification/check-installed-hardening.sh`
    - 설치된 Lobster의 resume/recover owner·identity binding
    - embedded environment allowlist 및 `NODE_PATH` 차단
+   - approval created/expiry timestamps가 resume environment로 전달되는지
+   - 만료·미래·120초 초과 approval이 `BLOCKED_FRESHNESS`로 차단되는지
    - realpath/symlink/`O_NOFOLLOW` 경로 보호
    - OpenClaw core flow JSON의 resume token redaction
 
@@ -63,6 +65,7 @@
    bash .openclaw/workspace/verification/run-security-static-regression.sh
    bash .openclaw/workspace/verification/check-installed-hardening.sh
    bash .openclaw/workspace/verification/check-plugin-supply-chain.sh
+   bash .openclaw/workspace/verification/test-stale-approval.sh
    ```
 
 5. 모든 검사 통과 후에만 Gateway를 시작하고, 다음 read-only 상태 점검을 한다.
