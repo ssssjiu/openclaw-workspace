@@ -3,7 +3,8 @@ steps:
   - id: preflight
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-push/preflight.sh
-      /home/ssssjiu/.openclaw/workspace origin master
+      /home/ssssjiu/.openclaw/workspace origin
+      "$(git -C /home/ssssjiu/.openclaw/workspace branch --show-current)"
       /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
 
   - id: approval
