@@ -8,5 +8,7 @@ scope="/home/ssssjiu/.openclaw/workspace"; repo="$(realpath "$repo" 2>/dev/null 
 git -C "$repo" remote get-url "$remote" >/dev/null 2>&1 || { printf '%s\n' 'BLOCKED_REMOTE: named remote is not configured' >&2; exit 2; }
 [[ "$commit" =~ ^[0-9a-f]{40}$ && "$(git -C "$repo" rev-parse "$commit" 2>/dev/null || true)" == "$commit" ]] || { printf '%s\n' 'BLOCKED_COMMIT: approved commit is not present locally' >&2; exit 2; }
 [[ "$(jq -r .force "$run_dir/preflight.json")" == false ]] || { printf '%s\n' 'BLOCKED_POLICY: force push is forbidden' >&2; exit 2; }
+[[ "$(jq -r '.status // empty' "$run_dir/identity.json" 2>/dev/null)" == "IDENTITY_PASS" ]] || { printf '%s\n' 'BLOCKED_IDENTITY: Gateway-verified push identity missing' >&2; exit 2; }
+[[ "$(jq -r '.assertionPayload|fromjson|.destinationClass // empty' "$run_dir/identity.json" 2>/dev/null)" == "personal" ]] || { printf '%s\n' 'BLOCKED_DESTINATION: personal destination binding missing' >&2; exit 2; }
 git -C "$repo" push "$remote" "$commit:refs/heads/$branch" >/dev/null || { printf '%s\n' 'PUSH_FAILED: remote operation failed' >&2; exit 1; }
 jq -n --arg remote "$remote" --arg branch "$branch" --arg commit "$commit" '{status:"PUSH_PASS",remote:$remote,branch:$branch,commit:$commit,force:false,externalEffect:true}' | tee "$run_dir/push.json"

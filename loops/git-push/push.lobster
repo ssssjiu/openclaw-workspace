@@ -19,6 +19,10 @@ steps:
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/canary.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
     when: $approval.approved
 
+  - id: identity
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/assert-approval-identity.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
+    when: $approval.approved
+
   - id: push
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/push.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
     when: $approval.approved
