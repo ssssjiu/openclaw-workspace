@@ -37,5 +37,7 @@ jobs:
       - name: Run continuous regression gate
         run: bash verification/run-continuous-regression.sh
 
-      - name: Record host-only approval bridge status
-        run: bash verification/check-approval-bridge.sh
+      # Lobster is installed only on the personal Gateway host. A clean
+      # GitHub runner cannot verify that host artifact, so this check is run
+      # by the host-only operational regression instead of being represented
+      # as a successful CI check.

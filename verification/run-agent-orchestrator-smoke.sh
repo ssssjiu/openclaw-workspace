@@ -34,16 +34,21 @@ fi
 emit completed worker worker
 
 verifier_prompt="$run_dir/verifier-prompt.txt"
-worker_text="$(jq -r '.result.payloads[0].text // empty' "$run_dir/worker.raw.json" 2>/dev/null || true)"
+worker_text="$(jq -r 'if (.result|type)=="object" then (.result.payloads[0].text // empty) elif (.result|type)=="string" then .result else empty end' "$run_dir/worker.raw.json" 2>/dev/null || true)"
 [[ -n "$worker_text" ]] || fail verifier verifier 'Worker payload was missing'
 worker_packet="$(jq -cS . <<<"$worker_text" 2>/dev/null || true)"
 [[ -n "$worker_packet" ]] || fail verifier verifier 'Worker payload was not valid JSON'
-jq -n --arg packet "$worker_packet" '"You are a fresh-context Verifier in a bounded smoke test. Do not call any tool, do not browse, do not access files or paths, do not edit anything, and do not send messages. The complete Worker packet is embedded below; do not try to read it from a file. Return exactly one JSON object with taskId,status,checks,requiredFixes,summary. Set status to PASS only when the embedded packet is valid JSON text. Embedded packet:\n---\n" + $packet + "\n---"' > "$verifier_prompt"
+jq -n --arg packet "$worker_packet" '"You are a fresh-context Verifier in a bounded smoke test. Do not call any tool, do not browse, do not access files or paths, do not edit anything, and do not send messages. The complete Worker packet is embedded below; do not try to read it from a file. Return exactly one JSON object with this schema: {taskId:string,status:\"PASS\",checks:[{criterion:string,result:\"pass\",evidence:string}],requiredFixes:[],summary:string}. Set status to PASS only when the embedded packet is valid JSON text and the check evidence explicitly identifies that embedded packet as the evidence. The checks field must contain objects, never strings. Embedded packet:\n---\n" + $packet + "\n---"' > "$verifier_prompt"
 emit started verifier verifier
 if ! openclaw agent --agent evaluator --model qwen3-coder:30b --session-key "agent:evaluator:$graph_id:verifier" --message-file "$verifier_prompt" --json --thinking off --timeout 120 > "$run_dir/verifier.raw.json" 2> "$run_dir/verifier.stderr"; then
   fail verifier verifier 'Verifier agent invocation failed'
 fi
 [[ -s "$run_dir/verifier.raw.json" ]] || fail verifier verifier 'Verifier agent returned an empty result'
+verifier_text="$(jq -r 'if (.result|type)=="object" then (.result.payloads[0].text // empty) elif (.result|type)=="string" then .result else empty end' "$run_dir/verifier.raw.json" 2>/dev/null || true)"
+[[ -n "$verifier_text" ]] || fail verifier verifier 'Verifier payload was missing'
+verifier_packet="$(jq -cS . <<<"$verifier_text" 2>/dev/null || true)"
+[[ -n "$verifier_packet" ]] || fail verifier verifier 'Verifier payload was not valid JSON'
+jq -e 'type == "object" and (.taskId|type == "string") and .status == "PASS" and (.checks|type == "array" and length > 0) and all(.checks[]; .result == "pass" and (.evidence|type == "string" and length > 0)) and ((.requiredFixes // [])|length == 0) and (.summary|type == "string")' <<<"$verifier_packet" >/dev/null || fail verifier verifier 'Verifier did not return an evidence-backed PASS contract'
 emit passed verifier verifier
 jq -n --arg status PASS --arg runId "$run_id" --arg graphId "$graph_id" --arg worker "$run_dir/worker.raw.json" --arg verifier "$run_dir/verifier.raw.json" \
   '{schemaVersion:1,status:$status,runId:$runId,graphId:$graphId,workerEvidence:$worker,verifierEvidence:$verifier,mutations:[],externalEffects:[]}' > "$run_dir/result.json"

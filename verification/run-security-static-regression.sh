@@ -26,6 +26,7 @@ require 'verification/validate-task-request.sh' 'REQUEST_INTAKE_BLOCKED'
 require 'verification/validate-worker-evidence.sh' 'WORKER_EVIDENCE_BLOCKED'
 require 'verification/validate-claim-set.sh' 'CLAIM_COVERAGE_BLOCKED'
 require 'verification/final-answer-gate.sh' 'BLOCKED_EVALUATION'
+require 'verification/run-agent-orchestrator-smoke.sh' 'Verifier did not return an evidence-backed PASS contract'
 
 for schema in \
   contracts/claim-evidence.schema.json \
@@ -41,8 +42,13 @@ bash "$root/verification/test-fake-approval.sh" >/dev/null 2>&1 \
   || failures+=("fake-approval-regression")
 bash "$root/verification/test-wrong-flow-resume.sh" >/dev/null 2>&1 \
   || failures+=("wrong-flow-regression")
-bash "$root/verification/check-approval-bridge.sh" >/dev/null 2>&1 \
-  || failures+=("approval-bridge-static")
+lobster_root="${OPENCLAW_LOBSTER_ROOT:-/home/ssssjiu/.openclaw/npm/projects}"
+if find "$lobster_root" -path '*/node_modules/@openclaw/lobster/dist/index.js' -type f -print -quit 2>/dev/null | grep -q .; then
+  bash "$root/verification/check-approval-bridge.sh" >/dev/null 2>&1 \
+    || failures+=("approval-bridge-static")
+else
+  printf '%s\n' 'APPROVAL_BRIDGE_STATIC_DEFERRED: host-installed Lobster is unavailable in this runner' >&2
+fi
 bash "$root/verification/test-request-intake.sh" >/dev/null 2>&1 \
   || failures+=("request-intake-regression")
 bash "$root/verification/test-worker-evidence-gate.sh" >/dev/null 2>&1 \
@@ -51,6 +57,8 @@ bash "$root/verification/test-claim-coverage.sh" >/dev/null 2>&1 \
   || failures+=("claim-coverage-regression")
 bash "$root/verification/test-final-answer-gate.sh" >/dev/null 2>&1 \
   || failures+=("final-answer-gate-regression")
+bash "$root/verification/test-no-unconditional-pass.sh" >/dev/null 2>&1 \
+  || failures+=("unconditional-pass-regression")
 require 'verification/validate-gateway-health-evidence.sh' 'GATEWAY_HEALTH_EVIDENCE_BLOCKED'
 
 if (( ${#failures[@]} )); then
