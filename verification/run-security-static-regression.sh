@@ -22,6 +22,9 @@ require 'contracts/UPGRADE-REAPPLY-RUNBOOK.md' 'Gateway를 시작하지 않는�
 require 'verification/validate-agent-orchestrator-runtime.sh' 'invalid, unsafe, or malformed agent graph event'
 require 'verification/check-discord-isolation.sh' 'DISCORD_ISOLATION_INTACT'
 require 'verification/check-agent-graph-hook.sh' 'AGENT_GRAPH_HOOK_INTACT'
+require 'verification/validate-task-request.sh' 'REQUEST_INTAKE_BLOCKED'
+require 'verification/validate-worker-evidence.sh' 'WORKER_EVIDENCE_BLOCKED'
+require 'verification/validate-claim-set.sh' 'CLAIM_COVERAGE_BLOCKED'
 
 for schema in \
   contracts/claim-evidence.schema.json \
@@ -39,6 +42,12 @@ bash "$root/verification/test-wrong-flow-resume.sh" >/dev/null 2>&1 \
   || failures+=("wrong-flow-regression")
 bash "$root/verification/check-approval-bridge.sh" >/dev/null 2>&1 \
   || failures+=("approval-bridge-static")
+bash "$root/verification/test-request-intake.sh" >/dev/null 2>&1 \
+  || failures+=("request-intake-regression")
+bash "$root/verification/test-worker-evidence-gate.sh" >/dev/null 2>&1 \
+  || failures+=("worker-evidence-regression")
+bash "$root/verification/test-claim-coverage.sh" >/dev/null 2>&1 \
+  || failures+=("claim-coverage-regression")
 require 'verification/validate-gateway-health-evidence.sh' 'GATEWAY_HEALTH_EVIDENCE_BLOCKED'
 
 if (( ${#failures[@]} )); then

@@ -20,11 +20,18 @@ description: Turn a substantial request into a bounded, evidence-producing task 
 
 ## Evidence binding
 
-For every material acceptance criterion, create an evidence entry before
+Before delegating, validate the bounded request packet with
+`verification/validate-task-request.sh`. Every material acceptance criterion
+must have a stable ID and an evidence entry before
 delegating verification. A completion claim is not evidence. The evidence must
 identify the command or source, target, retrieval/execution time, and artifact
 hash where an artifact exists. If a criterion cannot be evidenced, route it as
 `UNKNOWN` or `BLOCKED_EVALUATION`; never upgrade it to PASS from confidence.
+
+Worker execution packets must be validated with
+`verification/validate-worker-evidence.sh`. Final reports must provide a claim
+set validated by `verification/validate-claim-set.sh`; a natural-language
+completion sentence alone is never a deliverable.
 
 Runtime requirement: an actual orchestrator runner must emit graph events with a
 shared `graphId` for the Orchestrator, each Worker, and the fresh Verifier. The
