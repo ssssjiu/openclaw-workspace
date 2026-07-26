@@ -1,23 +1,16 @@
-name: production-deployment-gate
+name: local-release-validation
 on:
+  push:
+    branches: [master]
   workflow_dispatch:
-    inputs:
-      image:
-        description: Immutable image reference already validated in staging
-        required: true
-        type: string
 jobs:
-  guarded-deployment:
+  local-release:
     runs-on: ubuntu-latest
-    environment: production
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Fail closed until provider is configured
-        env:
-          IMAGE: ${{ inputs.image }}
-        run: |
-          test -n "$IMAGE"
-          echo "BLOCKED_TARGET: configure provider and rollback contract before production execution"
-          exit 2
+      - name: Install verification dependencies
+        run: sudo apt-get update && sudo apt-get install --yes jq
+      - name: Validate local release artifact
+        run: bash deployment/release-validation.sh
