@@ -1,0 +1,6 @@
+# Review ownership for the control loop and CI gates.
+* @ssssjiu
+.github/ @ssssjiu
+contracts/ @ssssjiu
+loops/ @ssssjiu
+verification/ @ssssjiu

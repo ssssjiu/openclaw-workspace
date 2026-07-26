@@ -1,0 +1,41 @@
+name: verification-gate
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: verification-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  safety-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install verification dependencies
+        run: sudo apt-get update && sudo apt-get install --yes jq ripgrep
+
+      - name: Validate adapter contracts
+        run: |
+          bash verification/validate-adapter-interface.sh
+
+      - name: Run structural and hallucination regressions
+        run: |
+          bash verification/run-structural-regression.sh
+          bash verification/hallucination-negative-regression.sh
+
+      - name: Run security regression
+        run: bash verification/run-security-static-regression.sh
+
+      - name: Run continuous regression gate
+        run: bash verification/run-continuous-regression.sh

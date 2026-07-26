@@ -1,0 +1,23 @@
+{
+  "status": "PREFLIGHT_PASS",
+  "adapter": "pull-request",
+  "repository": "/home/ssssjiu/.openclaw/workspace",
+  "remoteUrl": "https://github.com/ssssjiu/openclaw-workspace.git",
+  "headBranch": "feature/pull-request-contract",
+  "baseBranch": "master",
+  "commit": "52ea9ca52e8ced9a5c82d84a0eb93c9a6277f5c3",
+  "title": "Add evidence-gated execution and approval contracts",
+  "bodyFile": "/tmp/openclaw-pr-body.BcpGQN.md",
+  "bodySha256": "33339e3f06e47c9ae049170e85fc7e1474ca4e01586ecb73b31497c86e637730",
+  "merge": false,
+  "runDir": "/home/ssssjiu/.openclaw/workspace/loops/pull-request/runs/20260725T093512Z",
+  "allowedEffects": [
+    "create one unmerged pull request"
+  ],
+  "forbiddenEffects": [
+    "merge",
+    "deploy",
+    "delete",
+    "credential-change"
+  ]
+}
