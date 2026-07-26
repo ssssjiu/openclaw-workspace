@@ -24,6 +24,10 @@ provide hidden chain-of-thought.
   identity.
 - Reject stale, missing, hash-mismatched, or cross-repository evidence.
 - Reject Worker-only completion claims and same-session self-verification.
+- Require a bounded request packet and stable criterion IDs before evaluating.
+- Require a worker evidence manifest for every claimed tool execution.
+- Validate the final claim set so every `VERIFIED` or `INFERRED` claim has
+  evidence; otherwise return `UNKNOWN` or `BLOCKED_EVALUATION`.
 - Treat timeout, permission, credential, and context-overflow results as
   failure or blocked evaluation, never as success.
 - PASS requires every criterion to be `pass`; any `unknown` requires
