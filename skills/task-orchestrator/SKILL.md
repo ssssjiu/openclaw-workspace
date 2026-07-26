@@ -31,7 +31,10 @@ hash where an artifact exists. If a criterion cannot be evidenced, route it as
 Worker execution packets must be validated with
 `verification/validate-worker-evidence.sh`. Final reports must provide a claim
 set validated by `verification/validate-claim-set.sh`; a natural-language
-completion sentence alone is never a deliverable.
+completion sentence alone is never a deliverable. Before delivering any final
+answer, run `verification/final-answer-gate.sh` against the independent
+verification result and claim set. A failed gate produces
+`BLOCKED_EVALUATION`, not a best-effort success narrative.
 
 Runtime requirement: an actual orchestrator runner must emit graph events with a
 shared `graphId` for the Orchestrator, each Worker, and the fresh Verifier. The

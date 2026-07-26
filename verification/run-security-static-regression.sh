@@ -25,6 +25,7 @@ require 'verification/check-agent-graph-hook.sh' 'AGENT_GRAPH_HOOK_INTACT'
 require 'verification/validate-task-request.sh' 'REQUEST_INTAKE_BLOCKED'
 require 'verification/validate-worker-evidence.sh' 'WORKER_EVIDENCE_BLOCKED'
 require 'verification/validate-claim-set.sh' 'CLAIM_COVERAGE_BLOCKED'
+require 'verification/final-answer-gate.sh' 'BLOCKED_EVALUATION'
 
 for schema in \
   contracts/claim-evidence.schema.json \
@@ -48,6 +49,8 @@ bash "$root/verification/test-worker-evidence-gate.sh" >/dev/null 2>&1 \
   || failures+=("worker-evidence-regression")
 bash "$root/verification/test-claim-coverage.sh" >/dev/null 2>&1 \
   || failures+=("claim-coverage-regression")
+bash "$root/verification/test-final-answer-gate.sh" >/dev/null 2>&1 \
+  || failures+=("final-answer-gate-regression")
 require 'verification/validate-gateway-health-evidence.sh' 'GATEWAY_HEALTH_EVIDENCE_BLOCKED'
 
 if (( ${#failures[@]} )); then
