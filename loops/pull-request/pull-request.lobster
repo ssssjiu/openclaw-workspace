@@ -3,7 +3,7 @@ steps:
   - id: preflight
     command: bash /home/ssssjiu/.openclaw/workspace/loops/pull-request/preflight.sh /home/ssssjiu/.openclaw/workspace master feature/pull-request-contract 'Approval-bound pull request' /home/ssssjiu/.openclaw/workspace/loops/pull-request/runs/current
   - id: approval
-    command: printf '{"approvalReady":true}\n'
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/pull-request/approval-request.sh
     approval:
       prompt: >-
         Approve creation of exactly one GitHub PR for the repository, base/head,

@@ -4,7 +4,7 @@ steps:
     command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/l3-preflight.sh /home/ssssjiu/.openclaw/workspace/sandbox-jobs/repository-file-change-test /home/ssssjiu/.openclaw/workspace/sandbox-jobs/adapter-test.patch
 
   - id: approval
-    command: printf '{"approvalReady":true}\n'
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/approval-request.sh
     approval:
       prompt: >-
         Approve the exact repository-file-change packet. This permits only the
@@ -44,6 +44,6 @@ steps:
     when: $approval.approved
 
   - id: observability
-    command: bash -lc 'packet=$(cat); run_dir=$(printf "%s" "$packet" | jq -r .runDir); bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/collect-observability.sh "$run_dir" "${LOBSTER_APPROVAL_FLOW_ID:-}"'
+    command: bash -lc 'packet=$(cat); run_dir=$(printf "%s" "$packet" | jq -r .runDir); bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/collect-observability.sh "$run_dir" "${OPENCLAW_APPROVAL_FLOW_ID:-}"'
     stdin: $verify.stdout
     when: $approval.approved

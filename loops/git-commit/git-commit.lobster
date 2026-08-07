@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'docs: add goal-objective.md and parameterize git-commit adapter'
+      'fix: wire capability-request markers and approval env vars for git-push/pull-request/repository-file-change adapters'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

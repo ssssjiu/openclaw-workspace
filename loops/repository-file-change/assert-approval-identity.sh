@@ -6,8 +6,8 @@ packet="$(cat)"
 run_dir="$(printf '%s' "$packet" | jq -r '.runDir // empty')"
 required="$(jq -r .requiredApprover "$criteria")"
 raw="${LOBSTER_APPROVAL_APPROVED_BY:-}"
-approval_id="${LOBSTER_APPROVAL_ID:-}"
-flow_id="${LOBSTER_APPROVAL_FLOW_ID:-}"
+approval_id="${OPENCLAW_APPROVAL_CAPABILITY_FILE:-}"
+flow_id="${OPENCLAW_APPROVAL_FLOW_ID:-}"
 [[ -n "$run_dir" && -d "$run_dir" && -n "$raw" && -n "$approval_id" && -n "$flow_id" ]] || { printf '%s\n' 'BLOCKED_IDENTITY: incomplete runtime evidence' >&2; exit 2; }
 canonical="$raw"
 if [[ "$raw" =~ ^Chat\ approval\ \((discord:[0-9]+)\)$ ]]; then canonical="${BASH_REMATCH[1]}"; fi

@@ -8,7 +8,7 @@ steps:
       /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current
 
   - id: approval
-    command: printf '{"approvalReady":true}\n'
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/approval-request.sh
     approval:
       prompt: >-
         Approve pushing the exact commit, remote, and branch in the preflight
@@ -38,5 +38,5 @@ steps:
     when: $approval.approved
 
   - id: observability
-    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/collect-observability.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current "${LOBSTER_APPROVAL_FLOW_ID:-}"
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-push/collect-observability.sh /home/ssssjiu/.openclaw/workspace/loops/git-push/runs/current "${OPENCLAW_APPROVAL_FLOW_ID:-}"
     when: $approval.approved
