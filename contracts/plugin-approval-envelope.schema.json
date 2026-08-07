@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/contracts/plugin-approval-envelope.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "resolvedBy"],
+  "properties": {
+    "decision": {"const": "allow-once"},
+    "resolvedBy": {"type": "string", "minLength": 1}
+  }
+}

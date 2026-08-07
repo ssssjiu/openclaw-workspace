@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/contracts/loop-state.schema.json",
+  "type": "object",
+  "required": ["schemaVersion", "runId", "taskId", "status", "currentStep", "attempt", "maxAttempts", "retryCount", "toolActions", "budgets", "checkpoint", "evidence", "startedAt", "updatedAt"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "runId": {"type": "string", "minLength": 1},
+    "taskId": {"type": "string", "minLength": 1},
+    "status": {"enum": ["QUEUED", "PREFLIGHT", "EXECUTING", "VERIFYING", "DELIVERING", "APPROVED", "SUCCEEDED", "RETRY", "NEEDS_WORK", "BLOCKED", "BLOCKED_EVALUATION"]},
+    "currentStep": {"type": "string", "minLength": 1},
+    "attempt": {"type": "integer", "minimum": 0},
+    "maxAttempts": {"type": "integer", "minimum": 1},
+    "retryCount": {"type": "integer", "minimum": 0},
+    "toolActions": {"type": "integer", "minimum": 0},
+    "tokenUsage": {"type": "integer", "minimum": 0},
+    "sameErrorCount": {"type": "integer", "minimum": 0},
+    "lastErrorFingerprint": {"type": "string"},
+    "budgets": {
+      "type": "object",
+      "required": ["maxTotalSeconds", "maxToolActions", "maxRetries", "maxTokens", "maxSameError"],
+      "properties": {
+        "maxTotalSeconds": {"type": "integer", "minimum": 1},
+        "maxToolActions": {"type": "integer", "minimum": 1},
+        "maxRetries": {"type": "integer", "minimum": 0},
+        "maxTokens": {"type": "integer", "minimum": 1},
+        "maxSameError": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": true
+    },
+    "checkpoint": {
+      "type": "object",
+      "required": ["id", "statusAt", "createdAt"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "statusAt": {"type": "string", "minLength": 1},
+        "createdAt": {"type": "string", "minLength": 1},
+        "resumeRequired": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "startedAt": {"type": "string", "minLength": 1},
+    "updatedAt": {"type": "string", "minLength": 1},
+    "verifier": {"type": "object"}
+  },
+  "additionalProperties": true
+}

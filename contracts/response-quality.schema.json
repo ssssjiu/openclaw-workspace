@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResponseQualityPacket",
+  "type": "object",
+  "required": ["status", "responseType", "answer", "evidence", "assumptions", "approvalRequired"],
+  "properties": {
+    "status": {"enum": ["PASS", "NEEDS_WORK", "BLOCKED"]},
+    "responseType": {"enum": ["direct-answer", "research-answer", "code-change", "plan", "clarification", "blocked", "approval-required"]},
+    "answer": {"type": "string"},
+    "evidence": {"type": "array"},
+    "sources": {"type": "array"},
+    "assumptions": {"type": "array"},
+    "toolsUsed": {"type": "array"},
+    "changedFiles": {"type": "array"},
+    "verification": {"type": "array"},
+    "approvalRequired": {"type": "boolean"},
+    "nextAction": {"type": "string"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/contracts/live-approval-evidence.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "source", "approver", "approvalId", "flowId", "revision", "createdAt", "expiresAt", "scope", "deliveryEvidence"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "status": {"const": "IDENTITY_PASS"},
+    "source": {"const": "gateway_verified"},
+    "approver": {"type": "string", "pattern": "^discord:[0-9]+$"},
+    "approvalId": {"type": "string", "minLength": 1},
+    "flowId": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 0},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "expiresAt": {"type": "string", "format": "date-time"},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetHash", "criteriaHash", "workflowHash", "evidenceHash"],
+      "properties": {
+        "targetHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "criteriaHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "workflowHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "evidenceHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "deliveryEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "channel", "messageId", "deliveredAt"],
+      "properties": {
+        "status": {"const": "PASS"},
+        "channel": {"const": "discord"},
+        "messageId": {"type": "string", "minLength": 1},
+        "deliveredAt": {"type": "string", "format": "date-time"}
+      }
+    }
+  }
+}
