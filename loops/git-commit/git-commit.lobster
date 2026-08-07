@@ -3,11 +3,11 @@ steps:
   - id: preflight
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
-      /home/ssssjiu/.openclaw/workspace/sandbox-jobs/repository-file-change-test
-      'chore: apply approved fixture change'
+      /home/ssssjiu/.openclaw/workspace
+      'docs: add goal-objective.md and parameterize git-commit adapter'
 
   - id: approval
-    command: printf '{"approvalReady":true}\n'
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
     approval:
       prompt: >-
         Approve exactly one local Git commit for the named repository, branch,
