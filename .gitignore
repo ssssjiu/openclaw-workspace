@@ -17,6 +17,7 @@ verification/regression-runs/
 verification/taskflow-test-runs/
 verification/taskflow-request-registry/
 verification/fixtures/evaluator-run/
+verification/results/
 sandbox-jobs/*/.git/
 sandbox-jobs/
 
