@@ -1,0 +1,21 @@
+name: release-candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verification dependencies
+        run: sudo apt-get update && sudo apt-get install --yes jq ripgrep
+      - name: Build sanitized release candidate
+        run: |
+          mkdir -p /tmp/openclaw-release
+          bash distribution/build-release-candidate.sh /tmp/openclaw-release/openclaw-safety-gate.tar.gz
+          bash verification/public-secret-scan.sh /tmp/openclaw-release
+          sha256sum -c /tmp/openclaw-release/openclaw-safety-gate.tar.gz.sha256

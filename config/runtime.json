@@ -1,0 +1,7 @@
+{
+  "approver": "discord:334304017289314307",
+  "workspaceRoot": "/home/ssssjiu/.openclaw/workspace",
+  "capabilityRoot": "/home/ssssjiu/.openclaw/approval-capabilities",
+  "brokerSocket": "/run/openclaw-broker/broker.sock",
+  "allowedRemoteHosts": ["github.com"]
+}

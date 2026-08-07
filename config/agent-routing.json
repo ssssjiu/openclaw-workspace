@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "default": {
+    "agent": "main",
+    "model": "ollama/gpt-oss:20b",
+    "reasoning": "low",
+    "approvalRequired": false,
+    "confidence": "low"
+  },
+  "routes": [
+    {
+      "id": "current-research",
+      "whenAny": ["latest", "current", "today", "price", "version", "schedule", "news", "법", "최신", "현재", "오늘"],
+      "agent": "research",
+      "model": "ollama/gpt-oss:20b",
+      "reasoning": "medium",
+      "approvalRequired": false,
+      "prefixes": ["[research]", "[최신정보]"]
+    },
+    {
+      "id": "coding",
+      "whenAny": ["code", "script", "bug", "test", "refactor", "코드", "스크립트", "버그", "테스트", "리팩터링"],
+      "agent": "coder",
+      "model": "ollama/qwen3-coder:30b",
+      "reasoning": "off",
+      "approvalRequired": false,
+      "prefixes": ["[code]", "[코드]"]
+    },
+    {
+      "id": "complex-planning",
+      "whenAny": ["plan", "architecture", "analyze", "compare", "design", "계획", "구조", "분석", "비교", "설계"],
+      "agent": "main",
+      "model": "ollama/gpt-oss:20b",
+      "reasoning": "medium",
+      "approvalRequired": false,
+      "prefixes": ["[plan]", "[계획]"]
+    },
+    {
+      "id": "mutation",
+      "whenAny": ["deploy", "push", "delete", "restart", "credential", "배포", "푸시", "삭제", "재시작", "자격증명"],
+      "agent": "orchestrator",
+      "model": "ollama/gpt-oss:20b",
+      "reasoning": "medium",
+      "approvalRequired": true,
+      "prefixes": ["[run]", "[승인]"]
+    }
+  ]
+}
