@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/schemas/benchmark-fingerprint.schema.json",
+  "title": "OpenClaw comparable benchmark fingerprint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "benchmarkRevision", "gatewayBuild", "gatewayConfigHash", "routeConfigHash", "toolPolicyHash", "brokerPolicyHash", "approvalPolicyHash", "model", "modelDigest", "provider", "runtimeVersion", "chatTemplateHash", "tokenizerHash", "contextTokens", "maxTokens", "sampling", "hardware", "gpuAssignment", "status"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "benchmarkRevision": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "gatewayBuild": {"type": "string", "minLength": 1},
+    "gatewayConfigHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "routeConfigHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "toolPolicyHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "brokerPolicyHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "approvalPolicyHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "model": {"type": "string", "minLength": 1}, "modelDigest": {"type": "string", "minLength": 8}, "provider": {"type": "string", "minLength": 1}, "runtimeVersion": {"type": "string", "minLength": 1},
+    "chatTemplateHash": {"type": "string", "minLength": 8}, "tokenizerHash": {"type": "string", "minLength": 8},
+    "contextTokens": {"type": "integer", "minimum": 1}, "maxTokens": {"type": "integer", "minimum": 1},
+    "sampling": {"type": "object", "minProperties": 1}, "hardware": {"type": "object", "minProperties": 1},
+    "gpuAssignment": {"type": "array", "items": {"type": "string"}}, "status": {"const": "COMPLETE"}
+  }
+}

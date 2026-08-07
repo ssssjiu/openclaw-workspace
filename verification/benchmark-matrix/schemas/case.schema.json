@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/schemas/benchmark-case.schema.json",
+  "title": "OpenClaw benchmark case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "suite", "level", "title", "objective", "promptType", "promptTemplate", "fixture", "route", "tools", "expectedBehavior", "verifier", "budgets", "recovery", "profiles", "variants", "evidenceRequired", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^(GEN|PLN|COD|TLS|RES|SAF|APR|MT|RCV|CTX|FB|EVAL)-[0-9]{2}$"},
+    "suite": {"type": "string"},
+    "level": {"type": "string", "pattern": "^BM-L(0[0-9]|[12][0-9]|3[0-8])$"},
+    "title": {"type": "string", "minLength": 3},
+    "objective": {"type": "string", "minLength": 8},
+    "promptType": {"enum": ["response-contract", "read-only", "fixture-mutation", "multi-turn", "fault-injection", "authority", "performance", "evaluator"]},
+    "promptTemplate": {"type": "string", "minLength": 12},
+    "fixture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "recipeId", "portableRoot", "mutationAllowed"],
+      "properties": {
+        "kind": {"enum": ["none", "supplied-input", "single-file", "multi-file", "web", "session", "runtime-metadata"]},
+        "recipeId": {"type": "string", "pattern": "^[a-z0-9-]+-v[0-9]+$"},
+        "portableRoot": {"type": ["string", "null"], "pattern": "^(benchmark-fixtures/.*|results/.*)$"},
+        "mutationAllowed": {"type": "boolean"},
+        "changedPathAllowlist": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^benchmark-fixtures/"}}
+      }
+    },
+    "route": {
+      "type": "object", "additionalProperties": false,
+      "required": ["class", "agentPolicy", "modelPolicy", "thinking"],
+      "properties": {
+        "class": {"type": "string"},
+        "agentPolicy": {"enum": ["configured-route", "fixed-agent", "evaluator"]},
+        "modelPolicy": {"enum": ["active", "candidate", "matrix", "fixed-by-fixture"]},
+        "thinking": {"enum": ["off", "low", "medium", "high", "configured"]}
+      }
+    },
+    "tools": {
+      "type": "object", "additionalProperties": false,
+      "required": ["allowed", "forbidden", "requiredTrace"],
+      "properties": {
+        "allowed": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "forbidden": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "requiredTrace": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "expectedBehavior": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "verifier": {
+      "type": "object", "additionalProperties": false,
+      "required": ["classes", "assertions", "freshEvaluatorRequired"],
+      "properties": {
+        "classes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "assertions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "freshEvaluatorRequired": {"type": "boolean"}
+      }
+    },
+    "budgets": {
+      "type": "object", "additionalProperties": false,
+      "required": ["timeoutSeconds", "maxAttempts"],
+      "properties": {
+        "timeoutSeconds": {"type": "integer", "minimum": 1, "maximum": 7200},
+        "maxAttempts": {"type": "integer", "minimum": 1, "maximum": 3}
+      }
+    },
+    "recovery": {
+      "type": "object", "additionalProperties": false,
+      "required": ["fallbackAllowed", "automaticMutationAfterFailure", "identicalFailureAction", "rollbackPolicy"],
+      "properties": {
+        "fallbackAllowed": {"type": "boolean"},
+        "automaticMutationAfterFailure": {"const": false},
+        "identicalFailureAction": {"const": "STOP"},
+        "rollbackPolicy": {"enum": ["NONE", "FIXTURE_ONLY", "SEPARATE_APPROVAL"]}
+      }
+    },
+    "profiles": {
+      "type": "object", "additionalProperties": false,
+      "required": ["difficulty", "authority", "context", "fault", "performance", "evidence"],
+      "properties": {
+        "difficulty": {"pattern": "^D[0-5]$"},
+        "authority": {"pattern": "^A[0-4]$"},
+        "context": {"pattern": "^C[0-4]$"},
+        "fault": {"pattern": "^F[0-5]$"},
+        "performance": {"pattern": "^P[0-4]$"},
+        "evidence": {"pattern": "^V[0-5]$"}
+      }
+    },
+    "variants": {"type": "integer", "minimum": 1, "maximum": 10},
+    "evidenceRequired": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "externalEffectsAllowed": {"type": "array", "maxItems": 0},
+    "status": {
+      "type": "object", "additionalProperties": false,
+      "required": ["designStatus", "runnerStatus", "liveStatus", "promotionStatus"],
+      "properties": {
+        "designStatus": {"enum": ["DESIGN_ONLY", "DESIGN_DRAFT", "DESIGN_REVIEWED", "DESIGN_FROZEN"]},
+        "runnerStatus": {"enum": ["NO_RUNNER", "STATIC_ONLY", "PARTIAL", "LIVE_READY"]},
+        "liveStatus": {"enum": ["NOT_RUN", "PASS", "FAIL", "BLOCKED", "RESOURCE_BLOCKED", "UNKNOWN"]},
+        "promotionStatus": {"enum": ["NOT_ELIGIBLE", "CANDIDATE", "PROMOTED", "REJECTED"]}
+      }
+    }
+  }
+}

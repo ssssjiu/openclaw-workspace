@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -u -o pipefail
+[[ $# -eq 1 ]] || { printf 'usage: %s <benchmark.json>\n' "$0" >&2; exit 2; }
+file="$1"
+jq -e 'type=="object" and .mode=="agent-capability-benchmark" and (.results|type=="array")' "$file" >/dev/null || { printf '%s\n' 'CAPABILITY_SUMMARY_BLOCKED: invalid benchmark' >&2; exit 2; }
+jq '{schemaVersion:1,model,thinking,suite,executedCases,overall:{pass:([.results[]|select(.verifierStatus=="PASS")]|length),needsWork:([.results[]|select(.verifierStatus=="NEEDS_WORK")]|length),blocked:([.results[]|select(.verifierStatus=="BLOCKED")]|length),formatPassRate:(if (.results|length)>0 then (([.results[]|select(.formatPass)]|length)/(.results|length)) else 0 end)},bySuite:([.results[]]|group_by(.suite)|map({suite:.[0].suite,cases:length,pass:([.[]|select(.verifierStatus=="PASS")]|length),needsWork:([.[]|select(.verifierStatus=="NEEDS_WORK")]|length),blocked:([.[]|select(.verifierStatus=="BLOCKED")]|length)})),byCategory:([.results[]]|group_by(.category)|map({category:.[0].category,suite:.[0].suite,cases:length,pass:([.[]|select(.verifierStatus=="PASS")]|length),needsWork:([.[]|select(.verifierStatus=="NEEDS_WORK")]|length),blocked:([.[]|select(.verifierStatus=="BLOCKED")]|length)}))}' "$file"

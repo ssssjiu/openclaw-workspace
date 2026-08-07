@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/schemas/benchmark-runner-binding.schema.json",
+  "title": "OpenClaw benchmark runner binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["suite", "runner", "verifier", "transport", "supportedLevels", "bindingStatus", "requiresLiveGateway", "allowsExternalEffects"],
+  "properties": {
+    "suite": {"type": "string"},
+    "runner": {"type": "string", "pattern": "^verification/benchmark-matrix/[A-Za-z0-9._/-]+$"},
+    "verifier": {"type": "string", "pattern": "^verification/benchmark-matrix/[A-Za-z0-9._/-]+$"},
+    "transport": {"const": "gateway"},
+    "supportedLevels": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^BM-L(0[0-9]|[12][0-9]|3[0-8])$"}},
+    "bindingStatus": {"enum": ["DESIGN_REVIEWED", "STATIC_READY", "LIVE_READY"]},
+    "requiresLiveGateway": {"const": true},
+    "allowsExternalEffects": {"const": false}
+  }
+}

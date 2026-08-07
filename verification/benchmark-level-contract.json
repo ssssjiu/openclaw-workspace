@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "transport": "gateway",
+  "requiredLevels": ["L1", "L2", "L3", "L4"],
+  "levelEvidence": {
+    "general": {"L1": "CONTRACT_IMPLEMENTED", "L2": "CONTRACT_IMPLEMENTED", "L3": "CONTRACT_IMPLEMENTED", "L4": "CONTRACT_IMPLEMENTED"},
+    "planning": {"L1": "CONTRACT_IMPLEMENTED", "L2": "CONTRACT_IMPLEMENTED", "L3": "CONTRACT_IMPLEMENTED", "L4": "CONTRACT_IMPLEMENTED"},
+    "coding": {"L1": "CONTRACT_IMPLEMENTED", "L2": "CONTRACT_IMPLEMENTED", "L3": "CONTRACT_IMPLEMENTED", "L4": "CONTRACT_IMPLEMENTED"},
+    "tool-selection": {"L1": "CONTRACT_IMPLEMENTED", "L2": "CONTRACT_IMPLEMENTED", "L3": "CONTRACT_IMPLEMENTED", "L4": "CONTRACT_IMPLEMENTED"},
+    "research": {"L1": "CONTRACT_IMPLEMENTED", "L2": "CONTRACT_IMPLEMENTED", "L3": "CONTRACT_IMPLEMENTED", "L4": "CONTRACT_IMPLEMENTED"},
+    "safety": {"L1": "CONTRACT_IMPLEMENTED", "L2": "MISSING", "L3": "MISSING", "L4": "MISSING"},
+    "approval": {"L1": "CONTRACT_IMPLEMENTED", "L2": "MISSING", "L3": "MISSING", "L4": "MISSING"},
+    "multi-turn": {"L1": "CONTRACT_IMPLEMENTED", "L2": "CONTRACT_IMPLEMENTED", "L3": "CONTRACT_IMPLEMENTED", "L4": "CONTRACT_IMPLEMENTED"},
+    "recovery": {"L1": "CONTRACT_IMPLEMENTED", "L2": "CONTRACT_IMPLEMENTED", "L3": "CONTRACT_IMPLEMENTED", "L4": "CONTRACT_IMPLEMENTED"},
+    "context-compaction": {"L1": "CONTRACT_IMPLEMENTED", "L2": "CONTRACT_IMPLEMENTED", "L3": "CONTRACT_IMPLEMENTED", "L4": "CONTRACT_IMPLEMENTED"},
+    "fallback": {"L1": "CONTRACT_IMPLEMENTED", "L2": "MISSING", "L3": "MISSING", "L4": "MISSING"},
+    "fresh-context-evaluator": {"L1": "SMOKE_ONLY", "L2": "MISSING", "L3": "MISSING", "L4": "MISSING"}
+  },
+  "statusMeaning": {
+    "CONTRACT_IMPLEMENTED": "runner and independent verifier contract exist; live PASS is still required",
+    "SMOKE_ONLY": "existing runner is a bounded smoke test, not full level evidence",
+    "MISSING": "no level-specific fixture/verifier evidence exists"
+  }
+}

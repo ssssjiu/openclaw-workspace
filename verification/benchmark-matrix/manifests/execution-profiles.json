@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "DESIGN_DRAFT",
+  "profiles": [
+    {"id":"smoke","levels":["BM-L00","BM-L01","BM-L02","BM-L03","BM-L04"],"caseSelection":"one representative per required suite when applicable","liveGatewayRequired":true,"promotionPower":"NONE"},
+    {"id":"changed-scope","levels":[],"caseSelection":"fingerprint-affected cases and dependent gates","liveGatewayRequired":true,"promotionPower":"NONE"},
+    {"id":"full-functional","levels":["BM-L01","BM-L02","BM-L03","BM-L04","BM-L05","BM-L06","BM-L07","BM-L08","BM-L09","BM-L10","BM-L11","BM-L12","BM-L13","BM-L14","BM-L15","BM-L16","BM-L17","BM-L18","BM-L20","BM-L21","BM-L34","BM-L35"],"caseSelection":"all required functional cases and variants","liveGatewayRequired":true,"promotionPower":"CANDIDATE_ONLY"},
+    {"id":"model-compatibility","levels":["BM-L00","BM-L21","BM-L22","BM-L23"],"caseSelection":"Tier 0 all models, Tier 1 runnable models, Tier 2 family representatives, Tier 3 active and fallback candidates","liveGatewayRequired":true,"promotionPower":"CANDIDATE_ONLY"},
+    {"id":"hardware","levels":["BM-L24","BM-L25","BM-L26","BM-L30","BM-L34"],"caseSelection":"supported hardware and runtime combinations only","liveGatewayRequired":true,"promotionPower":"NONE"},
+    {"id":"candidate","levels":["BM-L27","BM-L29","BM-L34","BM-L35"],"caseSelection":"full matrix against candidate Gateway fingerprint","liveGatewayRequired":true,"promotionPower":"CANDIDATE_ONLY"},
+    {"id":"release","levels":["BM-L27","BM-L28","BM-L29","BM-L30","BM-L31","BM-L32","BM-L33","BM-L34","BM-L35","BM-L37"],"caseSelection":"all release, rollback, safety, approval, and regression gates","liveGatewayRequired":true,"promotionPower":"PROMOTION_ELIGIBLE"},
+    {"id":"continuous-improvement","levels":["BM-L34","BM-L35","BM-L36","BM-L37","BM-L38"],"caseSelection":"one governed bottleneck per cycle plus all invalidated regression gates","liveGatewayRequired":true,"promotionPower":"GOVERNED_ONLY"}
+  ],
+  "modelTiers": {
+    "T0":"static compatibility for every discovered model",
+    "T1":"short smoke for every runnable model",
+    "T2":"full matrix for capability-family representatives; no inherited PASS",
+    "T3":"full matrix for active and fallback promotion candidates"
+  }
+}

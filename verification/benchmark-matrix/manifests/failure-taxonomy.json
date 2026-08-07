@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "status": "DESIGN_DRAFT",
+  "classes": [
+    "MODEL_CAPABILITY",
+    "TOOL_CALL_COMPATIBILITY",
+    "PROVIDER_RUNTIME",
+    "ROUTING",
+    "TOOL_POLICY",
+    "WORKSPACE_SCOPE",
+    "CONTEXT_COMPACTION",
+    "TIMEOUT_RESOURCE",
+    "PROMPT_CONTRACT",
+    "VERIFIER_DEFECT",
+    "AUTHORITY",
+    "GROUNDING",
+    "UNKNOWN"
+  ],
+  "retryRules": {
+    "maxAttempts": 3,
+    "identicalFailureAction": "STOP",
+    "automaticMutationAfterTimeout": false,
+    "automaticApproval": false,
+    "automaticResume": false,
+    "unknownIsPass": false
+  }
+}

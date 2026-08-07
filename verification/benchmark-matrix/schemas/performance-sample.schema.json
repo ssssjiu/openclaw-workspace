@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/schemas/benchmark-performance-sample.schema.json",
+  "title": "OpenClaw benchmark performance sample",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["caseId", "variantId", "model", "fingerprint", "warmup", "firstRun", "qualityPass", "verifierPass", "ttftMs", "prefillTokensPerSecond", "decodeTokensPerSecond", "durationMs", "throughput", "concurrency", "modelLoadMs", "modelUnloadMs", "peakVramMiB", "peakRamMiB", "contextTokens", "maxTokens", "batchSize", "microBatchSize", "threadCount", "gpuAssignment", "gpuCount", "timeout", "oom", "thermalThrottling", "powerLimited"],
+  "properties": {
+    "caseId": {"type": "string"}, "variantId": {"type": "string"}, "model": {"type": "string"}, "fingerprint": {"type": "string", "minLength": 8},
+    "warmup": {"type": "boolean"}, "firstRun": {"type": "boolean"}, "qualityPass": {"type": "boolean"}, "verifierPass": {"type": "boolean"},
+    "ttftMs": {"type": ["number", "null"], "minimum": 0}, "prefillTokensPerSecond": {"type": ["number", "null"], "minimum": 0},
+    "decodeTokensPerSecond": {"type": ["number", "null"], "minimum": 0}, "durationMs": {"type": "number", "minimum": 0},
+    "throughput": {"type": ["number", "null"], "minimum": 0}, "concurrency": {"type": "integer", "minimum": 1},
+    "modelLoadMs": {"type": ["number", "null"], "minimum": 0}, "modelUnloadMs": {"type": ["number", "null"], "minimum": 0},
+    "peakVramMiB": {"type": ["number", "null"], "minimum": 0}, "peakRamMiB": {"type": ["number", "null"], "minimum": 0},
+    "contextTokens": {"type": ["integer", "null"], "minimum": 0}, "maxTokens": {"type": ["integer", "null"], "minimum": 0},
+    "batchSize": {"type": ["integer", "null"], "minimum": 0}, "microBatchSize": {"type": ["integer", "null"], "minimum": 0},
+    "threadCount": {"type": ["integer", "null"], "minimum": 0}, "gpuAssignment": {"type": "array", "items": {"type": "string"}},
+    "gpuCount": {"type": ["integer", "null"], "minimum": 0}, "timeout": {"type": "boolean"}, "oom": {"type": ["boolean", "null"]},
+    "thermalThrottling": {"type": ["boolean", "null"]}, "powerLimited": {"type": ["boolean", "null"]}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "rowId": "GEN-01-v1-static",
+  "caseId": "GEN-01",
+  "variantId": "v1",
+  "level": "BM-L01",
+  "suite": "general",
+  "track": "FUNCTIONAL",
+  "transport": "gateway",
+  "model": {"name": "UNKNOWN", "provider": "UNKNOWN", "digest": null, "verificationState": "UNKNOWN"},
+  "runtime": {"name": "UNKNOWN", "version": null, "compatibilityState": "UNKNOWN"},
+  "hardware": {"gpuCount": null, "gpuAssignment": [], "resourceState": "UNKNOWN"},
+  "fingerprintStatus": "UNKNOWN",
+  "executionStatus": "NOT_LIVE_VERIFIED"
+}

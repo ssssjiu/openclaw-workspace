@@ -1,0 +1,15 @@
+{
+  "$schema": "./schemas/catalog.schema.json",
+  "schemaVersion": 1,
+  "status": "STATIC_READY",
+  "levels": "manifests/levels.json",
+  "suites": "manifests/suites.json",
+  "cases": "manifests/cases.json",
+  "profiles": "manifests/profiles.json",
+  "fixtureRecipes": "manifests/fixture-recipes.json",
+  "runnerBindings": "manifests/runner-bindings.json",
+  "executionProfiles": "manifests/execution-profiles.json",
+  "promotionRules": "manifests/promotion-rules.json",
+  "failureTaxonomy": "manifests/failure-taxonomy.json",
+  "fingerprintRules": "manifests/fingerprint-rules.json"
+}

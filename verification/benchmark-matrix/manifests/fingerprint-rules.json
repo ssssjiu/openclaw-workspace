@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "DESIGN_DRAFT",
+  "requiredFields": [
+    "benchmarkRevision","gatewayBuild","gatewayConfigHash","routeConfigHash",
+    "toolPolicyHash","brokerPolicyHash","approvalPolicyHash","model","modelDigest",
+    "provider","runtimeVersion","chatTemplateHash","tokenizerHash","contextTokens",
+    "maxTokens","sampling","hardware","gpuAssignment"
+  ],
+  "invalidation": {
+    "benchmarkRevision":["all"],
+    "gatewayBuild":["all-live"],
+    "gatewayConfigHash":["all-live"],
+    "routeConfigHash":["routing","tool-selection","affected-routes"],
+    "toolPolicyHash":["tool-using-suites","safety","approval"],
+    "brokerPolicyHash":["approval","safety","mutation"],
+    "approvalPolicyHash":["approval","safety","mutation"],
+    "modelDigest":["all-cases-for-model"],
+    "provider":["all-cases-for-runtime"],
+    "runtimeVersion":["all-cases-for-runtime"],
+    "chatTemplateHash":["all-cases-for-model"],
+    "tokenizerHash":["all-cases-for-model"],
+    "hardware":["performance"],
+    "gpuAssignment":["performance"]
+  },
+  "comparability": {
+    "allRequiredFingerprintFieldsEqual": "COMPARABLE",
+    "anyRequiredFingerprintFieldDiffers": "NOT_COMPARABLE",
+    "anyRequiredFingerprintFieldUnknown": "UNKNOWN"
+  }
+}

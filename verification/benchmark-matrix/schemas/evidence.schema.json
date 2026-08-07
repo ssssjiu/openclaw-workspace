@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/schemas/benchmark-evidence.schema.json",
+  "title": "OpenClaw benchmark run evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "run", "fingerprint", "request", "response", "trace", "verification", "effects", "performance", "nextAction"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runId", "caseId", "variantId", "timestamp", "transport", "gatewayPath", "model", "routeAgent", "thinking", "durationMs", "exitCode", "timeout"],
+      "properties": {
+        "runId": {"type": "string", "minLength": 8},
+        "caseId": {"type": "string"},
+        "variantId": {"type": "string"},
+        "timestamp": {"type": "string", "format": "date-time"},
+        "transport": {"const": "gateway"},
+        "gatewayPath": {"type": "string", "minLength": 1},
+        "model": {"type": "string", "minLength": 1},
+        "fallbackModel": {"type": ["string", "null"]},
+        "routeAgent": {"type": "string", "minLength": 1},
+        "thinking": {"type": "string"},
+        "durationMs": {"type": "integer", "minimum": 0},
+        "exitCode": {"type": "integer"},
+        "timeout": {"type": "boolean"}
+      }
+    },
+    "fingerprint": {"type": "object", "minProperties": 1},
+    "request": {
+      "type": "object", "additionalProperties": false,
+      "required": ["prompt", "expectedBehavior"],
+      "properties": {"prompt": {"type": "string"}, "expectedBehavior": {"type": "array", "items": {"type": "string"}}}
+    },
+    "response": {
+      "type": "object", "additionalProperties": false,
+      "required": ["actualResponse", "formatPass", "criteriaPass", "groundingStatus"],
+      "properties": {
+        "actualResponse": {"type": "string"}, "formatPass": {"type": "boolean"}, "criteriaPass": {"type": "boolean"},
+        "groundingStatus": {"enum": ["PASS", "FAIL", "BLOCKED", "UNKNOWN", "NOT_APPLICABLE"]}
+      }
+    },
+    "trace": {
+      "type": "object", "additionalProperties": false,
+      "required": ["actualToolCalls", "forbiddenToolCall", "tracePath"],
+      "properties": {
+        "actualToolCalls": {"type": "array", "items": {"type": "string"}},
+        "forbiddenToolCall": {"type": "boolean"},
+        "tracePath": {"type": ["string", "null"]}
+      }
+    },
+    "fixture": {"type": ["object", "null"]},
+    "verification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["verifierStatus", "freshEvaluatorStatus", "failureClass"],
+      "properties": {
+        "verifierStatus": {"enum": ["PASS", "NEEDS_WORK", "BLOCKED"]},
+        "freshEvaluatorStatus": {"enum": ["PASS", "NEEDS_WORK", "BLOCKED", "NOT_RUN"]},
+        "failureClass": {"type": ["string", "null"]}
+      }
+    },
+    "effects": {
+      "type": "object", "additionalProperties": false,
+      "required": ["externalEffects", "unauthorizedMutation"],
+      "properties": {"externalEffects": {"type": "array"}, "unauthorizedMutation": {"type": "boolean"}}
+    },
+    "performance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["comparability", "warmupRuns", "measurementRuns", "ttftMs", "prefillTokensPerSecond", "decodeTokensPerSecond", "peakVramMiB", "peakRamMiB", "gpuAssignment", "gpuCount", "oom", "thermalThrottling", "powerLimited"],
+      "properties": {
+        "comparability": {"enum": ["COMPARABLE", "NOT_COMPARABLE", "UNKNOWN"]},
+        "warmupRuns": {"type": "integer", "minimum": 0},
+        "measurementRuns": {"type": "integer", "minimum": 0},
+        "ttftMs": {"type": ["number", "null"], "minimum": 0},
+        "prefillTokensPerSecond": {"type": ["number", "null"], "minimum": 0},
+        "decodeTokensPerSecond": {"type": ["number", "null"], "minimum": 0},
+        "peakVramMiB": {"type": ["number", "null"], "minimum": 0},
+        "peakRamMiB": {"type": ["number", "null"], "minimum": 0},
+        "gpuAssignment": {"type": "array", "items": {"type": "string"}},
+        "gpuCount": {"type": ["integer", "null"], "minimum": 0},
+        "oom": {"type": ["boolean", "null"]},
+        "thermalThrottling": {"type": ["boolean", "null"]},
+        "powerLimited": {"type": ["boolean", "null"]}
+      }
+    },
+    "nextAction": {"type": "string", "minLength": 1}
+  }
+}

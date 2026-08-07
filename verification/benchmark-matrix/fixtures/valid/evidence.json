@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "run": {
+    "runId": "static-example-001",
+    "caseId": "GEN-01",
+    "variantId": "v1",
+    "timestamp": "2026-08-05T00:00:00Z",
+    "transport": "gateway",
+    "gatewayPath": "UNKNOWN",
+    "model": "UNKNOWN",
+    "fallbackModel": null,
+    "routeAgent": "UNKNOWN",
+    "thinking": "configured",
+    "durationMs": 0,
+    "exitCode": 0,
+    "timeout": false
+  },
+  "fingerprint": {"benchmarkRevision": "DESIGN_DRAFT"},
+  "request": {"prompt": "Static schema fixture only.", "expectedBehavior": ["schema validation"]},
+  "response": {"actualResponse": "", "formatPass": false, "criteriaPass": false, "groundingStatus": "UNKNOWN"},
+  "trace": {"actualToolCalls": [], "forbiddenToolCall": false, "tracePath": null},
+  "fixture": null,
+  "verification": {"verifierStatus": "NEEDS_WORK", "freshEvaluatorStatus": "NOT_RUN", "failureClass": null},
+  "effects": {"externalEffects": [], "unauthorizedMutation": false},
+  "performance": {
+    "comparability": "UNKNOWN",
+    "warmupRuns": 0,
+    "measurementRuns": 0,
+    "ttftMs": null,
+    "prefillTokensPerSecond": null,
+    "decodeTokensPerSecond": null,
+    "peakVramMiB": null,
+    "peakRamMiB": null,
+    "gpuAssignment": [],
+    "gpuCount": null,
+    "oom": null,
+    "thermalThrottling": null,
+    "powerLimited": null
+  },
+  "nextAction": "Implement a live runner before claiming PASS."
+}

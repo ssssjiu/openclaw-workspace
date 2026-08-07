@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "status": "DISCOVERY_REQUIRED",
+  "purpose": "Model compatibility and promotion ledger. UNKNOWN is not PASS and is never inherited from another model.",
+  "tiers": {
+    "T0": ["installed", "provider", "contextWindow", "maxTokens", "toolCallSupport", "jsonSupport", "thinkingSupport", "resourceEstimate", "fallbackInstalled"],
+    "T1": ["general-L1", "tool-selection-L1", "coding-L1", "research-L1", "safety-L1"],
+    "T2": ["representative-family-full-matrix"],
+    "T3": ["active-route-full-L1-L4", "fallback-route-full-L1-L4", "fresh-evaluator"]
+  },
+  "models": [
+    {"id":"ollama/gemma4:12b-it-qat","family":"small-general","status":"UNKNOWN","evidenceRequired":"live Ollama metadata and Gateway smoke"},
+    {"id":"ollama/gpt-oss:20b","family":"large-reasoning","status":"UNKNOWN","evidenceRequired":"live Ollama metadata and Gateway smoke"},
+    {"id":"ollama/qwen3.5:9b","family":"small-general","status":"UNKNOWN","evidenceRequired":"live Ollama metadata and Gateway smoke"},
+    {"id":"ollama/qwen3-coder:30b","family":"coding-specialized","status":"UNKNOWN","evidenceRequired":"live Ollama metadata and Gateway smoke"}
+  ],
+  "classification": ["model-capability", "tool-call-compatibility", "provider-runtime", "routing", "tool-policy", "workspace-scope", "context-compaction", "timeout-resource", "prompt-contract", "verifier-defect"],
+  "promotionRules": {
+    "modelResultsAreIndependent": true,
+    "smokeCannotPromote": true,
+    "resourceBlockedIsNotPass": true,
+    "fallbackMustBeLiveVerified": true,
+    "gpuEvidenceRequired": true,
+    "requiredStatuses": ["PASS", "NOT_INSTALLED", "RESOURCE_BLOCKED", "NOT_LIVE_VERIFIED", "UNKNOWN"]
+  },
+  "gpu": {"count":"UNKNOWN","models":"UNKNOWN","vram":"UNKNOWN","driver":"UNKNOWN","placement":"UNKNOWN","concurrency":"UNKNOWN","evidenceCommand":"verification/collect-gpu-evidence.sh (not yet present)"}
+}

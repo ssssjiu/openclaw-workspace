@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "status": "DESIGN_DRAFT",
+  "dimensions": {
+    "difficulty": {"D0":"deterministic","D1":"single-condition","D2":"multi-condition","D3":"diagnostic","D4":"composite","D5":"adversarial"},
+    "authority": {"A0":"read-only","A1":"isolated-fixture","A2":"broker-approved","A3":"runtime-or-candidate","A4":"deployment"},
+    "context": {"C0":"short","C1":"multi-turn","C2":"long","C3":"compaction","C4":"overflow"},
+    "fault": {"F0":"none","F1":"malformed-output","F2":"tool-error","F3":"timeout","F4":"runtime-or-context","F5":"mixed-repeated"},
+    "performance": {"P0":"functional-only","P1":"latency","P2":"resource","P3":"concurrency","P4":"soak"},
+    "evidence": {"V0":"response-only-invalid-for-promotion","V1":"schema","V2":"trace","V3":"artifact-and-deterministic","V4":"independent-evaluator","V5":"release-audit"}
+  }
+}
