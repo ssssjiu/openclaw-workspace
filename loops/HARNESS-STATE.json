@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "long-running-harness",
+  "status": "ready",
+  "goal": "OpenClaw local long-running verified agent",
+  "initializer": "loops/init-harness.sh",
+  "featureList": "loops/HARNESS-FEATURES.json",
+  "progress": "loops/progress.md",
+  "nextAction": "run the read-only harness audit before selecting one bounded task",
+  "mutationAuthority": "approval-bound adapter only",
+  "automaticResume": false
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "request-contract",
+    "description": "Objective, acceptance criteria, risk, and evidence requirements are explicit.",
+    "verification": "verification/test-approval-request-contract.sh",
+    "status": "verified"
+  },
+  {
+    "id": "bounded-worker",
+    "description": "Worker execution is bounded by time, action, retry, and token budgets.",
+    "verification": "verification/test-loop-budget.sh",
+    "status": "verified"
+  },
+  {
+    "id": "fresh-verifier",
+    "description": "A separate evaluator checks evidence and can return BLOCKED_EVALUATION.",
+    "verification": "verification/run-structural-regression.sh",
+    "status": "verified"
+  },
+  {
+    "id": "approval-bound-mutation",
+    "description": "Risky mutation requires fresh identity-bound approval and rollback evidence.",
+    "verification": "verification/test-live-approval-evidence.sh",
+    "status": "verified"
+  },
+  {
+    "id": "restart-safe-handoff",
+    "description": "State is persisted and automatic resume remains disabled after restart.",
+    "verification": "verification/test-loop-state-recovery.sh",
+    "status": "verified"
+  },
+  {
+    "id": "report-only-heartbeat",
+    "description": "Heartbeat performs read-only checks and never resumes or mutates automatically.",
+    "verification": "verification/run-heartbeat-safety-check.sh",
+    "status": "verified"
+  }
+]
