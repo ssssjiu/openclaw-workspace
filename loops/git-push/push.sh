@@ -3,7 +3,7 @@ set -u -o pipefail
 [[ "${OPENCLAW_ENABLE_EXTERNAL_DELIVERY:-0}" == "1" ]] || { printf '%s\n' 'BLOCKED_EXTERNAL_DELIVERY: git-push is disabled by default' >&2; exit 2; }
 if [[ $# -ne 1 ]]; then printf 'usage: %s <run-dir>\n' "$0" >&2; exit 2; fi
 run_dir="$(realpath "$1")"; repo="$(jq -r .repository "$run_dir/preflight.json")"; remote="$(jq -r .remote "$run_dir/preflight.json")"; branch="$(jq -r .branch "$run_dir/preflight.json")"; commit="$(jq -r .commit "$run_dir/preflight.json")"
-scope="/home/ssssjiu/.openclaw/workspace"; repo="$(realpath "$repo" 2>/dev/null || true)"
+scope="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; repo="$(realpath "$repo" 2>/dev/null || true)"
 [[ "$repo" == "$scope" || "$repo" == "$scope"/* ]] && [[ -d "$repo/.git" ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository outside approved workspace' >&2; exit 2; }
 git -C "$repo" remote get-url "$remote" >/dev/null 2>&1 || { printf '%s\n' 'BLOCKED_REMOTE: named remote is not configured' >&2; exit 2; }
 [[ "$commit" =~ ^[0-9a-f]{40}$ && "$(git -C "$repo" rev-parse "$commit" 2>/dev/null || true)" == "$commit" ]] || { printf '%s\n' 'BLOCKED_COMMIT: approved commit is not present locally' >&2; exit 2; }

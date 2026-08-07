@@ -3,7 +3,7 @@ set -u -o pipefail
 if [[ $# -ne 3 ]]; then printf 'usage: %s <repo> <commit-message> <run-dir>\n' "$0" >&2; exit 2; fi
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 "$workspace_root/verification/require-agent-graph.sh" "${OPENCLAW_GRAPH_ID:-}" "${OPENCLAW_EVALUATOR_SESSION_KEY:-}" >/dev/null || exit 2
-repo="$(realpath "$1")"; message="$2"; run_dir="$(realpath -m "$3")"; scope="/home/ssssjiu/.openclaw/workspace"
+repo="$(realpath "$1")"; message="$2"; run_dir="$(realpath -m "$3")"; scope="$workspace_root"
 [[ "$repo" == "$scope" || "$repo" == "$scope"/* ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository outside approved workspace' >&2; exit 2; }
 [[ -d "$repo/.git" ]] || { printf '%s\n' 'BLOCKED_REPOSITORY: not a Git worktree' >&2; exit 2; }
 [[ -n "$message" && "$message" != *$'\n'* ]] || { printf '%s\n' 'BLOCKED_MESSAGE: commit message must be non-empty and single-line' >&2; exit 2; }

@@ -23,11 +23,7 @@ if [[ -n "$flow_id" ]] && command -v openclaw >/dev/null 2>&1; then
 else
   check managed_flow false "flowId missing from observability or openclaw CLI unavailable"
 fi
-if [[ -f "$run_dir/identity.json" ]] && "$root/../../contracts/validate-approval-identity.sh" "$run_dir/identity.json" "$root/criteria.json" "$flow_id" >/dev/null 2>&1; then
-  check approval_identity true "gateway-verified identity evidence contract PASS"
-else
-  check approval_identity false "missing or invalid gateway-verified approval identity evidence"
-fi
+[[ -f "$run_dir/identity.json" ]] && bash "$root/../../contracts/validate-approval-identity.sh" "$run_dir/identity.json" "$root/criteria.json" "$flow_id" >/dev/null 2>&1 && check approval_identity true "gateway-verified identity evidence contract PASS" || check approval_identity false "missing or invalid gateway-verified approval identity evidence"
 scope_material="$(jq -cS 'if (.taskId|type)=="string" and (.target|type)=="string" and (.criteriaSha256|type)=="string" and (.workflowSha256|type)=="string" and (.preflightSha256|type)=="string" and (.implementationManifestSha256|type)=="string" and (.expectedBaseline|type)=="string" and (.plannedChange|type)=="string" then {taskId,target,criteriaSha256,workflowSha256,preflightSha256,implementationManifestSha256,expectedBaseline,plannedChange} else empty end' "$run_dir/preflight.json" 2>/dev/null || true)"
 scope_sha="$(printf '%s' "$scope_material" | sha256sum | awk '{print $1}')"
 jq -e --arg scopeSha256 "$scope_sha" '.source=="gateway_verified" and (.assertionPayload|fromjson|.scopeSha256==$scopeSha256)' "$run_dir/identity.json" >/dev/null 2>&1 && check approval_scope_binding true "approval identity bound to L3 execution scope" || check approval_scope_binding false "approval identity scope binding invalid"

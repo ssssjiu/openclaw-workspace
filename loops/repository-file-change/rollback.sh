@@ -4,7 +4,7 @@ if [[ $# -ne 1 ]]; then printf 'usage: %s <run-dir>\n' "$0" >&2; exit 2; fi
 run_dir="$(realpath "$1")"
 repo="$(jq -r '.repository' "$run_dir/preflight.json")"
 patch_file="$(jq -r '.patch' "$run_dir/preflight.json")"
-scope="/home/ssssjiu/.openclaw/workspace"
+scope="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 repo="$(realpath "$repo")"; patch_file="$(realpath "$patch_file")"
 [[ "$repo" == "$scope" || "$repo" == "$scope"/* ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository outside approved workspace' >&2; exit 2; }
 [[ "$patch_file" == "$scope" || "$patch_file" == "$scope"/* ]] || { printf '%s\n' 'BLOCKED_SCOPE: patch outside approved workspace' >&2; exit 2; }

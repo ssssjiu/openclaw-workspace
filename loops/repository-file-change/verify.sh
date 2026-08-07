@@ -3,7 +3,7 @@ set -u -o pipefail
 if [[ $# -ne 1 ]]; then printf 'usage: %s <run-dir>\n' "$0" >&2; exit 2; fi
 run_dir="$(realpath "$1")"
 repo="$(jq -r '.repository' "$run_dir/preflight.json")"
-scope="/home/ssssjiu/.openclaw/workspace"
+scope="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 repo="$(realpath "$repo")"
 [[ "$repo" == "$scope" || "$repo" == "$scope"/* ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository outside approved workspace' >&2; exit 2; }
 [[ -d "$repo/.git" ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository path invalid' >&2; exit 2; }

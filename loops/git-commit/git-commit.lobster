@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: correct config/runtime.json capabilityRoot to match the real broker capability path'
+      'refactor: replace hardcoded workspace paths with self-relative resolution across adapter/verification/skill scripts'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

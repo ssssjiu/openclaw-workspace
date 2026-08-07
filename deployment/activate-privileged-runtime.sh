@@ -17,6 +17,8 @@ workspace_source="$(realpath "$1")"
 runtime_source="$(realpath "$2")"
 source_config="$(realpath "$3")"
 config_root="${OPENCLAW_CONFIG_ROOT:-/etc/openclaw}"
+workspace_install_root="${OPENCLAW_WORKSPACE_INSTALL_ROOT:-/opt/openclaw-workspace}"
+runtime_install_root="${OPENCLAW_RUNTIME_INSTALL_ROOT:-/opt/openclaw-runtime}"
 config_target="$config_root/openclaw.json"
 previous_pid="$(systemctl show -p MainPID --value openclaw-gateway.service 2>/dev/null || true)"
 previous_started="$(systemctl show -p ExecMainStartTimestamp --value openclaw-gateway.service 2>/dev/null || true)"
@@ -49,8 +51,8 @@ trap 'rm -f -- "$cfg_tmp" "$approver_tmp"' EXIT
 bash "$script_root/deployment/render-gateway-config.sh" \
   "$source_config" \
   "$cfg_tmp" \
-  /opt/openclaw-workspace \
-  /opt/openclaw-workspace \
+  "$workspace_install_root" \
+  "$workspace_install_root" \
   "$config_root"
 jq empty "$cfg_tmp" >/dev/null || {
   printf '%s\n' 'ACTIVATION_BLOCKED: rendered config is invalid' >&2
@@ -75,12 +77,12 @@ systemctl restart openclaw-broker.service
 systemctl restart openclaw-gateway.service
 
 bash "$script_root/verification/privileged-runtime-preflight.sh"
-bash "$script_root/verification/check-runtime-integrity.sh" /opt/openclaw-runtime/openclaw
+bash "$script_root/verification/check-runtime-integrity.sh" "$runtime_install_root/openclaw"
 systemctl is-active --quiet openclaw-broker.service
 systemctl is-active --quiet openclaw-gateway.service
 active_pid="$(systemctl show -p MainPID --value openclaw-gateway.service)"
 active_started="$(systemctl show -p ExecMainStartTimestamp --value openclaw-gateway.service)"
-active_checker_hash="$(sha256sum /opt/openclaw-workspace/verification/check-live-research-capability.sh | awk '{print $1}')"
+active_checker_hash="$(sha256sum "$workspace_install_root/verification/check-live-research-capability.sh" | awk '{print $1}')"
 expected_checker_hash="$(sha256sum "$workspace_source/verification/check-live-research-capability.sh" | awk '{print $1}')"
 [[ "$active_checker_hash" == "$expected_checker_hash" ]] || {
   printf '%s\n' 'ACTIVATION_BLOCKED: installed capability checker differs from package' >&2

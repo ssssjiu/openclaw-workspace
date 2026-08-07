@@ -2,7 +2,7 @@
 set -u -o pipefail
 if [[ $# -ne 1 ]]; then printf 'usage: %s <run-dir>\n' "$0" >&2; exit 2; fi
 run_dir="$(realpath "$1")"; repo="$(jq -r .repository "$run_dir/preflight.json")"; hash="$(jq -r .commitHash "$run_dir/commit.json")"
-scope="/home/ssssjiu/.openclaw/workspace"; repo="$(realpath "$repo" 2>/dev/null || true)"
+scope="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; repo="$(realpath "$repo" 2>/dev/null || true)"
 [[ "$repo" == "$scope" || "$repo" == "$scope"/* ]] && [[ -d "$repo/.git" ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository outside approved workspace' >&2; exit 2; }
 current="$(git -C "$repo" rev-parse HEAD)"
 [[ "$current" == "$hash" ]] || { printf '%s\n' 'BLOCKED_ROLLBACK: HEAD is not the approved commit' >&2; exit 2; }

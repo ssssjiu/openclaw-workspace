@@ -4,7 +4,7 @@ packet="$(cat)"
 run_dir="$(jq -r '.runDir // empty' <<<"$packet")"
 target="$(jq -r '.target // empty' <<<"$packet")"
 criteria="$(jq -r '.criteria // empty' <<<"$packet")"
-workspace_root="/opt/openclaw-workspace"
+workspace_root="${OPENCLAW_WORKSPACE_ROOT:-/opt/openclaw-workspace}"
 result="$run_dir/evaluator-result.json"
 if [[ -z "$target" && -f "$run_dir/preflight.json" ]]; then
   target="$(jq -r '.target // empty' "$run_dir/preflight.json")"

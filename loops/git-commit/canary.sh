@@ -2,7 +2,7 @@
 set -u -o pipefail
 if [[ $# -ne 1 ]]; then printf 'usage: %s <run-dir>\n' "$0" >&2; exit 2; fi
 run_dir="$(realpath "$1")"; repo="$(jq -r .repository "$run_dir/preflight.json")"
-scope="/home/ssssjiu/.openclaw/workspace"; repo="$(realpath "$repo" 2>/dev/null || true)"
+scope="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; repo="$(realpath "$repo" 2>/dev/null || true)"
 [[ "$repo" == "$scope" || "$repo" == "$scope"/* ]] && [[ -d "$repo/.git" ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository outside approved workspace' >&2; exit 2; }
 jq -e '.status=="PREFLIGHT_PASS" and (.changedFiles|length)>0 and (.commitMessage|length)>0' "$run_dir/preflight.json" >/dev/null || { printf '%s\n' 'BLOCKED_PACKET: invalid commit preflight' >&2; exit 2; }
 scope_sha="$(jq -cS '{adapter,repository,branch,commitMessage,stagedDiffSha256,changedFiles}' "$run_dir/preflight.json" | sha256sum | awk '{print $1}')"

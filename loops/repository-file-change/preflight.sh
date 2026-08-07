@@ -6,7 +6,7 @@ workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 repo="$(realpath "$1")"
 patch_file="$(realpath "$2")"
 run_dir="$(realpath -m "$3")"
-scope_root="/home/ssssjiu/.openclaw/workspace"
+scope_root="$workspace_root"
 adapter_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 implementation_hash="$(bash "$adapter_dir/implementation-hash.sh")" || { printf '%s\n' 'BLOCKED_IMPLEMENTATION: adapter manifest could not be calculated' >&2; exit 2; }
 [[ "$repo" == "$scope_root" || "$repo" == "$scope_root"/* ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository outside approved workspace' >&2; exit 2; }

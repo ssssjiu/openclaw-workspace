@@ -7,7 +7,7 @@ force=${2:-}
 git -C "$root" rev-parse --show-toplevel >/dev/null
 git_dir=$(git -C "$root" rev-parse --absolute-git-dir)
 hooks="$git_dir/hooks"
-validator=/home/ssssjiu/.openclaw/workspace/skills/code-quality/scripts/validate-project.sh
+validator="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/validate-project.sh"
 mkdir -p "$hooks"
 
 install_hook() {

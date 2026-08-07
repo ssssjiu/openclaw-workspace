@@ -3,7 +3,7 @@ set -u -o pipefail
 if [[ $# -ne 4 ]]; then printf 'usage: %s <repo> <remote> <branch> <run-dir>\n' "$0" >&2; exit 2; fi
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 "$workspace_root/verification/require-agent-graph.sh" "${OPENCLAW_GRAPH_ID:-}" "${OPENCLAW_EVALUATOR_SESSION_KEY:-}" >/dev/null || exit 2
-repo="$(realpath "$1")"; remote="$2"; branch="$3"; run_dir="$(realpath -m "$4")"; scope="/home/ssssjiu/.openclaw/workspace"
+repo="$(realpath "$1")"; remote="$2"; branch="$3"; run_dir="$(realpath -m "$4")"; scope="$workspace_root"
 [[ "$repo" == "$scope" || "$repo" == "$scope"/* ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository outside approved workspace' >&2; exit 2; }
 [[ -d "$repo/.git" ]] || { printf '%s\n' 'BLOCKED_REPOSITORY: not a Git worktree' >&2; exit 2; }
 git -C "$repo" remote get-url "$remote" >/dev/null 2>&1 || { printf '%s\n' 'BLOCKED_REMOTE: named remote is not configured' >&2; exit 2; }

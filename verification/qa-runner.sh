@@ -18,6 +18,8 @@ state_dir="${OPENCLAW_STATE_DIR:-/var/lib/openclaw-gateway}"
 runtime_config="${OPENCLAW_RUNTIME_CONFIG:-/etc/openclaw/runtime.json}"
 broker_socket="${OPENCLAW_BROKER_SOCKET:-/run/openclaw-broker/broker.sock}"
 evidence_dir="${OPENCLAW_APPROVAL_EVIDENCE_DIR:-/var/lib/openclaw-gateway/approval-evidence}"
+workspace_root="${OPENCLAW_WORKSPACE_ROOT:-/opt/openclaw-workspace}"
+runtime_entrypoint="${OPENCLAW_RUNTIME_ENTRYPOINT:-/opt/openclaw-runtime/openclaw/dist/index.js}"
 pipeline="$qa_root/verification/live-approval-e2e.lobster"
 [[ "$qa_root" == /* && "$qa_root" != / ]] || { printf '%s\n' 'QA_E2E_BLOCKED: QA root must be an absolute non-root path' >&2; exit 2; }
 [[ -f "$pipeline" ]] || { printf 'QA_E2E_BLOCKED: QA workflow missing: %s\n' "$pipeline" >&2; exit 2; }
@@ -27,14 +29,14 @@ exec sudo -u openclaw-gateway env \
   HOME=/var/lib/openclaw-gateway \
   OPENCLAW_CONFIG_PATH="$config_path" \
   OPENCLAW_STATE_DIR="$state_dir" \
-  OPENCLAW_WORKSPACE_ROOT=/opt/openclaw-workspace \
+  OPENCLAW_WORKSPACE_ROOT="$workspace_root" \
   OPENCLAW_RUNTIME_CONFIG="$runtime_config" \
   OPENCLAW_BROKER_SOCKET="$broker_socket" \
   OPENCLAW_APPROVAL_EVIDENCE_DIR="$evidence_dir" \
   OPENCLAW_QA_ROOT="$qa_root" \
   OPENCLAW_APPROVER_ID="$approver_id" \
   OPENCLAW_GATEWAY_TOKEN="$gateway_token" \
-  /usr/bin/node /opt/openclaw-runtime/openclaw/dist/index.js agent \
+  /usr/bin/node "$runtime_entrypoint" agent \
   --agent approval-runner \
   --session-key "live-approval-e2e-$(date +%s)" \
   --channel discord \

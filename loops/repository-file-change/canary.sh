@@ -6,7 +6,7 @@ run_dir="$(printf '%s' "$packet" | jq -r '.runDir // empty')"
 jq -e '.status == "PREFLIGHT_PASS" and (.changedFiles|type=="array") and (.patchSha256|type=="string")' "$run_dir/preflight.json" >/dev/null || { printf '%s\n' 'BLOCKED_PACKET: repository preflight contract invalid' >&2; exit 2; }
 repo="$(jq -r '.repository // empty' "$run_dir/preflight.json")"
 before_sha="$(jq -r '.beforeDiffSha256 // empty' "$run_dir/preflight.json")"
-scope="/home/ssssjiu/.openclaw/workspace"
+scope="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 repo="$(realpath "$repo" 2>/dev/null || true)"
 [[ "$repo" == "$scope" || "$repo" == "$scope"/* ]] && [[ -d "$repo/.git" ]] || { printf '%s\n' 'BLOCKED_SCOPE: repository outside approved workspace' >&2; exit 2; }
 current_sha="$(git -C "$repo" diff --binary | sha256sum | awk '{print $1}')"

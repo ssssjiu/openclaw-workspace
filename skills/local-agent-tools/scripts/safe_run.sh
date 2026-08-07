@@ -8,7 +8,7 @@ usage() {
 
 [[ $# -ge 3 ]] || usage
 
-workspace="/home/ssssjiu/.openclaw/workspace"
+workspace="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 jobs_root="$workspace/sandbox-jobs"
 job_arg=$1
 shift
