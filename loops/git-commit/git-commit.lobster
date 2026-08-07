@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: resolve plugin-entry import path and workspace root for agent-graph-policy plugin'
+      'fix: correct config/runtime.json capabilityRoot to match the real broker capability path'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
