@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: wire capability-request markers and approval env vars for git-push/pull-request/repository-file-change adapters'
+      'feat: add git-commit-guard pre-commit hook enforcement'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

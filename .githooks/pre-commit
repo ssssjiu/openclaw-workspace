@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -u -o pipefail
+root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+[[ -n "$root" && -f "$root/verification/git-commit-guard.sh" ]] || {
+  printf '%s\n' 'BLOCKED_COMMIT_GATE: repository mutation guard is missing' >&2
+  exit 2
+}
+exec bash "$root/verification/git-commit-guard.sh"
