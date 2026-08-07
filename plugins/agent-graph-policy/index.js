@@ -1,8 +1,10 @@
-import { t as definePluginEntry } from "/home/ssssjiu/.nvm/versions/node/v24.18.0/lib/node_modules/openclaw/dist/plugin-entry-CM_XK0Yw.js";
+import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 import { lstatSync, readFileSync, realpathSync } from "node:fs";
+import { join } from "node:path";
 
 const GRAPH_MARKER = /(?:agent-graph|agent-orchestrator|orchestrator-graph|graphId\s*[:=])/i;
-const REGISTRY_PATH = process.env.OPENCLAW_GRAPH_REGISTRY_PATH || "/home/ssssjiu/.openclaw/workspace/loops/graph-registry.json";
+const WORKSPACE_ROOT = process.env.OPENCLAW_WORKSPACE_ROOT || "/opt/openclaw-workspace";
+const REGISTRY_PATH = process.env.OPENCLAW_GRAPH_REGISTRY_PATH || join(WORKSPACE_ROOT, "loops/graph-registry.json");
 
 function registryAllows(sessionKey) {
   try {
