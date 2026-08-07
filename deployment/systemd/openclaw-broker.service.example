@@ -1,0 +1,23 @@
+[Unit]
+Description=OpenClaw approval capability broker
+After=local-fs.target
+
+[Service]
+User=openclaw-broker
+Group=openclaw-gateway
+SupplementaryGroups=openclaw-gateway
+Type=simple
+Environment=OPENCLAW_RUNTIME_CONFIG=@CONFIG_ROOT@/runtime.json
+ExecStart=/usr/bin/python3 @WORKSPACE_ROOT@/verification/approval-broker-daemon.py --socket @BROKER_SOCKET@ --capability-root @BROKER_STATE_ROOT@/capabilities --broker-script @WORKSPACE_ROOT@/verification/approval-broker.sh
+RuntimeDirectory=@BROKER_RUNTIME_DIR@
+RuntimeDirectoryMode=0750
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=@WORKSPACE_ROOT@/verification
+ReadWritePaths=@BROKER_STATE_ROOT@ @BROKER_RUN_ROOT@
+
+[Install]
+WantedBy=multi-user.target

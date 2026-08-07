@@ -1,0 +1,31 @@
+[Unit]
+Description=OpenClaw Gateway (isolated service user)
+After=network-online.target openclaw-broker.service
+Wants=network-online.target
+
+[Service]
+User=openclaw-gateway
+Group=openclaw-gateway
+WorkingDirectory=@RUNTIME_ROOT@
+EnvironmentFile=@CONFIG_ROOT@/discord.env
+EnvironmentFile=-@CONFIG_ROOT@/approver.env
+Environment=HOME=@GATEWAY_STATE_ROOT@
+Environment=OPENCLAW_STATE_DIR=@GATEWAY_STATE_ROOT@
+Environment=OPENCLAW_WORKSPACE_ROOT=@WORKSPACE_ROOT@
+Environment=OPENCLAW_CONFIG_PATH=@CONFIG_ROOT@/openclaw.json
+Environment=OPENCLAW_RUNTIME_CONFIG=@CONFIG_ROOT@/runtime.json
+Environment=OPENCLAW_BROKER_SOCKET=@BROKER_SOCKET@
+Environment=OPENCLAW_APPROVAL_CAPABILITY_ROOT=@BROKER_STATE_ROOT@/capabilities
+Environment=OPENCLAW_APPROVAL_EVIDENCE_DIR=@GATEWAY_STATE_ROOT@/approval-evidence
+ExecStart=/usr/bin/node @RUNTIME_ROOT@/openclaw/dist/index.js gateway --port 18789
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=@RUNTIME_ROOT@ @WORKSPACE_ROOT@
+ReadWritePaths=@GATEWAY_STATE_ROOT@ @GATEWAY_STATE_ROOT@/approval-evidence
+
+[Install]
+WantedBy=multi-user.target
