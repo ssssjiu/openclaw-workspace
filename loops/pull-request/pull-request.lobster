@@ -1,7 +1,7 @@
 name: pull-request-controlled
 steps:
   - id: preflight
-    command: bash /home/ssssjiu/.openclaw/workspace/loops/pull-request/preflight.sh /home/ssssjiu/.openclaw/workspace master feature/pull-request-contract 'Approval-bound pull request' /home/ssssjiu/.openclaw/workspace/loops/pull-request/runs/current
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/pull-request/preflight.sh /home/ssssjiu/.openclaw/workspace master test/pull-request-adapter-fixture 'Approval-bound pull request (adapter test fixture)' /home/ssssjiu/.openclaw/workspace/loops/pull-request/runs/current
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/pull-request/approval-request.sh
     approval:
@@ -22,4 +22,7 @@ steps:
     when: $approval.approved
   - id: verify
     command: bash /home/ssssjiu/.openclaw/workspace/loops/pull-request/verify.sh /home/ssssjiu/.openclaw/workspace/loops/pull-request/runs/current
+    when: $approval.approved
+  - id: rollback
+    command: env OPENCLAW_ENABLE_EXTERNAL_DELIVERY=1 bash /home/ssssjiu/.openclaw/workspace/loops/pull-request/rollback.sh /home/ssssjiu/.openclaw/workspace/loops/pull-request/runs/current
     when: $approval.approved

@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: read pull-request approval freshness timestamps from the broker capability file with millisecond precision'
+      'feat: add close-without-merge rollback step to keep pull-request adapter test fixture reusable'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
