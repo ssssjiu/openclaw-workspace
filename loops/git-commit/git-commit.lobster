@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'feat: add close-without-merge rollback step to keep pull-request adapter test fixture reusable'
+      'fix: check gh pr view mergedAt instead of nonexistent merged field in pull-request rollback verification'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
