@@ -16,8 +16,8 @@ bash "$root/verification/select-agent-route.sh" "$tmp/plan.json" > "$tmp/plan.ou
 bash "$root/verification/select-agent-route.sh" "$tmp/mutation.json" > "$tmp/mutation.out" || exit 2
 bash "$root/verification/select-agent-route.sh" "$tmp/explicit.json" > "$tmp/explicit.out" || exit 2
 
-jq -e '(.routeId=="current-research" and .agent=="research" and .model=="ollama/gpt-oss:20b" and .approvalRequired==false)' "$tmp/research.out" >/dev/null || exit 2
-jq -e '(.routeId=="coding" and .model=="ollama/qwen3-coder:30b")' "$tmp/coding.out" >/dev/null || exit 2
+jq -e '(.routeId=="current-research" and .agent=="research" and .model=="ollama/qwen3.5:9b" and .approvalRequired==false)' "$tmp/research.out" >/dev/null || exit 2
+jq -e '(.routeId=="coding" and .agent=="main" and .model=="ollama/qwen2.5-coder:14b")' "$tmp/coding.out" >/dev/null || exit 2
 jq -e '(.routeId=="complex-planning" and .model=="ollama/gpt-oss:20b")' "$tmp/plan.out" >/dev/null || exit 2
 jq -e '(.routeId=="mutation" and .agent=="orchestrator" and .approvalRequired==true)' "$tmp/mutation.out" >/dev/null || exit 2
 jq -e '(.routeId=="current-research" and .method=="explicit-prefix" and .confidence=="high" and ((.reasons|index("user-explicit-prefix")) != null))' "$tmp/explicit.out" >/dev/null || exit 2

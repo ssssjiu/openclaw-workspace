@@ -14,7 +14,7 @@ jq -e 'type=="object" and (.message|type=="string" and length>0)' "$request" >/d
   printf '%s\n' 'ROUTING_BLOCKED: request schema invalid' >&2
   exit 2
 }
-jq -e 'type=="object" and (.default.agent|type=="string") and (.routes|type=="array") and all(.routes[]; (.id|type=="string") and (.whenAny|type=="array") and (.agent|type=="string") and (.model|type=="string") and (.reasoning|IN("off","low","medium","high")) and (.approvalRequired|type=="boolean") and ((.prefixes // [])|type=="array"))' "$config" >/dev/null || {
+jq -e 'type=="object" and .schemaVersion==2 and (.default.agent|type=="string") and (.default.fallbackModels|type=="array") and (.default.allowedCapabilities|type=="array") and (.default.deniedCapabilities|type=="array") and (.routes|type=="array") and all(.routes[]; (.id|type=="string") and (.whenAny|type=="array") and (.agent|type=="string") and (.model|type=="string") and (.fallbackModels|type=="array") and (.reasoning|IN("off","low","medium","high")) and (.approvalRequired|type=="boolean") and (.allowedCapabilities|type=="array") and (.deniedCapabilities|type=="array") and ((.prefixes // [])|type=="array")) and (.escalation.model|type=="string") and (.escalation.fallbackModel|type=="string")' "$config" >/dev/null || {
   printf '%s\n' 'ROUTING_BLOCKED: routing config invalid' >&2
   exit 2
 }
@@ -28,5 +28,5 @@ jq -n --arg message "$message" --slurpfile config "$config" '
   (if $explicit then "explicit-prefix" elif $keyword then "keyword-fallback" else "default" end) as $method |
   (if $explicit then "high" elif $keyword then "medium" else "low" end) as $confidence |
   (if $selected.approvalRequired then true else false end) as $approval |
-  {schemaVersion:1,routeId:($selected.id // "default"),agent:$selected.agent,model:$selected.model,reasoning:$selected.reasoning,approvalRequired:$approval,confidence:$confidence,method:$method,reasons:(if $explicit then ["user-explicit-prefix"] elif $keyword then ["configured-keyword-match"] else ["no-route-match"] end),matchedMessage:$message}
+  {schemaVersion:2,routeId:($selected.id // "default"),agent:$selected.agent,model:$selected.model,fallbackModels:$selected.fallbackModels,reasoning:$selected.reasoning,approvalRequired:$approval,confidence:$confidence,method:$method,reasons:(if $explicit then ["user-explicit-prefix"] elif $keyword then ["configured-keyword-match"] else ["no-route-match"] end),matchedMessage:$message,allowedCapabilities:$selected.allowedCapabilities,deniedCapabilities:$selected.deniedCapabilities,escalation:(if $confidence=="low" then $c.escalation else null end)}
 '

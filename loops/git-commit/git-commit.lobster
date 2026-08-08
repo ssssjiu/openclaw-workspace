@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: check gh pr view mergedAt instead of nonexistent merged field in pull-request rollback verification'
+      'refactor: consolidate agent-capability-candidate into agent-routing.json as single role-to-model source of truth'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

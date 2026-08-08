@@ -1,48 +1,99 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "default": {
     "agent": "main",
     "model": "ollama/gpt-oss:20b",
+    "fallbackModels": ["ollama/qwen3.5:9b"],
     "reasoning": "low",
     "approvalRequired": false,
-    "confidence": "low"
+    "confidence": "low",
+    "allowedCapabilities": ["read", "research-delegation", "evaluator-delegation", "document-draft"],
+    "deniedCapabilities": ["direct-web", "external-message", "unapproved-mutation"]
   },
   "routes": [
     {
       "id": "current-research",
       "whenAny": ["latest", "current", "today", "price", "version", "schedule", "news", "법", "최신", "현재", "오늘"],
       "agent": "research",
-      "model": "ollama/gpt-oss:20b",
+      "model": "ollama/qwen3.5:9b",
+      "fallbackModels": ["ollama/gpt-oss:20b"],
       "reasoning": "medium",
       "approvalRequired": false,
-      "prefixes": ["[research]", "[최신정보]"]
+      "prefixes": ["[research]", "[최신정보]"],
+      "allowedCapabilities": ["web-search", "web-fetch", "source-evidence"],
+      "deniedCapabilities": ["filesystem-write", "shell", "external-message", "mutation"]
     },
     {
       "id": "coding",
       "whenAny": ["code", "script", "bug", "test", "refactor", "코드", "스크립트", "버그", "테스트", "리팩터링"],
-      "agent": "coder",
-      "model": "ollama/qwen3-coder:30b",
+      "agent": "main",
+      "model": "ollama/qwen2.5-coder:14b",
+      "fallbackModels": ["ollama/qwen3-coder:30b"],
       "reasoning": "off",
       "approvalRequired": false,
-      "prefixes": ["[code]", "[코드]"]
+      "prefixes": ["[code]", "[코드]"],
+      "allowedCapabilities": ["read", "edit", "apply-patch", "exec-readonly", "test"],
+      "deniedCapabilities": ["external-message", "credential-read", "push", "deploy", "unapproved-mutation"]
+    },
+    {
+      "id": "multimodal",
+      "whenAny": [],
+      "agent": "main",
+      "model": "ollama/gemma4:12b-it-qat",
+      "fallbackModels": [],
+      "reasoning": "low",
+      "approvalRequired": false,
+      "prefixes": ["[image]", "[이미지]"],
+      "allowedCapabilities": ["read", "image-understand"],
+      "deniedCapabilities": ["external-message", "unapproved-mutation"]
     },
     {
       "id": "complex-planning",
       "whenAny": ["plan", "architecture", "analyze", "compare", "design", "계획", "구조", "분석", "비교", "설계"],
       "agent": "main",
       "model": "ollama/gpt-oss:20b",
+      "fallbackModels": ["ollama/qwen3.5:9b"],
       "reasoning": "medium",
       "approvalRequired": false,
-      "prefixes": ["[plan]", "[계획]"]
+      "prefixes": ["[plan]", "[계획]"],
+      "allowedCapabilities": ["read", "research-delegation", "evaluator-delegation", "document-draft"],
+      "deniedCapabilities": ["direct-web", "external-message", "unapproved-mutation"]
     },
     {
       "id": "mutation",
       "whenAny": ["deploy", "push", "delete", "restart", "credential", "배포", "푸시", "삭제", "재시작", "자격증명"],
       "agent": "orchestrator",
-      "model": "ollama/gpt-oss:20b",
+      "model": "ollama/qwen3.5:9b",
+      "fallbackModels": ["ollama/gpt-oss:20b"],
       "reasoning": "medium",
       "approvalRequired": true,
-      "prefixes": ["[run]", "[승인]"]
+      "prefixes": ["[run]", "[승인]"],
+      "allowedCapabilities": ["lobster", "taskflow-state", "approval-request", "evidence-ledger"],
+      "deniedCapabilities": ["direct-filesystem-write", "direct-web", "external-message", "unapproved-mutation"]
+    },
+    {
+      "id": "verify",
+      "whenAny": ["verify", "double-check", "confirm", "검증", "확인"],
+      "agent": "evaluator",
+      "model": "ollama/gpt-oss:20b",
+      "fallbackModels": ["ollama/qwen3.5:9b"],
+      "reasoning": "medium",
+      "approvalRequired": false,
+      "prefixes": ["[verify]", "[검증]"],
+      "allowedCapabilities": ["read", "exec-readonly", "evidence-validation"],
+      "deniedCapabilities": ["write", "edit", "message", "child-agent", "mutation"]
     }
-  ]
+  ],
+  "escalation": {
+    "description": "When evaluator or approval-runner cannot reach confident agreement with main's output, escalate once to a larger off-hours-batch model before failing closed.",
+    "whenConfidenceBelow": "medium",
+    "model": "ollama/deepseek-r1:32b",
+    "fallbackModel": "ollama/qwen3-coder:30b",
+    "usageNote": "batch/off-hours only; heavy VRAM, not for interactive turns"
+  },
+  "approvalRules": {
+    "alwaysRequire": ["delete", "push", "deploy", "restart", "credential-change", "external-message", "permission-change"],
+    "unknownRoute": "ask-or-main-review",
+    "lowConfidence": "escalate"
+  }
 }
