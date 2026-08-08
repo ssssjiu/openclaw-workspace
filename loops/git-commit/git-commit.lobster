@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'refactor: replace hardcoded workspace paths with self-relative resolution across adapter/verification/skill scripts'
+      'fix: read pull-request approval freshness timestamps from the broker capability file with millisecond precision'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
