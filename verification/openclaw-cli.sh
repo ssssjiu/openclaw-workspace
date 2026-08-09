@@ -17,3 +17,9 @@ openclaw_cli_available() {
     [[ -x /usr/bin/node && -f /opt/openclaw-runtime/openclaw/dist/index.js ]]
   }
 }
+
+# Shared guard for run-live-*-fixture.sh scripts: exits 2 with a
+# "<PREFIX>_BLOCKED: ..." message when the CLI is unavailable.
+require_openclaw_cli() {
+  openclaw_cli_available || { printf '%s\n' "${1}_BLOCKED: openclaw unavailable" >&2; exit 2; }
+}

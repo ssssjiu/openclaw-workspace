@@ -3,7 +3,7 @@ set -u -o pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$root/verification/openclaw-cli.sh"
-openclaw_cli_available || { printf '%s\n' 'TOOL_SELECTION_BLOCKED: openclaw unavailable' >&2; exit 2; }
+require_openclaw_cli TOOL_SELECTION
 
 out="${1:-${OPENCLAW_TOOL_SELECTION_OUTPUT_DIR:-/tmp/openclaw-tool-selection}}"
 state_dir="${OPENCLAW_STATE_DIR:-/var/lib/openclaw-gateway}"

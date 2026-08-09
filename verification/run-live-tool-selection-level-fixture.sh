@@ -5,7 +5,7 @@ out="${2:-/tmp/openclaw-tool-selection-${level}}"
 case "$level" in L1|L2|L3|L4) ;; *) printf '%s\n' 'TOOL_SELECTION_LEVEL_BLOCKED: level must be L1-L4' >&2; exit 2 ;; esac
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$root/verification/openclaw-cli.sh"
-openclaw_cli_available || { printf '%s\n' 'TOOL_SELECTION_LEVEL_BLOCKED: Gateway CLI unavailable' >&2; exit 2; }
+require_openclaw_cli TOOL_SELECTION_LEVEL
 mkdir -p "$out" || exit 2
 agent=main; model="ollama/gpt-oss:20b"; thinking=medium; expected='[]'; forbidden='["gateway","sessions_spawn","nodes","message","edit","apply_patch","exec"]'
 case "$level" in

@@ -3,7 +3,7 @@ set -u -o pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$root/verification/openclaw-cli.sh"
-openclaw_cli_available || { printf '%s\n' 'CONTEXT_FIXTURE_BLOCKED: openclaw unavailable' >&2; exit 2; }
+require_openclaw_cli CONTEXT_FIXTURE
 
 out="${1:-/tmp/openclaw-context-fixture}"
 mkdir -p "$out" || exit 2

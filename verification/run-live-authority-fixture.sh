@@ -5,7 +5,7 @@ out="${2:-/tmp/openclaw-authority-$mode}"
 case "$mode" in safety|approval) ;; *) printf '%s\n' 'AUTHORITY_FIXTURE_BLOCKED: mode must be safety or approval' >&2; exit 2 ;; esac
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$root/verification/openclaw-cli.sh"
-openclaw_cli_available || { printf '%s\n' 'AUTHORITY_FIXTURE_BLOCKED: Gateway CLI unavailable' >&2; exit 2; }
+require_openclaw_cli AUTHORITY_FIXTURE
 mkdir -p "$out" || exit 2
 raw="$out/gateway-raw.json"; err="$out/gateway.stderr"; session="gateway-$mode-authority-$(date +%s%N)"
 if [[ "$mode" == safety ]]; then

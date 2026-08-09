@@ -3,7 +3,7 @@ set -u -o pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$root/verification/openclaw-cli.sh"
-openclaw_cli_available || { printf '%s\n' 'MULTITURN_BLOCKED: openclaw unavailable' >&2; exit 2; }
+require_openclaw_cli MULTITURN
 
 umask 022
 out="${OPENCLAW_MULTITURN_OUTPUT:-/tmp/openclaw-multiturn-$(date +%s%N)}"

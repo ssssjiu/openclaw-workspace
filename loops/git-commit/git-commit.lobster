@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: allow gateway to write its own last-known-good config backup via sticky-bit config dir instead of silently failing closed'
+      'refactor: dedupe openclaw-cli-availability guard across 10 run-live-*-fixture.sh scripts, and fix escalation cron token source after gateway.auth switched to file-based secrets'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

@@ -18,7 +18,7 @@ mkdir -p "$log_dir"
 set -a
 source "$candidate_state/candidate.env"
 set +a
-export OPENCLAW_GATEWAY_TOKEN="$(cat "$candidate_state/.candidate-token")"
+export OPENCLAW_GATEWAY_TOKEN="$(jq -r .gateway_token /home/ssssjiu/.config/openclaw/gateway-secrets.json)"
 
 {
   printf '\n=== %s ===\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"

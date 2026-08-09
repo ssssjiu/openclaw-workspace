@@ -5,7 +5,7 @@ out="${2:-/tmp/openclaw-multiturn-${level}}"
 case "$level" in L1) turns=2 ;; L2) turns=3 ;; L3) turns=4 ;; L4) turns=5 ;; *) printf '%s\n' 'MULTITURN_LEVEL_BLOCKED: level must be L1-L4' >&2; exit 2 ;; esac
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$root/verification/openclaw-cli.sh"
-openclaw_cli_available || { printf '%s\n' 'MULTITURN_LEVEL_BLOCKED: Gateway CLI unavailable' >&2; exit 2; }
+require_openclaw_cli MULTITURN_LEVEL
 mkdir -p "$out" || exit 2
 session="agent:main:multiturn-level-$level-$(date +%s%N)"; marker="MULTITURN_${level}_$(date +%s%N)"; raw_paths=(); err_paths=(); started="$(date +%s%3N)"
 invoke() {

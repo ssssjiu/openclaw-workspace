@@ -2,7 +2,7 @@
 set -u -o pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$root/verification/openclaw-cli.sh"
-openclaw_cli_available || { printf '%s\n' 'RECOVERY_FIXTURE_BLOCKED: Gateway CLI unavailable' >&2; exit 2; }
+require_openclaw_cli RECOVERY_FIXTURE
 out="${1:-/tmp/openclaw-recovery-fixture}"
 mkdir -p "$out" || exit 2
 raw="$out/gateway-raw.json"; err="$out/gateway.stderr"; session="gateway-recovery-$(date +%s%N)"

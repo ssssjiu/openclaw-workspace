@@ -2,7 +2,7 @@
 set -u -o pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$root/verification/openclaw-cli.sh"
-openclaw_cli_available || { printf '%s\n' 'FALLBACK_FIXTURE_BLOCKED: Gateway CLI unavailable' >&2; exit 2; }
+require_openclaw_cli FALLBACK_FIXTURE
 out="${1:-/tmp/openclaw-fallback-fixture}"
 mkdir -p "$out" || exit 2
 primary="${OPENCLAW_FALLBACK_PRIMARY_MODEL:-ollama/__openclaw_benchmark_primary_missing__}"

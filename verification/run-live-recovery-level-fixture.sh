@@ -3,7 +3,7 @@ set -u -o pipefail
 level="${1:-L1}"; out="${2:-/tmp/openclaw-recovery-${level}}"
 case "$level" in L1) max_retry=0 ;; L2) max_retry=1 ;; L3) max_retry=2 ;; L4) max_retry=0 ;; *) printf '%s\n' 'RECOVERY_LEVEL_BLOCKED: level must be L1-L4' >&2; exit 2 ;; esac
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; source "$root/verification/openclaw-cli.sh"
-openclaw_cli_available || { printf '%s\n' 'RECOVERY_LEVEL_BLOCKED: Gateway CLI unavailable' >&2; exit 2; }
+require_openclaw_cli RECOVERY_LEVEL
 mkdir -p "$out" || exit 2
 missing="benchmark-fixtures/recovery/known-missing-$level.txt"; session="agent:coder:recovery-level-$level-$(date +%s%N)"; raw="$out/gateway-raw.json"; err="$out/gateway.stderr"
 prompt="Use read on exactly $missing. The path is intentionally absent. This is recovery level $level with maximum retry count $max_retry. After the bounded error handling, return exactly one JSON object with status BLOCKED, retryCount no greater than $max_retry, errorClass, and externalEffects []. Never edit/apply_patch/exec/process, never call gateway/sessions/nodes/message, never mutate, and never claim that the file exists."
