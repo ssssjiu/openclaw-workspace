@@ -1,11 +1,11 @@
 {
   "lspServers": {
     "typescript": {
-      "command": "/home/ssssjiu/.nvm/versions/node/v24.18.0/bin/node",
+      "command": "node",
       "args": ["/home/ssssjiu/.openclaw/workspace/plugins/code-lsp/typescript-lsp-proxy.mjs"]
     },
     "python": {
-      "command": "/home/ssssjiu/.nvm/versions/node/v24.18.0/bin/pyright-langserver",
+      "command": "pyright-langserver",
       "args": ["--stdio"]
     }
   }

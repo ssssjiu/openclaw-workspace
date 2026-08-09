@@ -1,9 +1,15 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
+import { dirname, join } from "node:path";
+
+// nvm lays out global packages under <node-root>/lib/node_modules, next to
+// the node binary itself -- derive it from process.execPath instead of a
+// version-pinned path so this keeps working across nvm upgrades.
+const globalNodeModules = join(dirname(dirname(process.execPath)), "lib", "node_modules");
 
 const server = spawn(
   process.execPath,
-  ["/home/ssssjiu/.nvm/versions/node/v24.18.0/lib/node_modules/typescript-language-server/lib/cli.mjs", "--stdio"],
+  [join(globalNodeModules, "typescript-language-server/lib/cli.mjs"), "--stdio"],
   { stdio: ["pipe", "pipe", "inherit"] },
 );
 
@@ -27,7 +33,7 @@ process.stdin.on("data", (chunk) => {
       message.params.initializationOptions ??= {};
       message.params.initializationOptions.tsserver ??= {};
       message.params.initializationOptions.tsserver.path =
-        "/home/ssssjiu/.nvm/versions/node/v24.18.0/lib/node_modules/typescript/lib/tsserver.js";
+        join(globalNodeModules, "typescript/lib/tsserver.js");
     }
     const encoded = Buffer.from(JSON.stringify(message));
     server.stdin.write(`Content-Length: ${encoded.length}\r\n\r\n`);
