@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'refactor: consolidate agent-capability-candidate into agent-routing.json as single role-to-model source of truth'
+      'feat: add batch/queue escalation path for low-confidence routed replies with cron-driven off-hours drain'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
