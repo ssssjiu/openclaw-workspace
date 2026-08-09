@@ -14,7 +14,7 @@ openclaw_cli agent --agent evaluator --session-key "$session_key" --thinking off
 jq -r '.result.payloads[0].text' "$raw" > "$result"
 if jq -e 'type=="object" and (.status|IN("PASS","NEEDS_WORK","BLOCKED_EVALUATION")) and (.checks|type=="array") and (.requiredFixes|type=="array")' "$result" >/dev/null 2>&1; then
   if jq -e '.status=="PASS"' "$result" >/dev/null 2>&1 \
-    && ! jq -e --slurpfile preflight "$run_dir/preflight.json" --slurpfile canary "$run_dir/canary.json" --slurpfile commit "$run_dir/commit.json" --slurpfile verification "$run_dir/verification.json" --slurpfile identity "$run_dir/identity.json" '($preflight[0].status=="PREFLIGHT_PASS" and $canary[0].status=="CANARY_PASS" and $commit[0].status=="COMMIT_PASS" and $commit[0].remoteOperation==false and $verification[0].status=="VERIFY_PASS" and $verification[0].commitHash==$commit[0].commitHash and $identity[0].status=="IDENTITY_PASS" and $identity[0].source=="gateway_verified")' </dev/null; then
+    && ! jq -en --slurpfile preflight "$run_dir/preflight.json" --slurpfile canary "$run_dir/canary.json" --slurpfile commit "$run_dir/commit.json" --slurpfile verification "$run_dir/verification.json" --slurpfile identity "$run_dir/identity.json" '($preflight[0].status=="PREFLIGHT_PASS" and $canary[0].status=="CANARY_PASS" and $commit[0].status=="COMMIT_PASS" and $commit[0].remoteOperation==false and $verification[0].status=="VERIFY_PASS" and $verification[0].commitHash==$commit[0].commitHash and $identity[0].status=="IDENTITY_PASS" and $identity[0].source=="gateway_verified")'; then
     printf '%s\n' 'BLOCKED_EVALUATION: evaluator PASS rejected by deterministic local artifact contract' >&2
     exit 2
   fi

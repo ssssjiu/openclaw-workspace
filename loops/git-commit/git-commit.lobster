@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: make fresh-evaluator prompts in repository-file-change/git-commit/git-push name their exact expected JSON shape (status/checks/requiredFixes/summary, no other field names) -- gpt-oss:20b live-invented its own flat schema against the vague repository-file-change prompt and got correctly rejected by BLOCKED_EVALUATION; tightening the prompt is the fix, not loosening the parser'
+      'fix: add -n to the deterministic artifact-contract jq -e checks in repository-file-change and git-commit fresh-verify.sh -- --slurpfile plus </dev/null with no -n gave jq zero main-input documents, so the filter never ran and -e always reported exit 4 (no valid result), meaning a real evaluator PASS was ALWAYS rejected as BLOCKED_EVALUATION regardless of the actual artifact contents; found live, verified the fixed filter now correctly evaluates true against a genuinely passing run'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

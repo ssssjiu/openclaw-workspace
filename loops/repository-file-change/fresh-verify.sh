@@ -36,7 +36,7 @@ if jq -e 'type == "object" and (.status|IN("PASS","NEEDS_WORK","BLOCKED_EVALUATI
     exit 2
   fi
   if jq -e '.status == "PASS"' "$result" >/dev/null 2>&1 \
-    && ! jq -e --slurpfile preflight "$run_dir/preflight.json" --slurpfile apply "$run_dir/apply.json" --slurpfile verification "$run_dir/verification.json" --slurpfile rollback "$run_dir/rollback.json" --slurpfile identity "$run_dir/identity.json" '($preflight[0].status=="PREFLIGHT_PASS" and $apply[0].status=="APPLY_PASS" and $verification[0].status=="VERIFY_PASS" and $rollback[0].status=="ROLLBACK_PASS" and $identity[0].status=="IDENTITY_PASS" and $identity[0].source=="gateway_verified" and ($apply[0].changedFiles==$preflight[0].changedFiles))' </dev/null; then
+    && ! jq -en --slurpfile preflight "$run_dir/preflight.json" --slurpfile apply "$run_dir/apply.json" --slurpfile verification "$run_dir/verification.json" --slurpfile rollback "$run_dir/rollback.json" --slurpfile identity "$run_dir/identity.json" '($preflight[0].status=="PREFLIGHT_PASS" and $apply[0].status=="APPLY_PASS" and $verification[0].status=="VERIFY_PASS" and $rollback[0].status=="ROLLBACK_PASS" and $identity[0].status=="IDENTITY_PASS" and $identity[0].source=="gateway_verified" and ($apply[0].changedFiles==$preflight[0].changedFiles))'; then
     jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["deterministic artifact contract failed"],summary:"Fresh evaluator PASS was rejected because local adapter artifacts were not all PASS and scope-bound."}' > "$result"
     exit 2
   fi
