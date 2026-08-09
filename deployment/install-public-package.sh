@@ -67,7 +67,12 @@ fi
 privileged_mode=--apply
 [[ "${OPENCLAW_PUBLIC_INSTALL_MODE:-apply}" == refresh ]] && privileged_mode=--refresh
 bash "$package_root/deployment/install-privileged-runtime.sh" "$privileged_mode" "$package_root" "$runtime_source"
-install -d -o root -g openclaw-gateway -m 750 "$config_root"
+# Mode 1770 (not 750): the Gateway process writes its own
+# last-known-good config backup (config.json.last-good) directly into this
+# directory at startup. Group-write is required for that self-write; the
+# sticky bit keeps it safe by only letting openclaw-gateway delete/rename
+# files it created itself, never the root-owned openclaw.json/secrets files.
+install -d -o root -g openclaw-gateway -m 1770 "$config_root"
 cfg_tmp="$(mktemp /tmp/openclaw-public-config.XXXXXX.json)"
 runtime_tmp="$(mktemp /tmp/openclaw-public-runtime.XXXXXX.json)"
 discord_tmp="$(mktemp /tmp/openclaw-public-discord.XXXXXX.env)"

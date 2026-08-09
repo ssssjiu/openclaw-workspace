@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: stop deployment renderer from overriding source-configured research/coder models, and fix personal home-path leaks in the public package'
+      'fix: allow gateway to write its own last-known-good config backup via sticky-bit config dir instead of silently failing closed'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
