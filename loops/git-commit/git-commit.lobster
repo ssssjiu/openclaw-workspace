@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: production has never actually loaded any custom plugin -- wrong plugin-root arg pointed at the runtime tree instead of /opt/openclaw-workspace, and custom plugins were missing from the public manifest entirely'
+      'feat: wire escalation queueing into real messages via agent-model-router plugin agent_end hook, mirroring run-routed-agent.sh live-tested twice against the actual evaluator PASS path'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
