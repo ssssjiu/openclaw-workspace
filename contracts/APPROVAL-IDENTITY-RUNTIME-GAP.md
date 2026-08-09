@@ -53,5 +53,5 @@ before production use.
 
 The v8 managed flow demonstrated the intended fail-closed behavior: identity was
 not supplied, the flow failed before canary/apply, and `target.txt` remained
-`L3_BASELINE`. A real Discord-originated approval cycle is still required to
+`M3_BASELINE`. A real Discord-originated approval cycle is still required to
 prove the positive path.

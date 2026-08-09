@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u -o pipefail
 if [[ $# -ne 2 ]]; then printf 'usage: %s <run-dir> <flow-id>\n' "$0" >&2; exit 2; fi
-run_dir="$(realpath "$1")"; run_id="$(basename "$run_dir")"; flow_id="$2"; failures=(); checks=(); adapter_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; workspace_root="$(cd "$adapter_dir/../.." && pwd)"; criteria="$adapter_dir/l3-criteria.json"; current_implementation_hash="$(bash "$adapter_dir/implementation-hash.sh" 2>/dev/null || true)"
+run_dir="$(realpath "$1")"; run_id="$(basename "$run_dir")"; flow_id="$2"; failures=(); checks=(); adapter_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; workspace_root="$(cd "$adapter_dir/../.." && pwd)"; criteria="$adapter_dir/m3-criteria.json"; current_implementation_hash="$(bash "$adapter_dir/implementation-hash.sh" 2>/dev/null || true)"
 check() { local id="$1" ok="$2" evidence="$3"; checks+=("$(jq -cn --arg id "$id" --arg result "$([[ "$ok" == true ]] && echo pass || echo fail)" --arg evidence "$evidence" '{checkId:$id,result:$result,evidence:$evidence}')"); [[ "$ok" == true ]] || failures+=("$id"); }
 [[ -f "$run_dir/preflight.json" && -f "$run_dir/canary.json" && -f "$run_dir/apply.json" && -f "$run_dir/verification.json" && -f "$run_dir/rollback.json" && -f "$run_dir/evaluator-result.json" && -f "$run_dir/evaluator-result.sha256" && -f "$run_dir/identity.json" ]] && check artifacts true "all adapter artifacts exist" || check artifacts false "adapter evidence incomplete"
 [[ -s "$run_dir/evaluator-result.sha256" ]] && (cd "$run_dir" && sha256sum -c evaluator-result.sha256 >/dev/null 2>&1) && check evaluator_integrity true "evaluator result hash matches" || check evaluator_integrity false "evaluator result hash mismatch"
@@ -17,5 +17,5 @@ audit="$(openclaw security audit --json 2>/dev/null | jq -r '.summary.critical /
 [[ "$audit" == 0 ]] && check audit_critical true "security audit critical=0" || check audit_critical false "security audit critical=${audit:-unavailable}"
 status=PASS
 (( ${#failures[@]} )) && status=BLOCKED
-jq -n --arg status "$status" --arg runId "$run_id" --arg flowId "$flow_id" --arg failures "$(IFS=,; echo "${failures[*]}")" --argjson checks "[$(IFS=,; echo "${checks[*]}")]" '{status:$status,runId:$runId,flowId:$flowId,checks:$checks,failedChecks:(if $failures=="" then [] else ($failures|split(",")) end),summary:(if $status=="PASS" then "Repository file-change L3 promotion criteria passed." else "Repository file-change L3 promotion blocked." end)}' | tee "$run_dir/promotion-result.json"
+jq -n --arg status "$status" --arg runId "$run_id" --arg flowId "$flow_id" --arg failures "$(IFS=,; echo "${failures[*]}")" --argjson checks "[$(IFS=,; echo "${checks[*]}")]" '{status:$status,runId:$runId,flowId:$flowId,checks:$checks,failedChecks:(if $failures=="" then [] else ($failures|split(",")) end),summary:(if $status=="PASS" then "Repository file-change M3 promotion criteria passed." else "Repository file-change M3 promotion blocked." end)}' | tee "$run_dir/promotion-result.json"
 [[ "$status" == PASS ]]

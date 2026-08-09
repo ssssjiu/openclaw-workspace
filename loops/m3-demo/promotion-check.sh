@@ -12,7 +12,7 @@ check() {
   checks+=("$(jq -cn --arg id "$id" --arg result "$([[ "$ok" == true ]] && echo pass || echo fail)" --arg evidence "$evidence" '{checkId:$id,result:$result,evidence:$evidence}')")
   [[ "$ok" == true ]] || failures+=("$id")
 }
-[[ -f "$run_dir/preflight.json" && -f "$run_dir/canary.json" && -f "$run_dir/apply.json" && -f "$run_dir/verification.json" && -f "$run_dir/evaluator-result.json" && -f "$run_dir/evaluator-result.sha256" ]] && check l3_artifacts true "all required artifacts exist" || check l3_artifacts false "required L3 artifact missing"
+[[ -f "$run_dir/preflight.json" && -f "$run_dir/canary.json" && -f "$run_dir/apply.json" && -f "$run_dir/verification.json" && -f "$run_dir/evaluator-result.json" && -f "$run_dir/evaluator-result.sha256" ]] && check m3_artifacts true "all required artifacts exist" || check m3_artifacts false "required M3 artifact missing"
 [[ -s "$run_dir/evaluator-result.sha256" ]] && (cd "$run_dir" && sha256sum -c evaluator-result.sha256 >/dev/null 2>&1) && check evaluator_integrity true "evaluator result hash matches" || check evaluator_integrity false "evaluator result hash mismatch"
 jq -e '.status == "PASS"' "$run_dir/evaluator-result.json" >/dev/null 2>&1 && check fresh_evaluator true "evaluator-result.json status PASS" || check fresh_evaluator false "fresh evaluator is not PASS"
 jq -e '.status == "ROLLBACK_DRILL_PASS"' "$root/rollback-drill-result.json" >/dev/null 2>&1 && check rollback_drill true "rollback-drill-result.json status PASS" || check rollback_drill false "rollback drill result missing or failed"
@@ -26,7 +26,7 @@ fi
 [[ -f "$run_dir/identity.json" ]] && bash "$root/../../contracts/validate-approval-identity.sh" "$run_dir/identity.json" "$root/criteria.json" "$flow_id" >/dev/null 2>&1 && check approval_identity true "gateway-verified identity evidence contract PASS" || check approval_identity false "missing or invalid gateway-verified approval identity evidence"
 scope_material="$(jq -cS 'if (.taskId|type)=="string" and (.target|type)=="string" and (.criteriaSha256|type)=="string" and (.workflowSha256|type)=="string" and (.preflightSha256|type)=="string" and (.implementationManifestSha256|type)=="string" and (.expectedBaseline|type)=="string" and (.plannedChange|type)=="string" then {taskId,target,criteriaSha256,workflowSha256,preflightSha256,implementationManifestSha256,expectedBaseline,plannedChange} else empty end' "$run_dir/preflight.json" 2>/dev/null || true)"
 scope_sha="$(printf '%s' "$scope_material" | sha256sum | awk '{print $1}')"
-jq -e --arg scopeSha256 "$scope_sha" '.source=="gateway_verified" and (.assertionPayload|fromjson|.scopeSha256==$scopeSha256)' "$run_dir/identity.json" >/dev/null 2>&1 && check approval_scope_binding true "approval identity bound to L3 execution scope" || check approval_scope_binding false "approval identity scope binding invalid"
+jq -e --arg scopeSha256 "$scope_sha" '.source=="gateway_verified" and (.assertionPayload|fromjson|.scopeSha256==$scopeSha256)' "$run_dir/identity.json" >/dev/null 2>&1 && check approval_scope_binding true "approval identity bound to M3 execution scope" || check approval_scope_binding false "approval identity scope binding invalid"
 if command -v openclaw >/dev/null 2>&1; then
   audit_critical="$(openclaw security audit --json 2>/dev/null | jq -r '.summary.critical // empty' 2>/dev/null || true)"
   [[ "$audit_critical" == "0" ]] && check audit_critical true "security audit critical=0" || check audit_critical false "security audit critical=${audit_critical:-unavailable}"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u -o pipefail
 
-# L2 keeps the approval boundary explicit. This command is only reached after
+# M2 keeps the approval boundary explicit. This command is only reached after
 # the Lobster approval step and verifies that the exact approved artifacts are
 # still unchanged. It does not publish, send, restart, install, commit, or deploy.
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -17,7 +17,7 @@ expected_report_sha="$(printf '%s' "$manifest" | jq -r '.reportSha256 // empty')
 expected_workflow_sha="$(printf '%s' "$manifest" | jq -r '.workflowSha256 // empty')"
 expected_criteria_sha="$(printf '%s' "$manifest" | jq -r '.criteriaSha256 // empty')"
 actual_report_sha="$(sha256sum "$report" | awk '{print $1}')"
-actual_workflow_sha="$(sha256sum "$workspace_root/loops/repository-health-check/health-check-l2.lobster" | awk '{print $1}')"
+actual_workflow_sha="$(sha256sum "$workspace_root/loops/repository-health-check/health-check-m2.lobster" | awk '{print $1}')"
 actual_criteria_sha="$(sha256sum "$workspace_root/loops/repository-health-check/criteria.json" | awk '{print $1}')"
 
 [[ "$expected_report_sha" == "$actual_report_sha" ]] || { printf '%s\n' 'approved report hash changed' >&2; exit 2; }

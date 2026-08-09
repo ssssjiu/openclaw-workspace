@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -u -o pipefail
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-criteria="$workspace_root/loops/l3-demo/criteria.json"
+criteria="$workspace_root/loops/m3-demo/criteria.json"
 approved_by="${LOBSTER_APPROVAL_APPROVED_BY:-}"
 approval_id="${LOBSTER_APPROVAL_ID:-}"
 flow_id="${LOBSTER_APPROVAL_FLOW_ID:-}"
 packet="$(cat)"
 run_id="$(printf '%s' "$packet" | jq -r '.runId // empty')"
-run_dir="$workspace_root/loops/l3-demo/runs/$run_id"
+run_dir="$workspace_root/loops/m3-demo/runs/$run_id"
 required="$(jq -r '.requiredApprover // empty' "$criteria")"
 if [[ -z "$required" ]]; then
   printf '%s\n' 'BLOCKED_IDENTITY: requiredApprover missing from criteria' >&2

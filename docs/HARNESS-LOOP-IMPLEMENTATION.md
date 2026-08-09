@@ -48,10 +48,10 @@ authority, bypass approval, or convert an `UNKNOWN` result into `PASS`.
 
 ## Promotion stages
 
-1. L1: report-only heartbeat and read-only audits.
-2. L2: one approved temporary-file mutation with rollback evidence.
-3. L3: adapter-specific mutation only after a separate approval, target binding,
+1. M1: report-only heartbeat and read-only audits.
+2. M2: one approved temporary-file mutation with rollback evidence.
+3. M3: adapter-specific mutation only after a separate approval, target binding,
    fresh verifier, and rollback contract.
 
-Promotion is per adapter. Passing the L2 demo does not authorize Git push, PR,
+Promotion is per adapter. Passing the M2 demo does not authorize Git push, PR,
 deployment, deletion, credential changes, or plugin installation.

@@ -4,7 +4,7 @@ set -u -o pipefail
 adapter_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 files=(
   criteria.json
-  l3-demo.lobster
+  m3-demo.lobster
   common.sh
   preflight.sh
   canary.sh

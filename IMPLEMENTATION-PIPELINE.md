@@ -67,7 +67,7 @@ Trigger → Discovery → Selection → Worker → Evidence packet
 - PASS 이후에만 외부 메시지·파일 제공·게시를 수행한다.
 - 결과·실패·재시도 원인을 secret-redacted run log에 남긴다.
 - 반복 실패는 프롬프트를 길게 만드는 대신 누락된 도구·경계·검증기를 보완한다.
-- 먼저 report-only(L1), 승인 보조(L2), 제한된 unattended(L3) 순서로 승격한다.
+- 먼저 report-only(M1), 승인 보조(M2), 제한된 unattended(M3) 순서로 승격한다.
 
 ## 현재 적용 상태
 
@@ -125,21 +125,21 @@ Trigger → Discovery → Selection → Worker → Evidence packet
 - `openclaw tasks flow show`와 `openclaw tasks audit --json`으로 종료 상태와
   stale/lost/delivery 오류 0건을 확인했다.
 
-현재 L1(report-only) 기준 구현이 완료됐다. 다음 승격은 별도 업무를 선택한
-뒤 승인 게이트를 포함한 L2 파이프라인을 추가하는 단계다.
+현재 M1(report-only) 기준 구현이 완료됐다. 다음 승격은 별도 업무를 선택한
+뒤 승인 게이트를 포함한 M2 파이프라인을 추가하는 단계다.
 
-### 2026-07-22 L2 승인 보조 파이프라인 추가
+### 2026-07-22 M2 승인 보조 파이프라인 추가
 
-- `health-check-l2.lobster`를 추가했다.
+- `health-check-m2.lobster`를 추가했다.
 - 흐름은 `collect → WAITING_APPROVAL → post_approval_verify`다.
 - 승인 전에는 후속 단계가 실행되지 않는다.
 - 승인 범위는 해당 보고서 검증 단계로 한정하며, 외부 전송·재시작·설치·
   커밋·배포·삭제는 수행하지 않는다.
 - 승인 prompt, evidence, resume token, flow id를 확인한 뒤에만 resume한다.
 
-L2 첫 실행은 `WAITING_APPROVAL`로 정상 정지했다. Managed Flow
+M2 첫 실행은 `WAITING_APPROVAL`로 정상 정지했다. Managed Flow
 `80049cc9-020d-40b8-bb4c-52bc65e20b18`의 revision은 `1`이며, 현재 단계는
-`await_l2_approval`이다. 승인 전 `post_approval_verify`는 실행되지 않았다.
+`await_m2_approval`이다. 승인 전 `post_approval_verify`는 실행되지 않았다.
 
 사용자 승인 후 같은 Flow가 revision `3`, `succeeded`로 종료됐다. 승인 후
 실행된 단계는 보고서 검증뿐이며, 외부 side effect는 없었다.
@@ -150,7 +150,7 @@ L2 첫 실행은 `WAITING_APPROVAL`로 정상 정지했다. Managed Flow
 - 각 진단 명령과 전체 실행에 timeout budget을 적용한다.
 - 실행 전후 Git baseline을 비교하고 evidence directory 바깥의 변경을 실패로
   판정한다.
-- L2 approval은 report/workflow/criteria SHA-256 manifest를 만들고 resume 후
+- M2 approval은 report/workflow/criteria SHA-256 manifest를 만들고 resume 후
   동일 artifact인지 다시 검증한다.
 - evaluator evidence를 별도 read-only workspace에 공급하는
   `fresh-verify.sh`를 추가했다.
@@ -183,52 +183,52 @@ L2 첫 실행은 `WAITING_APPROVAL`로 정상 정지했다. Managed Flow
   `agent:evaluator:repository-health-check-20260722T135033Z`가 12개 기준
   모두 `PASS`, requiredFixes `[]`를 반환했다.
 
-### 2026-07-22 L3 controlled mutation 골격
+### 2026-07-22 M3 controlled mutation 골격
 
-- `loops/l3-demo/l3-demo.lobster`를 추가했다.
+- `loops/m3-demo/m3-demo.lobster`를 추가했다.
 - 흐름은 `preflight → WAITING_APPROVAL → snapshot → canary → apply → verify`다.
 - 승인 packet은 정확한 target, target hash, criteria hash, workflow hash와
   side-effect scope를 고정한다.
 - canary 상태가 아니면 full apply를 거부하며 snapshot 기반 rollback을 제공한다.
-- 첫 대상은 `loops/l3-demo/target.txt` 한 파일이다.
-- 외부 전송·배포·삭제·커밋·push·설치·재시작은 이 L3 demo 범위에 없다.
-- L3 flow `afeed1f4-1e0e-460c-a1c2-9f59a7437064`를 실제 시작해 revision `1`,
-  `WAITING_APPROVAL`까지 확인했다. 현재 target은 `L3_BASELINE`이며 canary와
+- 첫 대상은 `loops/m3-demo/target.txt` 한 파일이다.
+- 외부 전송·배포·삭제·커밋·push·설치·재시작은 이 M3 demo 범위에 없다.
+- M3 flow `afeed1f4-1e0e-460c-a1c2-9f59a7437064`를 실제 시작해 revision `1`,
+  `WAITING_APPROVAL`까지 확인했다. 현재 target은 `M3_BASELINE`이며 canary와
   apply는 승인 전이므로 실행되지 않았다.
 - 사용자 명시 승인 후 canary `PASS`, apply `PASS`, verify `PASS`를 확인했고
-  target은 `L3_APPLIED`가 됐다. rollback snapshot은 보존되어 있다.
+  target은 `M3_APPLIED`가 됐다. rollback snapshot은 보존되어 있다.
 - 초기 workflow의 command stdout 조건식이 구조화 상태를 읽지 못해 apply/verify가
   건너뛴 결함을 발견했다. 승인된 canary 상태를 확인한 뒤 apply/verify를 안전하게
   완료했고, 이후 workflow 조건을 approval gate 기준으로 수정했다. apply/verify
   스크립트 자체가 canary/apply artifact를 다시 검증하므로 순서 우회가 불가능하다.
 
-### L3 재검토 후 보강
+### M3 재검토 후 보강
 
 - target 경로, snapshot 경로, criteria hash, workflow hash를 각 mutating step에서
   재검증하도록 common validation을 추가했다.
 - apply는 임시 파일 작성 후 atomic rename을 사용하고, verify 실패 시 snapshot
   rollback을 수행한다.
-- L3도 별도 fresh evaluator를 위한 fresh-verify runner를 제공한다.
+- M3도 별도 fresh evaluator를 위한 fresh-verify runner를 제공한다.
 - 각 단계에 60초 timeout과 retry 0을 적용했다.
 - approval에 owner identity discord:334304017289314307을 선언했다.
 - 현재 Gateway tools.invoke resume API에서 Lobster identity 환경값이 실제로
-  전달되는지는 별도 검증이 필요하므로, production L3 승격 전 이 항목을
+  전달되는지는 별도 검증이 필요하므로, production M3 승격 전 이 항목을
   반드시 확인해야 한다.
 - 변조 packet의 target을 임의 경로로 바꾼 테스트는 exit 2로 거부됐다.
-- 별도 evaluator session이 L3 evidence를 검증해 PASS와 requiredFixes 빈 배열을
-  반환했다. 결과는 loops/l3-demo/runs/20260722T140156Z/evaluator-result.json에
+- 별도 evaluator session이 M3 evidence를 검증해 PASS와 requiredFixes 빈 배열을
+  반환했다. 결과는 loops/m3-demo/runs/20260722T140156Z/evaluator-result.json에
   저장됐다.
-- 이후 criteria/workflow를 더 보강했기 때문에 과거 L3 run을 현재 구현의
+- 이후 criteria/workflow를 더 보강했기 때문에 과거 M3 run을 현재 구현의
   증거로 재사용하지 않도록 hash 재검증을 추가했다. 그 결과 과거 run은
   `BLOCKED_EVALUATION`으로 정직하게 거부됐고, 새 preflight는
-  `loops/l3-demo/runs/20260722T142910Z/preflight.json`에 생성됐다.
+  `loops/m3-demo/runs/20260722T142910Z/preflight.json`에 생성됐다.
 - 따라서 현재 target의 과거 mutation은 역사적 PASS로 남아 있지만, 보강된
   현재 workflow에 대한 새 approval·canary·apply·fresh verification cycle은
   아직 수행하지 않았다.
 
 ## 공식 참고
 
-### 2026-07-23 L3 재검증 및 공격적 보강
+### 2026-07-23 M3 재검증 및 공격적 보강
 
 - `preflight.sh`가 선언된 `criteria.rollbackContent`와 현재 target의 실제 내용을
   비교한다. baseline이 아니면 run을 생성하지 않고 즉시 BLOCKED한다.
@@ -238,7 +238,7 @@ L2 첫 실행은 `WAITING_APPROVAL`로 정상 정지했다. Managed Flow
   deterministic verification, criteria/workflow hash를 결정론적으로 검사한다.
   모순된 packet은 evaluator의 PASS 응답과 무관하게
   `evaluator-result.json = BLOCKED_EVALUATION`으로 기록된다.
-- run `20260722T161039Z`는 baseline `L3_BASELINE`에서 시작해 approval,
+- run `20260722T161039Z`는 baseline `M3_BASELINE`에서 시작해 approval,
   canary, apply, deterministic verify, fresh evaluator까지 PASS했다.
 - `rollback-drill.sh`는 별도 임시 fixture에서 의도적 verify 실패를 주입하고
   snapshot SHA 동일성까지 확인했다. 결과는 `ROLLBACK_DRILL_PASS`다.
@@ -262,10 +262,10 @@ L2 첫 실행은 `WAITING_APPROVAL`로 정상 정지했다. Managed Flow
   가 없거나 불일치하면 canary 전에 `BLOCKED_IDENTITY`로 중단한다. 빈 값,
   잘못된 identity, 정확한 `discord:334304017289314307`의 세 경우를 각각
   테스트했고 결과는 BLOCKED, BLOCKED, PASS였다.
-- 실제 L3 스크립트 경로에서 `L3_FORCE_VERIFY_FAILURE=1`을 사용한 rollback
+- 실제 M3 스크립트 경로에서 `M3_FORCE_VERIFY_FAILURE=1`을 사용한 rollback
   drill도 수행했다. run `20260722T165318Z`에서 preflight → canary → apply 후
   verify가 `NEEDS_WORK`로 실패했고, 자동 rollback 후 snapshot과 target의
-  SHA-256이 동일했다. 테스트 종료 상태는 안전을 위해 `L3_BASELINE`이다.
+  SHA-256이 동일했다. 테스트 종료 상태는 안전을 위해 `M3_BASELINE`이다.
 - 외부 side effect를 generic approval로 처리하지 않도록
   `contracts/side-effect-contracts.json`에 Git commit/push, PR, deployment,
   message, delete, credential, restart를 8개 독립 계약으로 분리했다.
@@ -291,7 +291,7 @@ L2 첫 실행은 `WAITING_APPROVAL`로 정상 정지했다. Managed Flow
 - 새 v8 managed flow에서 identity gate의 실제 fail-closed 동작을 검증했다.
   resume 시 Lobster 자체가 `Workflow step approval approval requires approver
   identity; set LOBSTER_APPROVAL_APPROVED_BY`로 실패했고, flow는 failed,
-  canary/apply는 실행되지 않았으며 target은 `L3_BASELINE`을 유지했다.
+  canary/apply는 실행되지 않았으며 target은 `M3_BASELINE`을 유지했다.
 - 설치된 Lobster plugin에 최소 bridge를 패치했다. tool factory의
   Gateway-trusted `requesterSenderId`만 resume 시
   `LOBSTER_APPROVAL_APPROVED_BY`로 전달하고 모델 입력에는 identity 필드를
@@ -342,7 +342,7 @@ side-effect contracts remain intentionally out of scope.
 - Independent evaluator: evidence-manifest SHA-256 verification, packet hash
   binding, result/check schema validation, fail-closed PASS rules, and tool-call
   rejection are implemented in `verification/evaluator-contract.sh` and wired
-  into the L3 fresh verifier.
+  into the M3 fresh verifier.
 - Observability: schema v2 records run/flow/thread identity, stage records,
   timing, mutation count, rollback, retries, approval identity, and evaluator
   status. New promotion candidates must validate it with

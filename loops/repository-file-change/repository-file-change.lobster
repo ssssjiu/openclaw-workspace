@@ -1,7 +1,7 @@
-name: repository-file-change-l3
+name: repository-file-change-m3
 steps:
   - id: preflight
-    command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/l3-preflight.sh /home/ssssjiu/.openclaw/workspace/sandbox-jobs/repository-file-change-test /home/ssssjiu/.openclaw/workspace/sandbox-jobs/adapter-test.patch
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/m3-preflight.sh /home/ssssjiu/.openclaw/workspace/sandbox-jobs/repository-file-change-test /home/ssssjiu/.openclaw/workspace/sandbox-jobs/adapter-test.patch
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/approval-request.sh
@@ -24,12 +24,12 @@ steps:
     when: $approval.approved
 
   - id: apply
-    command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/l3-apply.sh
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/m3-apply.sh
     stdin: $canary.stdout
     when: $approval.approved
 
   - id: verify
-    command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/l3-verify.sh
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/repository-file-change/m3-verify.sh
     stdin: $apply.stdout
     when: $approval.approved
 

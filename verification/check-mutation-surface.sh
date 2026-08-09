@@ -13,7 +13,7 @@ require_gate_before() {
 require_gate_before loops/git-commit/apply.sh 'git -C "$repo" commit'
 require_gate_before loops/git-push/push.sh 'git -C "$repo" push'
 require_gate_before loops/pull-request/create.sh 'gh pr create'
-require_gate_before loops/l3-demo/apply.sh 'mv -f "$temp_target" "$target"'
+require_gate_before loops/m3-demo/apply.sh 'mv -f "$temp_target" "$target"'
 require_gate_before loops/repository-file-change/apply.sh 'git -C "$repo" apply --index'
 require_gate_before verification/taskflow-explicit-resume.sh 'openclaw gateway call tools.invoke'
 

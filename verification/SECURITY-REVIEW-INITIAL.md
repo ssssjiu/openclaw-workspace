@@ -25,7 +25,7 @@ adapter, approval identity contract, evidence contract, and promotion checks.
 - Fixture repository status after rollback: clean.
 - Implementation manifest binding: PASS for new fixture preflight/apply.
 - Stale pre-hardening promotion evidence: correctly `BLOCKED`.
-- L3 implementation manifest binding: implemented; historical L3 evidence is now
+- M3 implementation manifest binding: implemented; historical M3 evidence is now
   correctly blocked until regenerated with the current adapter manifest.
 - Observability shell validator now independently enforces non-empty approval
   identity and a valid implementation manifest hash; JSON schema presence alone
@@ -43,7 +43,7 @@ adapter, approval identity contract, evidence contract, and promotion checks.
 ## Remaining attack-test targets
 
 - Promotion checks did not bind the adapter implementation hash to the evidence
-  packet. This is now hardened for both `repository-file-change` and `l3-demo`;
+  packet. This is now hardened for both `repository-file-change` and `m3-demo`;
   stale pre-hardening evidence is correctly rejected.
 - Symlink and canonical-path bypasses.
 - Patch path parsing and rename/delete headers.

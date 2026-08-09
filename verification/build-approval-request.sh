@@ -14,7 +14,7 @@ criteria_file="$(jq -r '.criteria // empty' <<<"$packet")"; workflow_file="$(jq 
 if [[ -z "$workflow_file" && -n "${OPENCLAW_APPROVAL_WORKFLOW_FILE:-}" ]]; then
   workflow_file="$OPENCLAW_APPROVAL_WORKFLOW_FILE"
 fi
-if [[ -z "$criteria_file" ]]; then criteria_file="$PWD/loops/$operation/criteria.json"; [[ -f "$criteria_file" ]] || criteria_file="$PWD/loops/$operation/l3-criteria.json"; fi
+if [[ -z "$criteria_file" ]]; then criteria_file="$PWD/loops/$operation/criteria.json"; [[ -f "$criteria_file" ]] || criteria_file="$PWD/loops/$operation/m3-criteria.json"; fi
 if [[ -z "$workflow_file" ]]; then workflow_file="$PWD/loops/$operation/$operation.lobster"; fi
 criteria_hash="$(jq -r '.criteriaHash // .criteriaSha256 // empty' <<<"$packet")"; [[ "$criteria_hash" =~ ^[a-f0-9]{64}$ ]] || criteria_hash="$(hash_file_or_empty "$criteria_file")"
 workflow_hash="$(jq -r '.workflowHash // .workflowSha256 // empty' <<<"$packet")"; [[ "$workflow_hash" =~ ^[a-f0-9]{64}$ ]] || workflow_hash="$(hash_file_or_empty "$workflow_file")"

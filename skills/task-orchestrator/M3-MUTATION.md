@@ -1,4 +1,4 @@
-# L3 mutation procedure
+# M3 mutation procedure
 
 ```text
 PREFLIGHT → WAITING_APPROVAL → SNAPSHOT → CANARY → APPLY → VERIFY
@@ -19,5 +19,5 @@ PREFLIGHT → WAITING_APPROVAL → SNAPSHOT → CANARY → APPLY → VERIFY
 - Approval requires owner identity `discord:334304017289314307`; the resume
   integration must provide the matching Lobster approval identity before
   production use.
-- L3 does not imply permission to send, publish, deploy, push, delete, install,
+- M3 does not imply permission to send, publish, deploy, push, delete, install,
   restart, or change credentials. Those actions require separate contracts.

@@ -9,7 +9,7 @@ trap 'rm -rf "$tmp"' EXIT
 bash "$root/verification/validate-runtime-config.sh" "$root/config/runtime.example.json" >/dev/null 2>&1 && failures+=("example-config-must-not-validate")
 bash "$root/distribution/build-public-package.sh" "$tmp/package" >/dev/null 2>&1 || failures+=("public-package-build-failed")
 bash "$root/verification/public-secret-scan.sh" "$tmp/package" >/dev/null 2>&1 || failures+=("personal-values-remain-in-public-package")
-if (cd "$tmp/package" && rg -n --hidden --glob '!**/public-release-preflight.sh' --glob '!**/test-public-package-clean-room.sh' --glob '!**/build-public-package.sh' --glob '!**/check-installed-hardening.sh' -- 'l3-demo|live-approval-e2e|test-live-approval' . >/dev/null 2>&1); then
+if (cd "$tmp/package" && rg -n --hidden --glob '!**/public-release-preflight.sh' --glob '!**/test-public-package-clean-room.sh' --glob '!**/build-public-package.sh' --glob '!**/check-installed-hardening.sh' -- 'm3-demo|live-approval-e2e|test-live-approval' . >/dev/null 2>&1); then
   failures+=("verification-fixture-in-public-package")
 fi
 qa="$tmp/qa"

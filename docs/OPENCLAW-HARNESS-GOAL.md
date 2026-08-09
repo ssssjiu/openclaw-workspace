@@ -35,4 +35,4 @@ completion audit; a missing protected runtime artifact is BLOCKED, not PASS.
 ```
 
 This goal is deliberately an audit-and-promotion loop. It does not grant new
-authority and it does not authorize automatic L2/L3 promotion.
+authority and it does not authorize automatic M2/M3 promotion.

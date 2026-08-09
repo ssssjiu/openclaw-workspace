@@ -2,7 +2,7 @@
 
 ## Finding
 
-L3 v9 reached Task Flow state `waiting/await_lobster_approval` with approval ID
+M3 v9 reached Task Flow state `waiting/await_lobster_approval` with approval ID
 `0f323f0c`, but Gateway/Discord logs contain no corresponding native Discord
 approval delivery event. Lobster returns `requiresApproval` to its tool caller;
 the current Task Flow bridge persists `waitJson` but does not forward that

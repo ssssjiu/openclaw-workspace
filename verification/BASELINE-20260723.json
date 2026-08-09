@@ -17,7 +17,7 @@
   "currentFindings": [
     "Gateway host health: OK",
     "Security audit: 0 critical, 1 heuristic warning",
-    "L3 historical promotion evidence: PASS claim, current promotion recheck blocked by observability v1 artifact",
+    "M3 (formerly L3) historical promotion evidence: PASS claim, current promotion recheck blocked by observability v1 artifact",
     "repository-file-change historical promotion evidence: PASS claim, current promotion recheck blocked by observability v1 artifact",
     "STATE.json remains BLOCKED_IDENTITY and requires synchronization after current evidence is revalidated"
   ],

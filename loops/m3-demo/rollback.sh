@@ -3,19 +3,19 @@ set -u -o pipefail
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 if [[ $# -ne 1 ]]; then printf 'usage: %s <run-id>\n' "$0" >&2; exit 2; fi
 run_id="$1"
-[[ "$run_id" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || { printf '%s\n' 'BLOCKED_SCOPE: invalid L3 run id' >&2; exit 2; }
-run_root="$workspace_root/loops/l3-demo/runs"
+[[ "$run_id" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || { printf '%s\n' 'BLOCKED_SCOPE: invalid M3 run id' >&2; exit 2; }
+run_root="$workspace_root/loops/m3-demo/runs"
 run_dir="$run_root/$run_id"
-[[ "$(realpath -m "$run_dir")" == "$run_root/$run_id" ]] || { printf '%s\n' 'BLOCKED_SCOPE: rollback path escapes L3 runs directory' >&2; exit 2; }
-target="$workspace_root/loops/l3-demo/target.txt"
+[[ "$(realpath -m "$run_dir")" == "$run_root/$run_id" ]] || { printf '%s\n' 'BLOCKED_SCOPE: rollback path escapes M3 runs directory' >&2; exit 2; }
+target="$workspace_root/loops/m3-demo/target.txt"
 snapshot="$run_dir/snapshot-target.txt"
 [[ -f "$snapshot" ]] || { printf '%s\n' 'snapshot missing; rollback refused' >&2; exit 2; }
 snapshot_real="$(realpath "$snapshot")"
 case "$snapshot_real" in
   "$run_dir"/*) ;;
-  *) printf '%s\n' 'BLOCKED_SCOPE: snapshot resolves outside L3 run directory' >&2; exit 2 ;;
+  *) printf '%s\n' 'BLOCKED_SCOPE: snapshot resolves outside M3 run directory' >&2; exit 2 ;;
 esac
-[[ "$(realpath "$target")" == "$workspace_root/loops/l3-demo/target.txt" ]] || { printf '%s\n' 'BLOCKED_SCOPE: rollback target realpath mismatch' >&2; exit 2; }
+[[ "$(realpath "$target")" == "$workspace_root/loops/m3-demo/target.txt" ]] || { printf '%s\n' 'BLOCKED_SCOPE: rollback target realpath mismatch' >&2; exit 2; }
 snapshot_sha="$(sha256sum "$snapshot" | awk '{print $1}')"
 cp "$snapshot" "$target"
 restored_sha="$(sha256sum "$target" | awk '{print $1}')"

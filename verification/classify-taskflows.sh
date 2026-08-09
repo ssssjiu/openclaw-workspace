@@ -29,7 +29,7 @@ jq -n \
   def text: (. // "") | tostring | ascii_downcase;
   def verification_marker:
     ((.controllerId|text) + " " + (.goal|text))
-    | test("test|diagnostic|verification|fixture|live|l3-demo|recovery|timeout|checkpoint|approval-transport|orchestrator-graph");
+    | test("test|diagnostic|verification|fixture|live|m3-demo|recovery|timeout|checkpoint|approval-transport|orchestrator-graph");
   def namespace:
     if verification_marker then "verification/*"
     else "production/*"

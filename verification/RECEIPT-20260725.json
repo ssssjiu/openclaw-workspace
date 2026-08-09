@@ -11,13 +11,13 @@
   "baselineSha256": "e91e543f8aa4e4126d8db26499e5361922a02b289fb1957c3a369456fddb07d8",
   "evaluator": "PASS",
   "rollback": "PASS",
-  "l1Shadow": {
+  "m1Shadow": {
     "status": "PASS",
     "runId": "20260725T082346Z",
     "mutationCount": 0,
     "externalEffects": []
   },
-  "l2Promotion": {
+  "m2Promotion": {
     "status": "PASS",
     "runId": "20260725T083845Z",
     "flowId": "9b0fe7c4-14a4-444c-8d6b-b8c72de1e95c",
@@ -33,7 +33,7 @@
     "evaluatorResultSha256": "28bbf02aefd4aff7bbbd42bf5cd3845b2453858711e967036e466119faa8d48a",
     "rollbackResultSha256": "6af4a5b6a6077495d04d0f2bd3139b98aeb88b71b0a76d70b1eb13eb9c847ac1"
   },
-  "l3RestrictedAutomationReview": {
+  "m3RestrictedAutomationReview": {
     "status": "PASS",
     "scope": "l3-demo single approved workspace fixture",
     "externalDelivery": "disabled",

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u -o pipefail
 base="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-criteria="$base/l3-criteria.json"
+criteria="$base/m3-criteria.json"
 packet="$(cat)"
 run_dir="$(printf '%s' "$packet" | jq -r '.runDir // empty')"
 required="$(jq -r .requiredApprover "$criteria")"

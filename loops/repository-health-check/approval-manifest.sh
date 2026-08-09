@@ -2,7 +2,7 @@
 set -u -o pipefail
 
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-workflow="$workspace_root/loops/repository-health-check/health-check-l2.lobster"
+workflow="$workspace_root/loops/repository-health-check/health-check-m2.lobster"
 criteria="$workspace_root/loops/repository-health-check/criteria.json"
 input="$(cat)"
 report="$(printf '%s\n' "$input" | sed -n 's/^report=//p' | tail -1)"

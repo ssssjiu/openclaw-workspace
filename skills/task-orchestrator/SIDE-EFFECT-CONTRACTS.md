@@ -1,6 +1,6 @@
 # Side-effect contract policy
 
-External side effects are never covered by a generic L3 approval. Each effect
+External side effects are never covered by a generic M3 approval. Each effect
 has its own exact scope, approval packet, rollback plan, and independent
 verifier in `contracts/side-effect-contracts.json`.
 

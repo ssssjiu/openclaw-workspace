@@ -2,9 +2,9 @@ name: git-commit-controlled
 steps:
   - id: preflight
     command: >-
-      bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-preflight.sh
+      bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'feat: add batch/queue escalation path for low-confidence routed replies with cron-driven off-hours drain'
+      'refactor: rename mutation/approval risk tier L1/L2/L3 to M1/M2/M3, disambiguating from research and benchmark L-level scales'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
@@ -23,16 +23,16 @@ steps:
     when: $approval.approved
 
   - id: canary
-    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-canary.sh
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-canary.sh
     stdin: $preflight.stdout
     when: $approval.approved
 
   - id: commit
-    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-apply.sh
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-apply.sh
     stdin: $canary.stdout
     when: $approval.approved
 
   - id: verify
-    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/l3-verify.sh
+    command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-verify.sh
     stdin: $commit.stdout
     when: $approval.approved

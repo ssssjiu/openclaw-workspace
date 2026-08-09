@@ -10,7 +10,7 @@ require() {
 
 require 'contracts/validate-approval-identity.sh' 'assertion payload fields do not match identity envelope'
 require 'verification/evaluator-contract.sh' 'manifest file resolves outside run directory'
-require 'loops/l3-demo/rollback.sh' 'snapshot resolves outside L3 run directory'
+require 'loops/m3-demo/rollback.sh' 'snapshot resolves outside M3 run directory'
 require 'loops/repository-file-change/apply.sh' 'BLOCKED_TOCTOU: repository changed after preflight/canary'
 require 'loops/git-commit/apply.sh' 'BLOCKED_SCOPE: repository outside approved workspace'
 require 'loops/git-push/push.sh' 'BLOCKED_EXTERNAL_DELIVERY: git-push is disabled by default'

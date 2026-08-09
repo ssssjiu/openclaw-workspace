@@ -19,7 +19,7 @@ for required in verification/mutation-gate.sh verification/target-hash.sh verifi
     exit 2
   }
 done
-if (cd "$tmp/package" && rg -n --hidden --glob '!**/test-public-package-clean-room.sh' --glob '!**/public-release-preflight.sh' --glob '!**/build-public-package.sh' --glob '!**/check-installed-hardening.sh' -- 'discord:[0-9]{15,}|/home/[^/]+/\.openclaw/workspace|l3-demo|live-approval-e2e|test-live-approval' . >/dev/null 2>&1); then
+if (cd "$tmp/package" && rg -n --hidden --glob '!**/test-public-package-clean-room.sh' --glob '!**/public-release-preflight.sh' --glob '!**/build-public-package.sh' --glob '!**/check-installed-hardening.sh' -- 'discord:[0-9]{15,}|/home/[^/]+/\.openclaw/workspace|m3-demo|live-approval-e2e|test-live-approval' . >/dev/null 2>&1); then
   printf '%s\n' 'PUBLIC_CLEAN_ROOM_BLOCKED: private runtime value leaked' >&2
   exit 2
 fi

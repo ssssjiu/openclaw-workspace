@@ -1,8 +1,8 @@
 {
-  "taskId": "l3-demo-controlled-mutation",
-  "target": "loops/l3-demo/target.txt",
-  "expectedFinalContent": "L3_APPLIED\n",
-  "rollbackContent": "L3_BASELINE\n",
+  "taskId": "m3-demo-controlled-mutation",
+  "target": "loops/m3-demo/target.txt",
+  "expectedFinalContent": "M3_APPLIED\n",
+  "rollbackContent": "M3_BASELINE\n",
   "maxMutations": 2,
   "requiredApprover": "discord:334304017289314307",
   "sideEffects": ["modify one approved workspace file"],

@@ -4,11 +4,11 @@ packet="$(cat)"
 base="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 run_dir="$(printf '%s' "$packet" | jq -r '.runDir // empty')"
 target_hash="$(printf '%s' "$packet" | jq -r '.patchSha256 // empty')"
-criteria_hash="$(sha256sum "$base/l3-criteria.json" | awk '{print $1}')"
+criteria_hash="$(sha256sum "$base/m3-criteria.json" | awk '{print $1}')"
 workflow_hash="$(sha256sum "$base/repository-file-change.lobster" | awk '{print $1}')"
 evidence_hash="$(printf '%s' "$packet" | jq -cS 'del(.runDir)' | sha256sum | awk '{print $1}')"
 flow_id="repository-file-change-$(basename "$run_dir")"
-approver="$(jq -r .requiredApprover "$base/l3-criteria.json")"
+approver="$(jq -r .requiredApprover "$base/m3-criteria.json")"
 jq -n \
   --arg operation "repository-file-change" \
   --arg runDir "$run_dir" \

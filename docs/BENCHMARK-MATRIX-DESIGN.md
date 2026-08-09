@@ -10,7 +10,7 @@ confusing response formatting with real agent work. Functional quality and
 runtime performance are separate tracks. A case can pass only from independent
 evidence; a model's self-reported tool list is never evidence.
 
-The existing harness document uses `L1`–`L3` for authority promotion. Benchmark
+The existing harness document uses `M1`–`M3` for authority promotion. Benchmark
 levels therefore use the canonical IDs `BM-L00` through `BM-L38`. Display labels
 may omit `BM-`, but stored IDs must not.
 

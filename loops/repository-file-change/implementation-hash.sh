@@ -4,7 +4,7 @@ set -u -o pipefail
 adapter_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 files=(
   adapter.json
-  l3-criteria.json
+  m3-criteria.json
   repository-file-change.lobster
   preflight.sh
   apply.sh

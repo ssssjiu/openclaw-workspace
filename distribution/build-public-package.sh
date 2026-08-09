@@ -15,7 +15,7 @@ while IFS= read -r relative; do
 done < "$root/distribution/public-manifest.txt"
 github_pattern='github\.com/'
 github_pattern+='[^/]+/[^/]+\.git'
-if (cd "$output" && rg -n --hidden --glob '!**/build-public-package.sh' --glob '!**/test-public-package-clean-room.sh' --glob '!**/public-release-preflight.sh' --glob '!**/check-installed-hardening.sh' -- "discord:[0-9]{15,}|/home/[^/]+/\.(?:openclaw|nvm)|$github_pattern|l3-demo|live-approval-e2e|test-live-approval" . >/dev/null 2>&1); then
+if (cd "$output" && rg -n --hidden --glob '!**/build-public-package.sh' --glob '!**/test-public-package-clean-room.sh' --glob '!**/public-release-preflight.sh' --glob '!**/check-installed-hardening.sh' -- "discord:[0-9]{15,}|/home/[^/]+/\.(?:openclaw|nvm)|$github_pattern|m3-demo|live-approval-e2e|test-live-approval" . >/dev/null 2>&1); then
   printf '%s\n' 'PUBLIC_BUILD_BLOCKED: personal value found in output' >&2
   exit 2
 fi

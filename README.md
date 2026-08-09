@@ -21,7 +21,7 @@ OpenClaw 로컬 작업 → 검증 → git commit → git push
 ## 주요 디렉터리
 
 - `contracts/`: 승인·side effect·graph 계약
-- `loops/`: L3 및 업무 adapter 실행 구조
+- `loops/`: M3 및 업무 adapter 실행 구조
 - `plugins/`: 로컬 OpenClaw plugin 코드
 - `skills/`: 재사용 가능한 작업 skill
 - `verification/`: 구조·TaskFlow·graph·운영 검증 도구

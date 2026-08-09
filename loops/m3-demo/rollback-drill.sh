@@ -6,12 +6,12 @@ drill_dir="$(mktemp -d /tmp/openclaw-l3-rollback-drill.XXXXXX)"
 trap 'rm -rf "$drill_dir"' EXIT
 target="$drill_dir/target.txt"
 snapshot="$drill_dir/snapshot-target.txt"
-printf 'L3_BASELINE\n' > "$target"
+printf 'M3_BASELINE\n' > "$target"
 cp "$target" "$snapshot"
-printf 'L3_CANARY\n' > "$target"
+printf 'M3_CANARY\n' > "$target"
 printf 'INTENTIONAL_VERIFY_FAILURE\n' > "$target"
 failure_detected=false
-if [[ "$(cat "$target")" != "L3_APPLIED" ]]; then failure_detected=true; fi
+if [[ "$(cat "$target")" != "M3_APPLIED" ]]; then failure_detected=true; fi
 [[ "$failure_detected" == true ]] || { printf '%s\n' 'drill setup failed: intentional mismatch was not detected' >&2; exit 1; }
 cp "$snapshot" "$target"
 snapshot_sha="$(sha256sum "$snapshot" | awk '{print $1}')"

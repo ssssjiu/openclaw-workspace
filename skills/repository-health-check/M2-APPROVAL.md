@@ -1,6 +1,6 @@
-# L2 Approval Workflow
+# M2 Approval Workflow
 
-`loops/repository-health-check/health-check-l2.lobster` adds an explicit human
+`loops/repository-health-check/health-check-m2.lobster` adds an explicit human
 approval checkpoint after report collection.
 
 ## State contract
@@ -18,7 +18,7 @@ effect.
 ## Execution policy
 
 - Run through the Gateway `tools.invoke` Lobster tool.
-- Include `flowControllerId: repository-health-check/l2-approval`.
+- Include `flowControllerId: repository-health-check/m2-approval`.
 - Persist the returned `resumeToken` and `flowId` without exposing secrets.
 - Do not resume with `approve: true` unless the owner explicitly approves the
   exact prompt and evidence shown in the approval response.
