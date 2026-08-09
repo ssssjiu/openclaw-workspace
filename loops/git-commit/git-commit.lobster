@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: replace bare openclaw calls with the openclaw_cli fallback wrapper across 8 loop scripts (5 fresh-verify.sh, 2 promotion-check.sh, repository-health-check run.sh) -- openclaw is not on PATH anywhere in this environment, so every evaluator/promotion/health-check step calling it directly was silently broken; found live while testing repository-file-change'
+      'fix: make fresh-evaluator prompts in repository-file-change/git-commit/git-push name their exact expected JSON shape (status/checks/requiredFixes/summary, no other field names) -- gpt-oss:20b live-invented its own flat schema against the vague repository-file-change prompt and got correctly rejected by BLOCKED_EVALUATION; tightening the prompt is the fix, not loosening the parser'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
