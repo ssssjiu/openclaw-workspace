@@ -3,7 +3,7 @@ set -u -o pipefail
 
 # Read-only guard for locally patched installed distributions. This command never
 # writes evidence or changes the installation; it only detects patch drift.
-lobster_root="${OPENCLAW_LOBSTER_ROOT:-/home/ssssjiu/.openclaw/npm/projects}"
+lobster_root="${OPENCLAW_LOBSTER_ROOT:-/opt/openclaw-runtime/npm/projects}"
 lobster="$(find "$lobster_root" -path '*/node_modules/@openclaw/lobster/dist/index.js' -type f -print -quit 2>/dev/null || true)"
 core="$(find "${HOME:-/var/lib/openclaw-gateway}/.nvm/versions/node" -path '*/lib/node_modules/openclaw/dist/flows-*.js' -type f -print -quit 2>/dev/null || true)"
 failures=()

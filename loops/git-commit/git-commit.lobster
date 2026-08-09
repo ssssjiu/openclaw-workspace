@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'refactor: rename mutation/approval risk tier L1/L2/L3 to M1/M2/M3, disambiguating from research and benchmark L-level scales'
+      'fix: stop deployment renderer from overriding source-configured research/coder models, and fix personal home-path leaks in the public package'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

@@ -51,7 +51,6 @@ jq --arg workspace "$workspace_root" --arg pluginRoot "$plugin_root" --arg confi
   # not a trust relaxation.
   | .tools.toolSearch=false
   | (.agents.list //= [])
-  | (.agents.list |= if any(.[]; .id == "coder") then . else . + [{id:"coder"}] end)
   | (.agents.list |= map(.sandbox.mode="off"))
   | (.agents.list |= map(
       .workspace=(if (.id == "main" or .id == "orchestrator")
@@ -59,23 +58,25 @@ jq --arg workspace "$workspace_root" --arg pluginRoot "$plugin_root" --arg confi
                   else ($stateRoot + "/workspaces/" + (.id // "unnamed"))
                   end)
       | if .agentDir then .agentDir=($stateRoot + "/agents/" + (.id // "unnamed") + "/agent") else . end
-      # Pin the research route to the reviewed model and 32K budget. The
-      # routing contract targets gpt-oss:20b; silently inheriting a weaker
-      # qwen fallback made direct web-tool selection unreliable. Keep qwen as
-      # an explicit fallback only when the primary model is unavailable.
+      # Deployment only fills in defaults for values the source config left
+      # unset; it never overrides an already-configured model/context choice.
+      # The role->model assignment itself is a source-config decision (see
+      # config/agent-routing.json), not a deployment-time one.
       | if .id == "research" then
           .contextTokens=(.contextTokens // 32768)
           | .skills=((.skills // []) + ["source-grounded-research"] | unique)
           | (.tools //= {})
           | .tools.alsoAllow=((.tools.alsoAllow // []) + ["web_search","web_fetch"] | unique)
           | (.model //= {})
-          | .model.primary="ollama/gpt-oss:20b"
-          | .model.fallbacks=((.model.fallbacks // []) + ["ollama/qwen3.5:9b"] | unique)
+          | .model.primary=(.model.primary // "ollama/gpt-oss:20b")
+          | .model.fallbacks=(((.model.fallbacks // []) + ["ollama/qwen3.5:9b"] | unique) - [.model.primary])
         elif .id == "coder" then
-          .contextTokens=32768
-          | .thinkingDefault="off"
-          | .model={primary:"ollama/qwen3-coder:30b",fallbacks:["ollama/gpt-oss:20b"]}
-          | .tools={alsoAllow:["read","edit","apply_patch","exec","process"],deny:["gateway","sessions_spawn","nodes","message"]}
+          .contextTokens=(.contextTokens // 32768)
+          | .thinkingDefault=(.thinkingDefault // "off")
+          | (.model //= {})
+          | .model.primary=(.model.primary // "ollama/qwen3-coder:30b")
+          | .model.fallbacks=(((.model.fallbacks // []) + ["ollama/gpt-oss:20b"] | unique) - [.model.primary])
+          | .tools=(.tools // {alsoAllow:["read","edit","apply_patch","exec","process"],deny:["gateway","sessions_spawn","nodes","message"]})
         else . end
       | if .id == "approval-runner" then
           (.tools //= {})

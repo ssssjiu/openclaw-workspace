@@ -3,7 +3,7 @@ set -u -o pipefail
 
 # Read-only supply-chain check. It does not install, update, or rewrite plugins.
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-lobster_root="${OPENCLAW_LOBSTER_ROOT:-/home/ssssjiu/.openclaw/npm/projects}"
+lobster_root="${OPENCLAW_LOBSTER_ROOT:-/opt/openclaw-runtime/npm/projects}"
 registry_state="$(openclaw plugins registry --json 2>/dev/null | jq -r '.state // empty' || true)"
 failures=()
 [[ "$registry_state" == "fresh" ]] || failures+=("plugin-registry:${registry_state:-unavailable}")
