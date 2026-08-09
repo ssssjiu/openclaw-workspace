@@ -26,11 +26,18 @@ ProtectSystem=strict
 ProtectHome=true
 ReadOnlyPaths=@RUNTIME_ROOT@ @WORKSPACE_ROOT@
 ReadWritePaths=@GATEWAY_STATE_ROOT@ @GATEWAY_STATE_ROOT@/approval-evidence
-# @CONFIG_ROOT@ itself stays out of ReadWritePaths (config/secrets there stay
-# read-only from systemd's view); only the gateway's own last-known-good
-# backup file is writable, and @CONFIG_ROOT@'s directory mode (1770, sticky
-# bit) keeps that safe. "-" ignores the path on first boot before it exists.
-ReadWritePaths=-@CONFIG_ROOT@/openclaw.json.last-good
+# @CONFIG_ROOT@ needs to be systemd-writable so the gateway can create its
+# own openclaw.json.last-good backup (a ReadWritePaths entry for that single
+# file doesn't work: systemd skips a "-"-prefixed path entirely when it
+# doesn't exist yet, and it never exists on first boot). The actual
+# protection for the root-owned openclaw.json/runtime.json/secrets files
+# already sitting in this directory comes from two layers underneath this:
+# their own file mode (640, group read-only) blocks openclaw-gateway from
+# writing them even with the directory open, and @CONFIG_ROOT@'s directory
+# mode (1770, sticky bit) blocks openclaw-gateway from deleting/renaming
+# files it doesn't own. Systemd write access here is a coarse gate; those
+# two are the real fine-grained protection.
+ReadWritePaths=@CONFIG_ROOT@
 
 [Install]
 WantedBy=multi-user.target

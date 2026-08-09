@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'refactor: dedupe openclaw-cli-availability guard across 10 run-live-*-fixture.sh scripts, and fix escalation cron token source after gateway.auth switched to file-based secrets'
+      'fix: grant systemd write access to the whole config dir, not a nonexistent single file, so the last-known-good backup actually writes'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
