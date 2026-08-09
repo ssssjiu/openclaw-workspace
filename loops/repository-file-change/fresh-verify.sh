@@ -3,6 +3,7 @@ set -u -o pipefail
 if [[ $# -ne 1 ]]; then printf 'usage: %s <run-dir>\n' "$0" >&2; exit 2; fi
 run_dir="$(realpath "$1")"
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "$workspace_root/verification/openclaw-cli.sh"
 raw="$run_dir/evaluator.raw.json"
 result="$run_dir/evaluator-result.json"
 [[ -f "$run_dir/preflight.json" && -f "$run_dir/apply.json" && -f "$run_dir/verification.json" && -f "$run_dir/rollback.json" && -f "$run_dir/identity.json" ]] || { printf '%s\n' 'BLOCKED_EVALUATION: adapter evidence incomplete' >&2; exit 2; }
@@ -25,7 +26,7 @@ cleanup_graph() {
 }
 trap cleanup_graph EXIT
 bash "$workspace_root/verification/require-agent-graph.sh" "$graph_id" "$session_key" || { jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["evaluator graph binding missing or invalid"],summary:"Fresh evaluator refused to run without a valid dedicated graph binding."}' > "$result"; exit 2; }
-openclaw agent --agent evaluator --session-key "$session_key" --thinking off --message "$message" --json --timeout 180 > "$raw" || { jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["evaluator process failed"],summary:"Fresh evaluator unavailable."}' > "$result"; exit 2; }
+openclaw_cli agent --agent evaluator --session-key "$session_key" --thinking off --message "$message" --json --timeout 180 > "$raw" || { jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["evaluator process failed"],summary:"Fresh evaluator unavailable."}' > "$result"; exit 2; }
 jq -e '.result.payloads[0].text' "$raw" >/dev/null 2>&1 || { jq -n '{taskId:"repository-file-change",status:"BLOCKED_EVALUATION",checks:[],requiredFixes:["evaluator response missing"],summary:"Fresh evaluator returned no payload."}' > "$result"; exit 2; }
 jq -r '.result.payloads[0].text' "$raw" > "$result"
 if jq -e 'type == "object" and (.status|IN("PASS","NEEDS_WORK","BLOCKED_EVALUATION")) and (.checks|type=="array") and (.requiredFixes|type=="array") and (.summary|type=="string")' "$result" >/dev/null 2>&1; then

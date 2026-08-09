@@ -3,6 +3,7 @@ set -u -o pipefail
 if [[ $# -ne 1 ]]; then printf 'usage: %s <run-directory>\n' "$0" >&2; exit 2; fi
 run_dir="$1"
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "$workspace_root/verification/openclaw-cli.sh"
 verifier_workspace="${OPENCLAW_VERIFIER_WORKSPACE:-/home/ssssjiu/.openclaw/workspace-verifier}"
 run_id="$(basename "$run_dir")"
 raw="$run_dir/evaluator.raw.json"
@@ -58,7 +59,7 @@ cleanup_graph() {
 }
 trap cleanup_graph EXIT
 bash "$workspace_root/verification/require-agent-graph.sh" "$graph_id" "$session_key" || block 'evaluator graph binding is missing or invalid'
-if ! openclaw agent --agent evaluator --session-key "$session_key" --thinking off --message "$message" --json --timeout 180 > "$raw"; then
+if ! openclaw_cli agent --agent evaluator --session-key "$session_key" --thinking off --message "$message" --json --timeout 180 > "$raw"; then
   block 'evaluator process failed'
 fi
 jq -e '.result.payloads[0].text' "$raw" >/dev/null 2>&1 || block 'evaluator response missing payload text'

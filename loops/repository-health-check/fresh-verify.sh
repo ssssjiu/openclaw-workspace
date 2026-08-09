@@ -8,6 +8,7 @@ fi
 
 run_dir="$1"
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "$workspace_root/verification/openclaw-cli.sh"
 verifier_workspace="${OPENCLAW_VERIFIER_WORKSPACE:-/home/ssssjiu/.openclaw/workspace-verifier}"
 run_id="$(basename "$run_dir")"
 packet="$workspace_root/loops/repository-health-check/VERIFICATION_PACKET.md"
@@ -29,7 +30,7 @@ bash "$workspace_root/verification/require-agent-graph.sh" "${OPENCLAW_GRAPH_ID:
   exit 2
 }
 
-openclaw agent --agent evaluator --session-key "$session_key" \
+openclaw_cli agent --agent evaluator --session-key "$session_key" \
   --message 'You are a fresh-context read-only verifier. Do not edit, spawn, send, or mutate. Read /agent/VERIFICATION_PACKET.md and every evidence file named in it from /agent/. Return exactly one JSON object with taskId,status,checks,requiredFixes,summary. Do not return prose outside JSON.' \
   --json --timeout 180 > "$raw"
 

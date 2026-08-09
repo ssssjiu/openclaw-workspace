@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'feat: add a message-only amend flow to the git-commit approval pipeline (git-commit-amend.lobster + preflight/canary/apply/identity/approval-request -amend.sh siblings), gated by the same Discord-approved capability mechanism -- HEAD-only, tree-unchanged, verified end to end by amending a stale commit message'
+      'fix: replace bare openclaw calls with the openclaw_cli fallback wrapper across 8 loop scripts (5 fresh-verify.sh, 2 promotion-check.sh, repository-health-check run.sh) -- openclaw is not on PATH anywhere in this environment, so every evaluator/promotion/health-check step calling it directly was silently broken; found live while testing repository-file-change'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

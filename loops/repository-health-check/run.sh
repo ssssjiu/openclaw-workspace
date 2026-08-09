@@ -2,6 +2,17 @@
 set -u -o pipefail
 
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "$workspace_root/verification/openclaw-cli.sh"
+# run_check below runs commands under `timeout`, which execve's argv[0] and
+# can't see shell functions -- resolve the actual openclaw invocation into an
+# array once instead of calling the openclaw_cli function under timeout.
+if [[ -n "${OPENCLAW_BIN:-}" ]]; then
+  openclaw_argv=("$OPENCLAW_BIN")
+elif command -v openclaw >/dev/null 2>&1; then
+  openclaw_argv=(openclaw)
+else
+  openclaw_argv=(/usr/bin/node /opt/openclaw-runtime/openclaw/dist/index.js)
+fi
 "$workspace_root/verification/require-agent-graph.sh" "${OPENCLAW_GRAPH_ID:-}" "${OPENCLAW_EVALUATOR_SESSION_KEY:-}" >/dev/null || exit 2
 max_total_seconds="${HEALTH_CHECK_MAX_TOTAL_SECONDS:-120}"
 max_check_seconds="${HEALTH_CHECK_MAX_CHECK_SECONDS:-20}"
@@ -47,13 +58,13 @@ run_check() {
 printf '%s\n' 'name	status	evidence' > "$run_dir/checks.tsv"
 git -C "$workspace_root" status --short > "$run_dir/workspace-git-before.txt" 2>&1 || true
 
-if command -v openclaw >/dev/null 2>&1; then
-  run_check config-validate openclaw config validate
-  run_check agents-list openclaw agents list --json
-  run_check hooks-list openclaw hooks list --json
-  run_check task-audit openclaw tasks audit --json
-  run_check task-flow-list openclaw tasks flow list --json
-  run_check gateway-status openclaw gateway status --require-rpc
+if openclaw_cli_available; then
+  run_check config-validate "${openclaw_argv[@]}" config validate
+  run_check agents-list "${openclaw_argv[@]}" agents list --json
+  run_check hooks-list "${openclaw_argv[@]}" hooks list --json
+  run_check task-audit "${openclaw_argv[@]}" tasks audit --json
+  run_check task-flow-list "${openclaw_argv[@]}" tasks flow list --json
+  run_check gateway-status "${openclaw_argv[@]}" gateway status --require-rpc
 else
   printf '%s\n' 'openclaw CLI not found' > "$run_dir/openclaw-missing.txt"
   record openclaw-cli FAIL "$run_dir/openclaw-missing.txt"

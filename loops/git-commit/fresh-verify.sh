@@ -3,13 +3,14 @@ set -u -o pipefail
 if [[ $# -ne 1 ]]; then printf 'usage: %s <run-dir>\n' "$0" >&2; exit 2; fi
 run_dir="$(realpath "$1")"
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "$workspace_root/verification/openclaw-cli.sh"
 raw="$run_dir/evaluator.raw.json"
 result="$run_dir/evaluator-result.json"
 evidence="$(jq -cn --slurpfile preflight "$run_dir/preflight.json" --slurpfile canary "$run_dir/canary.json" --slurpfile commit "$run_dir/commit.json" --slurpfile verification "$run_dir/verification.json" --slurpfile identity "$run_dir/identity.json" '{preflight:$preflight[0],canary:$canary[0],commit:$commit[0],verification:$verification[0],identity:$identity[0]}')"
 message="You are a fresh-context read-only evaluator. Do not call tools. Return exactly one JSON object. PASS only if preflight.status is PREFLIGHT_PASS, canary.status is CANARY_PASS, commit.status is COMMIT_PASS, verification.status is VERIFY_PASS, identity.source is gateway_verified, commit.remoteOperation is false, and verification.commitHash equals commit.commitHash. Evidence: $evidence"
 session_key="${OPENCLAW_EVALUATOR_SESSION_KEY:-agent:evaluator:git-commit-$(basename "$run_dir")-final}"
 bash "$workspace_root/verification/require-agent-graph.sh" "${OPENCLAW_GRAPH_ID:-}" "$session_key" || { printf '%s\n' 'BLOCKED_GRAPH_REQUIRED: evaluator graph binding missing or invalid' >&2; exit 2; }
-openclaw agent --agent evaluator --session-key "$session_key" --thinking off --message "$message" --json --timeout 180 > "$raw" || exit 2
+openclaw_cli agent --agent evaluator --session-key "$session_key" --thinking off --message "$message" --json --timeout 180 > "$raw" || exit 2
 jq -r '.result.payloads[0].text' "$raw" > "$result"
 if jq -e 'type=="object" and (.status|IN("PASS","NEEDS_WORK","BLOCKED_EVALUATION")) and (.checks|type=="array") and (.requiredFixes|type=="array")' "$result" >/dev/null 2>&1; then
   if jq -e '.status=="PASS"' "$result" >/dev/null 2>&1 \
