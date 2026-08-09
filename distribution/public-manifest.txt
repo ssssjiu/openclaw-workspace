@@ -37,3 +37,10 @@ skills/source-grounded-research/SKILL.md
 skills/response-quality/SKILL.md
 skills/freshness-gate/SKILL.md
 skills/freshness-gate/validate-evidence.sh
+plugins/agent-graph-policy/index.js
+plugins/agent-graph-policy/openclaw.plugin.json
+plugins/agent-graph-policy/package.json
+plugins/agent-model-router/index.js
+plugins/agent-model-router/openclaw.plugin.json
+plugins/agent-model-router/package.json
+config/agent-routing.json

@@ -80,7 +80,7 @@ trap 'rm -f -- "$cfg_tmp" "$runtime_tmp" "$discord_tmp"' EXIT
 
 bash "$package_root/deployment/render-gateway-config.sh" \
   "$source_config" "$cfg_tmp" \
-  "$workspace_install_root" "$runtime_install_root/openclaw/dist" "$config_root"
+  "$workspace_install_root" "$workspace_install_root" "$config_root"
 approver_numeric="${approver_id#discord:}"
 jq --arg approver "$approver_numeric" '
   (.channels.discord.execApprovals //= {})

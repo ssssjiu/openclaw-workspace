@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'feat: add agent-model-router plugin so config/agent-routing.json main-only routes actually apply to real messages, and fix escalation batch mistaking a graceful timeout envelope for success'
+      'fix: production has never actually loaded any custom plugin -- wrong plugin-root arg pointed at the runtime tree instead of /opt/openclaw-workspace, and custom plugins were missing from the public manifest entirely'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh
