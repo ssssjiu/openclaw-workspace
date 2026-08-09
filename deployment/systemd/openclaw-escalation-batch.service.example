@@ -1,0 +1,29 @@
+[Unit]
+Description=OpenClaw escalation queue batch drain (off-hours only)
+After=network-online.target openclaw-gateway.service
+
+[Service]
+Type=oneshot
+User=openclaw-gateway
+Group=openclaw-gateway
+WorkingDirectory=@RUNTIME_ROOT@
+EnvironmentFile=@CONFIG_ROOT@/discord.env
+EnvironmentFile=-@CONFIG_ROOT@/approver.env
+Environment=HOME=@GATEWAY_STATE_ROOT@
+Environment=OPENCLAW_STATE_DIR=@GATEWAY_STATE_ROOT@
+Environment=OPENCLAW_WORKSPACE_ROOT=@WORKSPACE_ROOT@
+Environment=OPENCLAW_CONFIG_PATH=@CONFIG_ROOT@/openclaw.json
+Environment=OPENCLAW_RUNTIME_CONFIG=@CONFIG_ROOT@/runtime.json
+Environment=OPENCLAW_BROKER_SOCKET=@BROKER_SOCKET@
+Environment=OPENCLAW_APPROVAL_CAPABILITY_ROOT=@BROKER_STATE_ROOT@/capabilities
+# Must match the Gateway service's queue location (plugins/agent-model-router's
+# agent_end hook writes here; this drains it). Kept out of @WORKSPACE_ROOT@,
+# which is read-only for this account.
+Environment=OPENCLAW_ESCALATION_STATE_DIR=@GATEWAY_STATE_ROOT@/escalation
+ExecStart=/usr/bin/env bash @WORKSPACE_ROOT@/verification/run-escalation-batch.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=@RUNTIME_ROOT@ @WORKSPACE_ROOT@
+ReadWritePaths=@GATEWAY_STATE_ROOT@

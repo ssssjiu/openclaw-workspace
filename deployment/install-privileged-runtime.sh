@@ -19,6 +19,8 @@ if [[ "$mode" == --preflight ]]; then
   [[ -f "$root/deployment/render-systemd-units.sh" ]] || exit 2
   [[ -f "$root/deployment/systemd/openclaw-broker.service.example" ]] || exit 2
   [[ -f "$root/deployment/systemd/openclaw-gateway.service.example" ]] || exit 2
+  [[ -f "$root/deployment/systemd/openclaw-escalation-batch.service.example" ]] || exit 2
+  [[ -f "$root/deployment/systemd/openclaw-escalation-batch.timer.example" ]] || exit 2
   printf '%s\n' 'PRIVILEGED_INSTALL_PREFLIGHT_PASS'
   exit 0
 fi
@@ -232,6 +234,9 @@ bash "$root/deployment/render-systemd-units.sh" \
   "$gateway_state_root" "$broker_state_root" "$broker_socket" "$broker_run_root"
 install -o root -g root -m 644 "$unit_tmp/openclaw-broker.service" /etc/systemd/system/openclaw-broker.service
 install -o root -g root -m 644 "$unit_tmp/openclaw-gateway.service" /etc/systemd/system/openclaw-gateway.service
+install -o root -g root -m 644 "$unit_tmp/openclaw-escalation-batch.service" /etc/systemd/system/openclaw-escalation-batch.service
+install -o root -g root -m 644 "$unit_tmp/openclaw-escalation-batch.timer" /etc/systemd/system/openclaw-escalation-batch.timer
+install -d -o openclaw-gateway -g openclaw-gateway -m 700 "$gateway_state_root/escalation"
 rm -rf -- "$unit_tmp"
 if [[ "$mode" == --refresh ]]; then
   printf '%s\n' 'PRIVILEGED_REFRESH_PASS: files and units refreshed but not enabled, started, or restarted'

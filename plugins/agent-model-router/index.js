@@ -1,15 +1,21 @@
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
-import { readFileSync, appendFileSync, mkdirSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
-
-const execFileAsync = promisify(execFile);
+import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { spawn } from "node:child_process";
 
 const WORKSPACE_ROOT = process.env.OPENCLAW_WORKSPACE_ROOT || "/opt/openclaw-workspace";
 const ROUTING_CONFIG_PATH = process.env.OPENCLAW_AGENT_ROUTING_CONFIG || join(WORKSPACE_ROOT, "config/agent-routing.json");
 const OPENCLAW_BIN = process.env.OPENCLAW_BIN || "/opt/openclaw-runtime/openclaw/dist/index.js";
-const ESCALATION_QUEUE_PATH = join(WORKSPACE_ROOT, "verification/escalation/runs/queue.jsonl");
+// The production Gateway service mounts WORKSPACE_ROOT read-only
+// (ProtectSystem=strict + ReadOnlyPaths); the queue must live somewhere the
+// Gateway process can actually write, so it defaults under OPENCLAW_STATE_DIR
+// (already read-write for the service) and only falls back to the workspace
+// tree for candidate/dev setups where that's writable too.
+const ESCALATION_STATE_DIR = process.env.OPENCLAW_ESCALATION_STATE_DIR
+  || (process.env.OPENCLAW_STATE_DIR ? join(process.env.OPENCLAW_STATE_DIR, "escalation") : join(WORKSPACE_ROOT, "verification/escalation/runs"));
+const ESCALATION_QUEUE_PATH = join(ESCALATION_STATE_DIR, "queue.jsonl");
+const EVALUATE_SIDECAR_PATH = join(WORKSPACE_ROOT, "plugins/agent-model-router/evaluate-and-queue.mjs");
 
 function loadRoutingConfig() {
   try {
@@ -62,46 +68,29 @@ function lastMessageText(messages, role) {
   return "";
 }
 
-function appendToEscalationQueue(entry) {
-  mkdirSync(dirname(ESCALATION_QUEUE_PATH), { recursive: true });
-  appendFileSync(ESCALATION_QUEUE_PATH, `${JSON.stringify(entry)}\n`);
-}
-
-// Mirrors verification/run-routed-agent.sh's escalation check, but driven by
-// a real completed message instead of a manual CLI invocation: on a
-// low-confidence default-route reply from main, ask evaluator for a cheap
-// PASS/FAIL double-check, and queue for verification/run-escalation-batch.sh
-// (cron-driven, off-hours) on FAIL. Never calls the heavy escalation model
-// directly — see agent-routing.json's escalation.usageNote.
-async function maybeQueueEscalation({ routing, prompt, answer, log }) {
+// The agent_end hook itself has a hard ~30s timeout enforced by the plugin
+// runtime, but a real evaluator double-check routinely takes longer than
+// that. Spawn the check as a fully detached, unawaited process instead of
+// doing it inline, so the hook returns immediately and the evaluator call
+// is free to take as long as it needs.
+function spawnEscalationCheck({ routing, prompt, answer }) {
   const verifyRoute = routing.routes.find((route) => route.id === "verify");
   if (!verifyRoute) return;
-  const verdictPrompt = `User asked: ${prompt}\nAssistant answered: ${answer}\nJudge only whether this answer is confident and correct. Reply with exactly one word: PASS or FAIL.`;
-  let verdict = "FAIL";
-  try {
-    const { stdout } = await execFileAsync("/usr/bin/node", [
-      OPENCLAW_BIN, "agent",
-      "--agent", verifyRoute.agent,
-      "--model", verifyRoute.model,
-      "--thinking", "low",
-      "--message", verdictPrompt,
-      "--json"
-    ], { timeout: 60000 });
-    const parsed = JSON.parse(stdout);
-    const text = parsed?.result?.payloads?.[0]?.text ?? parsed?.payloads?.[0]?.text ?? "";
-    verdict = text.trim().toUpperCase();
-  } catch (error) {
-    log?.warn?.(`agent-model-router: evaluator double-check failed: ${String(error)}`);
-    return;
-  }
-  if (verdict.startsWith("PASS")) return;
-  appendToEscalationQueue({
-    queuedAt: new Date().toISOString(),
-    message: prompt,
-    mainAnswer: answer,
-    evaluatorVerdict: verdict,
-    route: { routeId: "default" }
+  const inputDir = mkdtempSync(join(tmpdir(), "openclaw-escalation-"));
+  const inputPath = join(inputDir, "input.json");
+  writeFileSync(inputPath, JSON.stringify({
+    prompt,
+    answer,
+    verifyAgent: verifyRoute.agent,
+    verifyModel: verifyRoute.model,
+    openclawBin: OPENCLAW_BIN,
+    queuePath: ESCALATION_QUEUE_PATH
+  }));
+  const child = spawn("/usr/bin/node", [EVALUATE_SIDECAR_PATH, inputPath], {
+    detached: true,
+    stdio: "ignore"
   });
+  child.unref();
 }
 
 export default definePluginEntry({
@@ -116,7 +105,13 @@ export default definePluginEntry({
       return modelOverride ? { modelOverride } : {};
     }, { priority: 100 });
 
-    api.on("agent_end", async (event, ctx) => {
+    // Mirrors verification/run-routed-agent.sh's escalation check, but
+    // driven by a real completed message instead of a manual CLI
+    // invocation: on a low-confidence default-route reply from main, queue
+    // it for a detached evaluator double-check (see spawnEscalationCheck).
+    // Never calls the heavy escalation model directly — see
+    // agent-routing.json's escalation.usageNote.
+    api.on("agent_end", (event, ctx) => {
       if (ctx?.agentId !== "main" || event?.success !== true) return;
       const routing = loadRoutingConfig();
       if (!routing) return;
@@ -124,7 +119,11 @@ export default definePluginEntry({
       if (!prompt || matchRoute(routing, prompt)) return; // matched route = not low-confidence
       const answer = lastMessageText(event.messages, "assistant");
       if (!answer) return;
-      await maybeQueueEscalation({ routing, prompt, answer, log: api.logger }).catch(() => {});
+      try {
+        spawnEscalationCheck({ routing, prompt, answer });
+      } catch {
+        // Best-effort: a failed spawn should never affect the user-facing reply.
+      }
     }, { priority: 100 });
   }
 });

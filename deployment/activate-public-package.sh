@@ -25,8 +25,13 @@ else
   systemctl enable --now openclaw-broker.service
   systemctl enable --now openclaw-gateway.service
 fi
+# Idempotent either way: enabling an already-enabled timer is a no-op. The
+# oneshot .service is never enabled/started directly — only the .timer is,
+# so it runs on schedule instead of once immediately.
+systemctl enable --now openclaw-escalation-batch.timer
 systemctl is-active --quiet openclaw-broker.service
 systemctl is-active --quiet openclaw-gateway.service
+systemctl is-active --quiet openclaw-escalation-batch.timer
 active_pid="$(systemctl show -p MainPID --value openclaw-gateway.service)"
 active_started="$(systemctl show -p ExecMainStartTimestamp --value openclaw-gateway.service)"
 [[ -n "$active_pid" && "$active_pid" != 0 && -n "$active_started" ]] || { printf '%s\n' 'PUBLIC_ACTIVATION_BLOCKED: Gateway did not become active' >&2; exit 2; }

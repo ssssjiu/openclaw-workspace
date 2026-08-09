@@ -21,6 +21,8 @@ verification/mutation-gate.sh
 verification/target-hash.sh
 deployment/systemd/openclaw-broker.service.example
 deployment/systemd/openclaw-gateway.service.example
+deployment/systemd/openclaw-escalation-batch.service.example
+deployment/systemd/openclaw-escalation-batch.timer.example
 deployment/install-public-package.sh
 deployment/activate-public-package.sh
 deployment/install-privileged-runtime.sh
@@ -41,6 +43,7 @@ plugins/agent-graph-policy/index.js
 plugins/agent-graph-policy/openclaw.plugin.json
 plugins/agent-graph-policy/package.json
 plugins/agent-model-router/index.js
+plugins/agent-model-router/evaluate-and-queue.mjs
 plugins/agent-model-router/openclaw.plugin.json
 plugins/agent-model-router/package.json
 config/agent-routing.json

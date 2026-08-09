@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'feat: wire escalation queueing into real messages via agent-model-router plugin agent_end hook, mirroring run-routed-agent.sh live-tested twice against the actual evaluator PASS path'
+      'fix: escalation hook now spawns a detached sidecar instead of awaiting inline (agent_end has a 30s timeout), moves the queue off the read-only production workspace, and adds a systemd timer to drain it in production -- live-verified PASS and FAIL end to end'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

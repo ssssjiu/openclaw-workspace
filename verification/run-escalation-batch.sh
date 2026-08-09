@@ -2,7 +2,13 @@
 set -u -o pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-queue_dir="$root/verification/escalation/runs"
+# Must match plugins/agent-model-router/index.js's ESCALATION_STATE_DIR: the
+# producer (Gateway agent_end hook) writes here, so the consumer has to read
+# the same place. Production's Gateway workspace is read-only, so this
+# defaults under OPENCLAW_STATE_DIR there; falls back to the workspace tree
+# for candidate/dev setups where OPENCLAW_STATE_DIR isn't set.
+queue_dir="${OPENCLAW_ESCALATION_STATE_DIR:-${OPENCLAW_STATE_DIR:+$OPENCLAW_STATE_DIR/escalation}}"
+queue_dir="${queue_dir:-$root/verification/escalation/runs}"
 queue_file="$queue_dir/queue.jsonl"
 results_dir="$queue_dir/results"
 mkdir -p "$results_dir"

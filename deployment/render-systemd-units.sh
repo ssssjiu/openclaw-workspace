@@ -16,7 +16,7 @@ broker_runtime_dir="${broker_run_root#/run/}"
 for value in "$workspace_root" "$runtime_root" "$config_root" "$gateway_state_root" "$broker_state_root" "$broker_socket" "$broker_run_root"; do
   [[ "$value" == /* && "$value" != / && "$value" != *$'\n'* ]] || { printf '%s\n' 'UNIT_RENDER_BLOCKED: paths must be absolute, non-root paths' >&2; exit 2; }
 done
-for unit in openclaw-broker.service openclaw-gateway.service; do
+for unit in openclaw-broker.service openclaw-gateway.service openclaw-escalation-batch.service openclaw-escalation-batch.timer; do
   awk -v workspace="$workspace_root" -v runtime="$runtime_root" -v config="$config_root" \
       -v gateway_state="$gateway_state_root" -v broker_state="$broker_state_root" \
       -v socket="$broker_socket" -v broker_run="$broker_run_root" -v broker_runtime="$broker_runtime_dir" \
