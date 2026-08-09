@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: grant systemd write access to the whole config dir, not a nonexistent single file, so the last-known-good backup actually writes'
+      'feat: add agent-model-router plugin so config/agent-routing.json main-only routes actually apply to real messages, and fix escalation batch mistaking a graceful timeout envelope for success'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

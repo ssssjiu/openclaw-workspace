@@ -32,13 +32,20 @@ User asked: ${message}
 Original assistant answer: $(jq -r .mainAnswer <<<"$entry")
 Evaluator's original verdict: $(jq -r .evaluatorVerdict <<<"$entry")
 Give the best final answer to the user's original question."
+  # A non-zero exit is not the only failure signal: the CLI can exit 0 with
+  # a graceful {"status":"timeout","result":{"aborted":true,...}} envelope
+  # (deepseek-r1:32b hit this after ~10 minutes) — check the envelope
+  # content too, not just the exit code, before accepting an attempt.
+  attempt_ok() {
+    jq -e '(.status // "ok") != "timeout" and ((.result.aborted // false) == false)' "$1" >/dev/null 2>&1
+  }
   used_model="$model"
-  if ! openclaw_cli agent --agent evaluator --model "$model" --thinking high --message "$prompt" --json > "$result_file" 2>/dev/null; then
+  if ! openclaw_cli agent --agent evaluator --model "$model" --thinking high --message "$prompt" --json > "$result_file" 2>/dev/null || ! attempt_ok "$result_file"; then
     used_model="$fallback_model"
-    openclaw_cli agent --agent evaluator --model "$fallback_model" --thinking high --message "$prompt" --json > "$result_file" 2>/dev/null || {
+    if ! openclaw_cli agent --agent evaluator --model "$fallback_model" --thinking high --message "$prompt" --json > "$result_file" 2>/dev/null || ! attempt_ok "$result_file"; then
       printf '%s\n' "$entry" >> "$remaining_file"
       continue
-    }
+    fi
   fi
   jq --slurpfile original <(printf '%s' "$entry") --arg usedModel "$used_model" \
     '. + {originalEntry:$original[0], usedModel:$usedModel}' "$result_file" > "${result_file}.tmp" \

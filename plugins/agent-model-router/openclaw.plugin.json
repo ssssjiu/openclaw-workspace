@@ -1,0 +1,14 @@
+{
+  "id": "agent-model-router",
+  "name": "Agent Model Router",
+  "description": "Overrides main's model per-message using config/agent-routing.json's coding/multimodal/complex-planning routes (model-only; does not redirect to a different agent).",
+  "version": "0.1.0",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
