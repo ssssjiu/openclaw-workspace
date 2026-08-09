@@ -4,7 +4,7 @@ steps:
     command: >-
       bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/m3-preflight.sh
       /home/ssssjiu/.openclaw/workspace
-      'fix: escalation hook now spawns a detached sidecar instead of awaiting inline (agent_end has a 30s timeout), moves the queue off the read-only production workspace, and adds a systemd timer to drain it in production -- live-verified PASS and FAIL end to end'
+      'feat: add a message-only amend flow to the git-commit approval pipeline (git-commit-amend.lobster + preflight/canary/apply/identity/approval-request -amend.sh siblings), gated by the same Discord-approved capability mechanism -- HEAD-only, tree-unchanged, verified end to end by amending a stale commit message'
 
   - id: approval
     command: bash /home/ssssjiu/.openclaw/workspace/loops/git-commit/approval-request.sh

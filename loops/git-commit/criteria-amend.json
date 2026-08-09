@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "adapter": "git-commit-amend",
+  "requiredApprover": "discord:334304017289314307",
+  "scopeRoot": "/home/ssssjiu/.openclaw/workspace",
+  "allowedEffects": ["amend the HEAD commit's message only, in the approved repository and branch; tree must not change"],
+  "forbiddenEffects": ["push", "pull-request", "deploy", "delete", "restart", "credential-change", "amend a non-HEAD commit", "change tree contents"],
+  "requiredEvidence": ["preflight.json", "canary.json", "commit.json", "verification.json", "identity.json"],
+  "rollback": "create a separately verified revert or re-amend; force reset is forbidden"
+}
